@@ -643,7 +643,7 @@
               </div>
 
               <div class="field">
-                <label for="jointFactor">Joint Load Factor for Separation</label>
+                <label for="jointFactor">Fraction of separating load that reduces clamp (0–1)</label>
                 <input id="jointFactor" type="number" value="0.25" min="0" max="1" step="any" oninput="calculateBoltJoint();" />
                 <span class="hint">Approximate portion of separating load that unloads clamp. 0.2–0.4 is a rough starting range.</span>
               </div>
@@ -797,13 +797,13 @@ Total Clamp Load:
 Fclamp,total = clamp load per bolt × number of bolts
 
 Clamp Load Reduced by Separating Load:
-Fremaining = Fclamp,total - (separating load × joint load factor)
+Fremaining = max(0, Fclamp,total − separating load × clamp loss fraction)
 
 Joint Separation Margin:
 Margin = Fremaining / Fclamp,total
 
 Estimated Friction Slip Capacity:
-Fslip = μ × Fclamp,total</code>
+Fslip = μ × Fremaining (simultaneous loading)</code>
       </div>
     </section>
 
@@ -1132,7 +1132,7 @@ Fslip = μ × Fclamp,total</code>
 
     function calculateBoltJoint() {
       var system = document.getElementById('unitSystem').value;
-      var boltCount = Math.max(1, Math.floor(getValue('boltCount')));
+      var boltCount = getValue('boltCount');
       var shearPlanes = parseFloat(document.getElementById('shearPlanes').value);
       var boltArea = calculateBoltArea();
       var externalShearLoad = getValue('externalShearLoad');
@@ -1149,9 +1149,9 @@ Fslip = μ × Fclamp,total</code>
 
       var totalClampLoad = clampLoadPerBolt * boltCount;
       var clampReduction = separatingLoad * jointFactor;
-      var remainingClampLoad = totalClampLoad - clampReduction;
+      var remainingClampLoad = Math.max(0, totalClampLoad - clampReduction);
       var separationMargin = totalClampLoad > 0 ? remainingClampLoad / totalClampLoad : 0;
-      var slipCapacity = frictionCoefficient * totalClampLoad;
+      var slipCapacity = frictionCoefficient * remainingClampLoad;
       var slipSafetyFactor = externalShearLoad > 0 ? slipCapacity / externalShearLoad : 0;
 
       var forceUnit = system === 'imperial' ? 'lb' : 'N';
@@ -1160,7 +1160,7 @@ Fslip = μ × Fclamp,total</code>
       var valid = true;
       var message = 'Bolt joint estimate calculated. Review load sharing, preload scatter, plate bearing, and joint stiffness before using this design.';
 
-      if (boltArea <= 0 || boltCount <= 0 || totalShearArea <= 0) {
+      if (!Number.isInteger(boltCount) || boltArea <= 0 || boltCount <= 0 || totalShearArea <= 0) {
         valid = false;
         message = 'Bolt area and bolt count must be greater than zero.';
       }
@@ -1170,9 +1170,10 @@ Fslip = μ × Fclamp,total</code>
         message = 'Bolt shear strength must be greater than zero.';
       }
 
-      if (clampLoadPerBolt < 0 || frictionCoefficient < 0 || jointFactor < 0) {
+      if (clampLoadPerBolt < 0 || frictionCoefficient < 0 || jointFactor < 0 || jointFactor > 1 || externalShearLoad < 0 || separatingLoad < 0 ||
+          ['jointFactor', 'externalShearLoad', 'separatingLoad', 'clampLoadPerBolt', 'frictionCoefficient'].some(id => document.getElementById(id).value === '')) {
         valid = false;
-        message = 'Clamp load, friction coefficient, and joint factor cannot be negative.';
+        message = 'Enter nonnegative loads and friction, and a clamp loss fraction from 0 to 1.';
       }
 
       if (!valid) {
@@ -1188,7 +1189,7 @@ Fslip = μ × Fclamp,total</code>
         document.getElementById('shearSafetyResult').textContent = shearSafetyFactor > 0 ? formatNumber(shearSafetyFactor, 2) + ':1' : '—';
         document.getElementById('totalClampResult').textContent = formatNumber(totalClampLoad, 2) + ' ' + forceUnit;
         document.getElementById('separationMarginResult').textContent = formatNumber(separationMargin * 100, 1) + '% clamp remaining';
-        document.getElementById('slipCapacityResult').textContent = formatNumber(slipCapacity, 2) + ' ' + forceUnit + ' / SF ' + formatNumber(slipSafetyFactor, 2);
+        document.getElementById('slipCapacityResult').textContent = formatNumber(slipCapacity, 2) + ' ' + forceUnit + (externalShearLoad > 0 ? ' / SF ' + formatNumber(slipSafetyFactor, 2) : ' / SF N/A');
       }
 
       var statusBox = document.getElementById('statusBox');
@@ -1197,10 +1198,10 @@ Fslip = μ × Fclamp,total</code>
       if (!valid) {
         statusBox.classList.add('warn');
         statusBox.textContent = message;
-      } else if (shearSafetyFactor < 1.5 || separationMargin <= 0) {
+      } else if ((externalShearLoad > 0 && (shearSafetyFactor < 1.5 || slipSafetyFactor < 1)) || separationMargin <= 0) {
         statusBox.classList.add('bad');
-        statusBox.textContent = 'High risk result. Shear safety factor is low or the separating load can overcome clamp margin. Redesign the joint before relying on it.';
-      } else if (shearSafetyFactor < 3 || separationMargin < 0.5 || slipSafetyFactor < 1.25) {
+        statusBox.textContent = 'High risk result. Review shear, slip and remaining clamp under simultaneous loads. Redesign the joint before relying on it.';
+      } else if ((externalShearLoad > 0 && (shearSafetyFactor < 3 || slipSafetyFactor < 1.25)) || separationMargin < 0.5) {
         statusBox.classList.add('warn');
         statusBox.textContent = 'Moderate margin. Review preload scatter, vibration, fatigue, joint stiffness, friction assumptions, and whether bolts truly share the load.';
       } else {

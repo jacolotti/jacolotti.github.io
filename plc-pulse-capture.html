@@ -289,18 +289,17 @@
 
 <script>
 function calc(){
-  let pw = parseFloat(pulseWidth.value);
-  let st = parseFloat(scanTime.value);
-  let ut = parseFloat(updateTime.value);
-  let f = parseFloat(filter.value);
-
-  let min = st + ut + f;
-
-  let msg = pw >= min
-    ? "Low Risk — PLC should catch pulse"
-    : "High Risk — likely to miss pulses";
-
-  result.innerHTML = "<strong>"+msg+"</strong><br>Minimum Detectable ≈ "+min+" ms";
+  const [pw, st, ut, f] = ["pulseWidth", "scanTime", "updateTime", "filter"]
+    .map(id => document.getElementById(id).valueAsNumber);
+  const output = document.getElementById("result");
+  if (![pw, st, ut, f].every(Number.isFinite) || pw <= 0 || st <= 0 || ut < 0 || f < 0) {
+    output.textContent = "Please enter positive pulse and scan times and nonnegative update and filter times.";
+    return;
+  }
+  const budget = st + ut + f;
+  const msg = pw > budget ? "Pulse exceeds the estimated timing budget" : "Possible missed pulses";
+  output.innerHTML = "<strong>" + msg + "</strong><br>Scan + update + filter ≈ " +
+    Number(budget.toPrecision(10)) + " ms. Verify input filtering, sample timing, task jitter and latching on the actual hardware.";
 }
 
 function resetCalc(){

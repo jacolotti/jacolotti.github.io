@@ -1029,7 +1029,7 @@
     const size = document.getElementById("size").value;
     const material = document.getElementById("material").value;
     const baseThickness = parseFloat(document.getElementById("baseThickness").value) || 0;
-    const projections = parseInt(document.getElementById("projections").value, 10) || 0;
+    const projections = Number(document.getElementById("projections").value);
     const quality = document.getElementById("quality").value;
     const machine = document.getElementById("machine").value;
     const output = document.getElementById("output");
@@ -1046,8 +1046,8 @@
       return;
     }
 
-    if(projections <= 0){
-      output.innerHTML = "<strong>Please enter at least 1 projection.</strong>";
+    if(!Number.isInteger(projections) || projections <= 0){
+      output.innerHTML = "<strong>Please enter a positive whole number of projections.</strong>";
       scrollToOutput();
       return;
     }
@@ -1161,8 +1161,8 @@
     const timeLowMs = timeLow * (1000 / 60);
     const timeHighMs = timeHigh * (1000 / 60);
 
-    const currentPerProjectionLow = currentPerProjection * 0.90;
-    const currentPerProjectionHigh = currentPerProjection * 1.10;
+    const currentPerProjectionLow = currentLow / projections;
+    const currentPerProjectionHigh = currentHigh / projections;
 
     if(projections === 1){
       loadingNote = "Single-projection loading is simpler to balance, but collapse and expulsion can happen quickly if force follow-up is weak.";

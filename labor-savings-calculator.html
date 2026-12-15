@@ -277,10 +277,12 @@ Enter values to calculate.
 <script>
 window.lastLaborSavingsCalculation = null;
 function calc(){
-let h = parseFloat(hoursSaved.value)||0;
-let r = parseFloat(laborRate.value)||0;
-let s = parseFloat(shifts.value)||0;
-let d = parseFloat(days.value)||0;
+const [h, r, s, d] = ["hoursSaved", "laborRate", "shifts", "days"].map(id => document.getElementById(id).valueAsNumber);
+if (![h,r,s,d].every(v => Number.isFinite(v) && v >= 0)) {
+  window.lastLaborSavingsCalculation = null;
+  document.getElementById("result").textContent = "Please enter a nonnegative number in every field.";
+  return;
+}
 
 let annual = h*r*s*d;
 window.lastLaborSavingsCalculation = {

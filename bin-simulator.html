@@ -616,6 +616,7 @@
     const y = binTop - dropHeight;
 
     const part = createPartBody(x, y);
+    part.nominalArea = getSinglePartArea();
     droppedParts.push(part);
     World.add(engine.world, part);
 
@@ -718,6 +719,8 @@
       const topY = part.bounds.min.y;
       const centerX = part.position.x;
 
+      if(part.bounds.max.x < binLeft || part.bounds.min.x > binRight || topY > binBottom) continue;
+
       if(topY < highestPoint){
         highestPoint = topY;
       }
@@ -754,7 +757,11 @@
 
     const binArea = binWidth * binHeight;
     const singlePartArea = getSinglePartArea();
-    const totalPartArea = singlePartArea * droppedParts.length;
+    const totalPartArea = droppedParts.reduce((sum, part) => sum + part.nominalArea, 0);
+    const { binLeft, binRight, binTop, binBottom } = getBinGeometry();
+    const inside = droppedParts.filter(({bounds}) =>
+      bounds.min.x >= binLeft && bounds.max.x <= binRight &&
+      bounds.min.y >= binTop && bounds.max.y <= binBottom).length;
     const areaRatio = binArea > 0 ? (totalPartArea / binArea) * 100 : 0;
 
     const metrics = getPileMetrics();
@@ -769,16 +776,17 @@
     }
 
     document.getElementById("output").innerHTML =
-      "<strong>Parts In Bin</strong><br>" +
+      "<strong>Parts fully inside bin bounds</strong><br>" + inside + "<br><br>" +
+      "<strong>Parts dropped</strong><br>" +
       droppedParts.length + "<br><br>" +
 
-      "<strong>Single Part Area</strong><br>" +
+      "<strong>Current part area</strong><br>" +
       singlePartArea.toFixed(1) + " px²<br><br>" +
 
-      "<strong>Total Part Area</strong><br>" +
+      "<strong>Total area of all dropped parts</strong><br>" +
       totalPartArea.toFixed(1) + " px²<br><br>" +
 
-      "<strong>Theoretical 2D Area Ratio</strong><br>" +
+      "<strong>Theoretical 2D area ratio (all dropped parts)</strong><br>" +
       areaRatio.toFixed(1) + "%<br><br>" +
 
       "<strong>Estimated Settled Pile Height</strong><br>" +

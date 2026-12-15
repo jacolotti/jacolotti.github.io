@@ -622,7 +622,7 @@
                 <select id="loadCase" onchange="toggleLoadFields(); calculateCriticalSpeed();">
                   <option value="simple_center">Between bearings, center point load</option>
                   <option value="simple_udl">Between bearings, uniform load</option>
-                  <option value="overhung_end">Overhung end load</option>
+                  <option value="overhung_end">End load beyond two simple bearings</option>
                 </select>
               </div>
 
@@ -818,8 +818,8 @@ Center Point Load Deflection:
 Uniform Load Deflection:
 δ = 5 × w × L⁴ / (384 × E × I)
 
-Overhung End Load Deflection:
-δ = P × a³ / (3 × E × I)</code>
+Overhung tip deflection, bearing span L and extension a:
+δ = P × a² × (L + a) / (3 × E × I)</code>
       </div>
     </section>
 
@@ -1219,7 +1219,7 @@ Overhung End Load Deflection:
             valid = false;
             message = 'Overhung distance must be greater than zero.';
           } else {
-            deflection = (P * Math.pow(a, 3)) / (3 * E * inertia);
+            deflection = (P * a * a * (L + a)) / (3 * E * inertia);
           }
         }
 
