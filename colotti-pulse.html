@@ -6,9 +6,8 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="AutomationCalculators.net">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Colotti Pulse | Read-Only Allen-Bradley PLC Monitoring</title>
-  <meta name="description" content="Colotti Pulse 1.3.0 is read-only Windows software for Allen-Bradley PLC monitoring, automatic diagnostic discovery, live incident tracking, trending, and multi-machine troubleshooting. Try it free for 7 days with no credit card required.">
-
+  <title>Colotti Pulse | Plant Monitoring, Production &amp; PLC Diagnostics</title>
+  <meta name="description" content="Monitor machine status, shift production and downtime with Colotti Pulse. Explore a sample dashboard and request a custom installation for your Allen-Bradley Logix plant.">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G4TY96JHNH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -18,191 +17,161 @@
   </script>
 
   <style>
-    :root{--bg:#f5f7fb;--card:#fff;--text:#16202a;--muted:#5d6b79;--accent:#0b66c3;--accent-dark:#084c92;--soft:#edf4fb;--border:#d9e3ee;--success:#1f6d3a;--success-soft:#edf8f1;--shadow:0 8px 24px rgba(15,35,60,.08);--radius:16px;--max:1180px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} button,input{font:inherit}
-    #navbar{position:sticky;top:0;z-index:999;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-    .hero{background:#fff;border-bottom:1px solid var(--border)} .hero-inner{max-width:var(--max);margin:0 auto;padding:54px 20px 42px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
-    .eyebrow{display:inline-block;margin-bottom:12px;padding:6px 11px;border-radius:999px;background:var(--success-soft);color:var(--success);border:1px solid #cfe7d7;font-weight:700;font-size:.88rem}
-    .hero h1{margin:0 0 14px;font-size:2.6rem;line-height:1.1}.hero .lead{margin:0 0 14px;max-width:760px;color:var(--muted);font-size:1.08rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-    .btn{display:inline-block;border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer;text-decoration:none;transition:.18s ease}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-dark);text-decoration:none}.btn-secondary{background:var(--soft);color:var(--accent-dark);border:1px solid var(--border)}.btn-secondary:hover{background:#e2edf9;text-decoration:none}.btn-success{background:var(--success);color:#fff}.btn-success:hover{filter:brightness(.93);text-decoration:none}
-    .price-card,.trial-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}.price-card .price{margin:8px 0 2px;font-size:2.4rem;line-height:1;font-weight:800}.price-card .per{color:var(--muted);font-size:.94rem}.price-card ul,.trial-card ul{margin:18px 0;padding-left:20px;color:var(--muted)}.price-card li,.trial-card li{margin:7px 0}.trial-card{border:2px solid #cfe7d7;background:linear-gradient(180deg,#ffffff 0%,#f7fcf8 100%)}.trial-card h2{margin:4px 0 8px;font-size:1.55rem}.trial-card .trial-note{color:var(--success);font-weight:800}.trial-btn{display:block;width:100%;text-align:center;background:var(--success);color:#fff;padding:14px 16px;border-radius:10px;font-weight:800}.trial-btn:hover{filter:brightness(.93);text-decoration:none}
-    .qty-row{display:flex;gap:10px;align-items:end;margin:18px 0 12px}.qty-row label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}.qty-row input{width:90px;padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff}.buy-btn{width:100%;background:var(--success);color:#fff;padding:13px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}.buy-btn:hover{filter:brightness(.93)}.buy-btn:disabled{opacity:.65;cursor:wait}.small{color:var(--muted);font-size:.86rem}
-    .section{max-width:var(--max);margin:0 auto;padding:40px 20px}.section h2{margin:0 0 9px;font-size:1.95rem}.section-intro{margin:0 0 24px;color:var(--muted);max-width:900px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}.read-only{background:var(--success-soft);border:1px solid #cfe7d7}.read-only h3{color:var(--success)}.feature-list{margin:0;padding-left:20px;color:var(--muted)}.feature-list li{margin-bottom:9px}
-    .trial-section{background:#eef8f1;border-top:1px solid #d8eadf;border-bottom:1px solid #d8eadf}.trial-section .section{padding-top:34px;padding-bottom:34px}.trial-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}.trial-points{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;margin-top:16px}.trial-point{background:#fff;border:1px solid #d8eadf;border-radius:12px;padding:12px 14px;color:var(--muted)}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}.step::before{counter-increment:step;content:counter(step);display:flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;margin-bottom:12px;background:var(--soft);color:var(--accent-dark);font-weight:800}.step strong{display:block;margin-bottom:5px}.step span{color:var(--muted);font-size:.94rem}
-    .notice{max-width:var(--max);margin:0 auto 40px;padding:0 20px}.notice-inner{background:#fff8e8;border:1px solid #ead6a3;border-radius:14px;padding:18px 20px;color:#6b571e} footer{border-top:1px solid var(--border);background:#fff;margin-top:24px}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 20px;color:var(--muted);font-size:.9rem}
-    @media(max-width:900px){.hero-inner,.grid-3,.grid-2,.steps,.trial-grid,.trial-points{grid-template-columns:1fr}.hero h1{font-size:2.1rem}}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.6 Arial,Helvetica,sans-serif;color:#102c46;background:#fff}
+    #navbar{position:sticky;top:0;z-index:999}
+    a{color:#085eb1;text-underline-offset:4px}
+    main section,main div[id]{scroll-margin-top:96px}
+    .wrap{width:min(1140px,92%);margin:auto}
+    .band{padding:clamp(40px,6vw,78px) 0}
+    .intro{background:linear-gradient(120deg,#f6faff,#e6f2f9);border-bottom:1px solid #d4e3ef}
+    .pair{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(26px,5vw,64px)}
+    .pair>*{min-width:0}
+    main h1,main h2,main h3{line-height:1.15;margin:0 0 16px;letter-spacing:-.025em}
+    main h1{font-size:clamp(2.6rem,4.9vw,4.3rem)}
+    main h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+    main h3{font-size:1.28rem;margin-bottom:10px}
+    main p{margin:0 0 16px;color:#40576c}
+    .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:bold;color:#066955}
+    .lede{font-size:1.12rem;max-width:65ch}
+    .actions{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:26px;font-weight:bold}
+    .primary{padding:12px 19px;background:#085fb8;color:white;text-decoration:none;border-radius:8px}
+    .primary:hover{background:#084784}
+    main :focus-visible{outline:3px solid #e69218;outline-offset:3px}
+    .sample{background:#10253a;border-radius:18px;padding:clamp(16px,3vw,30px);color:#fff;box-shadow:0 16px 38px #18385124;font-variant-numeric:tabular-nums}
+    .sample p{color:#cadcec;font-size:.93rem;margin:0}
+    .sample h2{font-size:1.42rem;margin:8px 0}
+    .sample .label{color:#85ead5;font-size:.72rem}
+    .machine-list{display:grid;gap:7px;margin:18px 0}
+    .machine-list button{font:inherit;font-weight:bold;color:#f4f8ff;background:#19344d;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border:1px solid #45647d;border-radius:8px;padding:10px 13px;cursor:pointer}
+    .machine-list button:hover,.machine-list button[aria-pressed=true]{background:#224863;border-color:#91d8fa}
+    .machine-list button[aria-pressed=true]{box-shadow:inset 4px 0 #91d8fa}
+    .state{font-size:.88rem;color:#8ae7c4}
+    .state::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
+    .fault{color:#ffb3b1}.idle{color:#fada8b}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+    .metrics dt{font-size:.84rem;color:#c0d6e7}
+    .metrics dd{font-size:1.45rem;font-weight:bold;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0}
+    .cards article{border-top:3px solid #16786e;padding-top:20px}
+    .soft{background:#f2f7fb}
+    .note{padding:18px 22px;background:#e9f6f3;border-left:4px solid #0d7867;border-radius:4px;margin:0}
+    .terms{border:1px solid #cfdeeb;border-radius:14px;padding:24px}
+    .terms p:last-child{margin:0}
+    .fine,footer{font-size:.92rem}
+    footer{padding:24px 0;color:#496076;border-top:1px solid #dce6ee}
+    footer a{display:inline-block;margin-right:16px}
+    @media(max-width:880px){.pair,.cards{grid-template-columns:1fr}.cards{gap:10px}.wrap{width:min(650px,90%)}}
+    @media(max-width:400px){.metrics dd{font-size:1.12rem}.machine-list button{font-size:.91rem}}
   </style>
 </head>
 <body>
 <div id="navbar"></div>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <span class="eyebrow">Colotti Pulse 1.3.0 · Read-only industrial PLC diagnostics</span>
-      <h1>See What Your Allen-Bradley PLCs Are Doing — Without Opening a Programming Project</h1>
-      <p class="lead">Colotti Pulse is a lightweight Windows monitoring and diagnostics application built for controls engineers, maintenance teams, and integrators who need fast PLC visibility without adding another programming station.</p>
-      <p class="lead">Pulse can automatically discover likely diagnostic signals, monitor high-confidence fault BOOLs, build a live diagnostic timeline, correlate transitions into incidents, and track recovery and duration — all while keeping PLC access read-only.</p>
-      <div class="hero-actions">
-        <a class="btn btn-success" href="#trial">Download Free 7-Day Trial</a>
-        <a class="btn btn-primary" href="#buy">Buy Full License — $399</a>
-        <a class="btn btn-secondary" href="#features">View Features</a>
-      </div>
-    </div>
-
-    <aside class="trial-card">
-      <span class="eyebrow">Try it on your own PLC</span>
-      <h2>Free 7-Day Trial</h2>
-      <div class="trial-note">No credit card required.</div>
-      <ul>
-        <li>Full 1.3.0 application</li>
-        <li>Automatic diagnostic discovery</li>
-        <li>Live diagnostic incident timeline</li>
-        <li>Trending and multi-machine monitoring</li>
-        <li>Upgrade to a perpetual license without reinstalling</li>
-      </ul>
-<a class="trial-btn" href="https://automationcalculators.net/downloads/ColottiPulseSetup-v1.3.0.exe" onclick="gtag('event','pulse_trial_download',{'version':'1.3.0','location':'hero'});">Download Colotti Pulse 1.3.0</a>
-      <p class="small" style="margin-bottom:0;margin-top:12px;">Windows installer · Trial begins when you start the free trial inside Pulse.</p>
-    </aside>
-  </div>
-</section>
-
-<section class="trial-section" id="trial">
-  <div class="section">
-    <div class="trial-grid">
+<main>
+  <section class="intro band">
+    <div class="wrap pair">
       <div>
-        <h2>Try Colotti Pulse Free for 7 Days</h2>
-        <p class="section-intro">Install Pulse, connect to a supported Allen-Bradley Logix PLC, and evaluate the software on real machine data. No credit card is required to start the trial.</p>
-        <div class="trial-points">
-          <div class="trial-point"><strong>Read-only by design</strong><br>No PLC write, force, edit, download, or mode-change functions.</div>
-          <div class="trial-point"><strong>Automatic diagnostics</strong><br>Pulse discovers likely fault and diagnostic points from accessible PLC definitions.</div>
-          <div class="trial-point"><strong>Live incident tracking</strong><br>See diagnostic transitions grouped into incidents with recovery and duration.</div>
-          <div class="trial-point"><strong>No reinstall to upgrade</strong><br>Purchase a full license and activate it from inside Pulse.</div>
+        <p class="label">Colotti Automation LLC · Plant monitoring</p>
+        <h1>Colotti Pulse</h1>
+        <p class="lede">Which machine stopped? What changed first? How much production did the shift lose?</p>
+        <p>Pulse brings machine status, production counts and fault history together in a browser on your plant network. Start with the floor layout, select a machine and see what happened before it stopped.</p>
+        <p>Pulse reads existing CompactLogix and ControlLogix tags without changing PLC logic or requiring a programming seat for each viewer.</p>
+        <div class="actions">
+          <a class="primary" href="#contact">Request a demo</a>
+          <a href="#features">Explore plant monitoring</a>
         </div>
       </div>
-      <div class="trial-card">
-        <h2>Colotti Pulse 1.3.0</h2>
-        <p class="section-intro">The same installer is used for both the free trial and the full licensed product.</p>
-<a class="trial-btn" href="https://automationcalculators.net/downloads/ColottiPulseSetup-v1.3.0.exe" onclick="gtag('event','pulse_trial_download',{'version':'1.3.0','location':'trial_section'});">Download Free 7-Day Trial</a>
-        <p class="small" style="margin-bottom:0;margin-top:12px;">No credit card required · 64-bit Windows 10/11</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <h2>Built for Real Troubleshooting Work</h2>
-  <p class="section-intro">Pulse combines live PLC visibility with automatic diagnostic discovery so you can spend less time deciding what to watch and more time understanding what happened.</p>
-  <div class="grid-3">
-    <div class="card"><h3>Automatic Diagnostic Discovery</h3><p>Pulse inspects accessible controller definitions and identifies likely faults and diagnostic signals using tag names, structures, and confidence scoring.</p></div>
-    <div class="card"><h3>Automatic Diagnostic Monitoring</h3><p>High-confidence BOOL diagnostics can be monitored automatically alongside the tags you explicitly choose, without creating another PLC programming dependency.</p></div>
-    <div class="card"><h3>Diagnostic Incident Timeline</h3><p>Diagnostic transitions are timestamped and correlated into incidents with first-observed events, recovery tracking, and incident duration.</p></div>
-    <div class="card"><h3>Multi-Machine Dashboard</h3><p>Open and monitor multiple saved PLC profiles independently from one plant dashboard.</p></div>
-    <div class="card"><h3>Live PLC Tags & Profiles</h3><p>Browse controller tags, save monitored tags and favorites, and return quickly to the machines you troubleshoot regularly.</p></div>
-    <div class="card"><h3>Trend & Export</h3><p>Trend selected numeric tags and export captured data for troubleshooting, process review, and documentation.</p></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="grid-2">
-    <div class="card read-only"><h3>Read-Only by Design</h3><p>Colotti Pulse is intended for monitoring and diagnostics. It does not provide PLC write, force, edit, download, or controller mode-change functions.</p></div>
-    <div class="card"><h3>Designed for Allen-Bradley Environments</h3><p>Pulse is built around practical monitoring of supported Allen-Bradley Logix controllers and the tags used in real manufacturing equipment.</p></div>
-  </div>
-</section>
-
-<section class="section" id="buy">
-  <h2>Upgrade to a Full License</h2>
-  <p class="section-intro">Keep using the same installed application after the trial. Purchase a perpetual single-seat license and activate it from inside Pulse.</p>
-  <div class="grid-2">
-    <div class="price-card">
-      <strong>Colotti Pulse 1.3.0 Full License</strong>
-      <div class="price">$399</div>
-      <div class="per">USD per seat · one-time purchase</div>
-      <ul>
-        <li>Perpetual single-seat license</li>
-        <li>No subscription required</li>
-        <li>Future Pulse software updates included</li>
-        <li>Online activation with signed local license</li>
-        <li>Use the same installer as the free trial</li>
-      </ul>
-      <form id="pulseCheckoutForm" action="https://jacolotti-github-io.vercel.app/api/create-pulse-checkout" method="post">
-        <div class="qty-row">
-          <div><label for="seatQty">Seats / activations</label><input id="seatQty" name="quantity" type="number" min="1" max="25" value="1" inputmode="numeric"></div>
-          <div class="small">1–25 seats per order</div>
+      <section class="sample" aria-label="Interactive sample dashboard">
+        <div class="label">Sample data · First shift</div>
+        <h2>Machine overview</h2>
+        <p>Select a machine to see its shift totals and latest event.</p>
+        <div class="machine-list">
+          <button type="button" aria-pressed="false" data-good="512" data-scrap="4" data-down="6 min" data-event="Production resumed at 9:14 AM after a six-minute stop."><span>Assembly 01</span><span class="state">Running</span></button>
+          <button type="button" aria-pressed="true" data-good="386" data-scrap="7" data-down="18 min" data-event="At 10:42 AM, Pulse observed a low air pressure fault. The cycle count stopped advancing."><span>Press 02</span><span class="state fault">Faulted</span></button>
+          <button type="button" aria-pressed="false" data-good="420" data-scrap="2" data-down="0 min" data-event="The cell is ready and waiting for a part. Its last cycle finished at 10:58 AM."><span>Inspection 03</span><span class="state idle">Idle</span></button>
         </div>
-        <button class="buy-btn" id="buyPulseButton" type="submit">Buy Full License — $399/seat</button>
-      </form>
-      <p class="small" style="margin-bottom:0">Secure checkout and payment processing are provided by Stripe.</p>
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="machine">Press 02</strong>
+          <dl class="metrics">
+            <div><dt>Good parts</dt><dd id="good">386</dd></div>
+            <div><dt>Scrap</dt><dd id="scrap">7</dd></div>
+            <div><dt>Downtime</dt><dd id="down">18 min</dd></div>
+          </dl>
+          <p id="eventText">At 10:42 AM, Pulse observed a low air pressure fault. The cycle count stopped advancing.</p>
+        </div>
+      </section>
     </div>
-
-    <div class="card">
-      <h3>Already evaluating Pulse?</h3>
-      <p>Your trial installation does not need to be removed. After purchase, use <strong>Activate Purchased License</strong> inside Pulse and enter the license key issued after checkout.</p>
-      <p style="margin-top:14px;">The machine-specific signed license is stored locally after activation, so Pulse does not require continuous internet access to validate a paid license.</p>
+  </section>
+  <section class="wrap band" id="features">
+    <p class="label">Plant floor visibility</p>
+    <h2>Follow a stop from the floor to the PLC</h2>
+    <div class="cards">
+      <article><h3>Find the machine</h3>
+        <p>See which machines are running, idle, faulted or offline on your own plant layout. Filter by work center and open a machine dashboard for a closer look.</p></article>
+      <article><h3>Check the shift</h3>
+        <p>Review good parts, scrap, cycle times and parts per hour where the signals are available. Compare output with a configured target and see which periods have valid data.</p></article>
+      <article><h3>Trace the fault</h3>
+        <p>Review the first fault Pulse observed, the signals that changed next and the time to recovery. Trend selected tags or export the records for a shift handoff.</p></article>
     </div>
-  </div>
-</section>
-
-<section class="section" id="how-it-works">
-  <h2>Trial, Purchase & Activation</h2>
-  <p class="section-intro">You can evaluate the full application before purchasing. If Pulse fits your workflow, upgrade the same installation to a perpetual license.</p>
-  <div class="steps">
-    <div class="step"><strong>Download</strong><span>Install Colotti Pulse 1.3.0 and select Start Free 7-Day Trial. No credit card is required.</span></div>
-    <div class="step"><strong>Evaluate</strong><span>Connect to supported PLCs, browse tags, trend values, and use automatic diagnostics on your own equipment.</span></div>
-    <div class="step"><strong>Purchase</strong><span>Buy one or more perpetual seats through secure Stripe checkout when you are ready to keep using Pulse.</span></div>
-    <div class="step"><strong>Activate</strong><span>Enter the purchased license key in Pulse. The trial installation is upgraded to a signed machine-specific full license.</span></div>
-  </div>
-</section>
-
-<section class="section">
-  <h2>What You Need</h2>
-  <div class="grid-2">
-    <div class="card"><h3>Windows PC</h3><ul class="feature-list"><li>64-bit Windows 10 or Windows 11</li><li>Network access to the PLCs you intend to monitor</li><li>No Python or VS Code required for the installed application</li></ul></div>
-    <div class="card"><h3>Supported Use</h3><ul class="feature-list"><li>Industrial monitoring and troubleshooting</li><li>Controls, maintenance, and engineering workflows</li><li>Not a safety system or safety-rated control</li></ul></div>
-  </div>
-</section>
-
-<div class="notice"><div class="notice-inner"><strong>Important:</strong> Colotti Pulse is a monitoring and diagnostics tool. Do not use Pulse as a safety system or as the sole means of protecting personnel or equipment. Diagnostic discovery and incident correlation are troubleshooting aids and should be validated against the actual machine logic and process.</div></div>
-
+    <p class="note"><strong>Read-only PLC monitoring.</strong> Pulse reads approved signals. It does not write tags, force outputs, change controller modes or download logic. During commissioning, we verify state definitions, count accuracy and polling load with your team.</p>
+  </section>
+  <section class="soft band">
+    <div class="wrap">
+      <p class="label">Site-specific options</p>
+      <h2>Connect production and maintenance</h2>
+      <div class="cards">
+        <article><h3>Maintenance tracking</h3>
+          <p>Give maintenance and management their own views. Pair breakdown records with machine history so the team can tell when a fault cleared and when maintenance work ended.</p></article>
+        <article><h3>Equipment and parts</h3>
+          <p>Link machines to spare parts through a read-only connection to a compatible maintenance system. Your existing system handles sign-outs. A separate Pulse inventory module can be quoted if needed.</p></article>
+        <article><h3>Infor SyteLine preview</h3>
+          <p>We’re testing released-job lookup and job-specific production rates. Job selection, scrap reporting and container workflows require separate site testing. Standard monitoring does not post transactions or print labels.</p></article>
+      </div>
+      <p class="fine">Available features depend on controller access, machine signals and the integrations included in your installation. Pulse is a diagnostic aid. It cannot replace safety controls or confirm the root cause of a stop on its own.</p>
+    </div>
+  </section>
+  <section class="wrap band pair" id="contact">
+    <div id="trial">
+      <p class="label">Plan your installation</p>
+      <h2>Start with one work center</h2>
+      <p>Tell us which machines you want to monitor, the PLC models you use and what you need to see at shift change. We’ll review the available signals and scope a demonstration with your team.</p>
+      <div class="actions">
+        <a class="primary" href="https://colottiautomationllc.com/#contact" onclick="gtag('event','pulse_demo_request');">Contact Colotti Automation</a>
+        <a href="mailto:info@automationcalculators.net?subject=Colotti%20Pulse%20demo">Email us</a>
+      </div>
+      <p class="fine" style="margin-top:14px">On the contact form, choose “Colotti Pulse demonstration / monitoring.”</p>
+    </div>
+    <div class="terms" id="buy">
+      <h3>Custom pricing per installation</h3>
+      <p>We quote the machines, dashboards and integrations you need. Your purchase includes perpetual use of the installed system, with no required subscription or per-user fees.</p>
+      <p>A 30-day warranty covers issues with the delivered system and integration. Ongoing support is available separately.</p>
+    </div>
+  </section>
+</main>
 <footer>
-  <div class="footer-inner">
-    <div>Colotti Pulse is developed by Colotti Automation LLC. Secure checkout and payment processing are provided by Stripe.</div>
-    <div style="margin-top:10px;">
-      <a href="/terms.html">Terms of Service</a>
-      &nbsp;•&nbsp;
-      <a href="/privacy.html">Privacy Policy</a>
-      &nbsp;•&nbsp;
-      <a href="/refund-policy.html">Refund Policy</a>
-      &nbsp;•&nbsp;
-      <a href="mailto:info@automationcalculators.net">Contact</a>
-    </div>
+  <div class="wrap">
+    <div>Colotti Pulse is developed by Colotti Automation LLC.</div>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/refund-policy.html">Refund Policy</a>
+    <a href="mailto:info@automationcalculators.net">Contact</a>
   </div>
 </footer>
-
 <script>
-fetch('/navbar.html?v=20260422').then(r=>r.text()).then(d=>document.getElementById('navbar').innerHTML=d);
-</script>
-<script>
-  const form = document.getElementById('pulseCheckoutForm');
-  const qtyInput = document.getElementById('seatQty');
-  const buyButton = document.getElementById('buyPulseButton');
-
-  function normalizedQuantity(){
-    let qty = parseInt(qtyInput.value,10);
-    if(!Number.isFinite(qty)) qty=1;
-    qty=Math.min(25,Math.max(1,qty));
-    qtyInput.value=qty;
-    return qty;
+  const machines = document.querySelectorAll('.machine-list button');
+  for (const button of machines) {
+    button.addEventListener('click', () => {
+      for (const item of machines) item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById('machine').textContent = button.firstElementChild.textContent;
+      for (const key of ['good', 'scrap', 'down']) {
+        document.getElementById(key).textContent = button.dataset[key];
+      }
+      document.getElementById('eventText').textContent = button.dataset.event;
+    });
   }
-
-  qtyInput.addEventListener('change', normalizedQuantity);
-  form.addEventListener('submit', function(){
-    normalizedQuantity();
-    buyButton.disabled = true;
-    buyButton.textContent = 'Opening secure checkout…';
+  fetch('/navbar.html?v=20260422').then(r => r.text()).then(html => {
+    document.getElementById('navbar').innerHTML = html;
   });
 </script>
 </body>
 </html>
-
