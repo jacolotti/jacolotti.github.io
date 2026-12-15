@@ -742,7 +742,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateWireGauge()">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1()">Load Example</button>
       <button class="ghost" onclick="resetCalculator()">Reset</button>
     </div>
@@ -913,6 +913,14 @@
     }
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateWireGauge();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'wire_gauge_amps'});
+    }
   }
 
   function loadExample1(){

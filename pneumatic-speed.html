@@ -367,7 +367,7 @@
       margin-top:12px;
     }
 
-    .internal-links a{
+    .internal-links a, .internal-links > span{
       display:inline-block;
       padding:10px 12px;
       background:white;
@@ -613,7 +613,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calculatePneumaticSpeed(); gtag('event','pneumatic_speed_calculation');">Calculate</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate</button>
       <button class="btn btn-secondary" onclick="loadExample1();">Load Example</button>
       <button class="btn btn-secondary" onclick="resetCalculator();">Reset</button>
     </div>
@@ -747,11 +747,11 @@
     <div class="cta-box" style="margin-top:22px;">
       <h3>Common causes of slow pneumatic motion</h3>
       <div class="internal-links" style="margin-top:0;">
-        <a href="javascript:void(0)">Undersized valves limiting available flow</a>
-        <a href="javascript:void(0)">Long or undersized air lines causing pressure drop</a>
-        <a href="javascript:void(0)">Exhaust restriction or improper flow control setup</a>
-        <a href="javascript:void(0)">Low or unstable supply pressure under load</a>
-        <a href="javascript:void(0)">Cylinder cushioning or mechanical resistance</a>
+        <span>Undersized valves limiting available flow</span>
+        <span>Long or undersized air lines causing pressure drop</span>
+        <span>Exhaust restriction or improper flow control setup</span>
+        <span>Low or unstable supply pressure under load</span>
+        <span>Cylinder cushioning or mechanical resistance</span>
       </div>
     </div>
   </div>
@@ -887,6 +887,14 @@
       comment;
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculatePneumaticSpeed();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pneumatic_speed'});
+    }
   }
 
   function resetCalculator(){

@@ -21,6 +21,7 @@ export default async function handler(req, res) {
     const validCategories = [
       "welding",
       "pneumatics",
+      "adhesives",
       "plc_electrical",
       "robotics",
       "motors_motion",
@@ -31,6 +32,7 @@ export default async function handler(req, res) {
     const routeMap = {
       welding: "/welding.html",
       pneumatics: "/pneumatics.html",
+      adhesives: "/adhesives.html",
       plc_electrical: "/plc-electrical.html",
       robotics: "/robotics.html",
       motors_motion: "/motors-motion.html",
@@ -56,7 +58,7 @@ export default async function handler(req, res) {
       const retryHint = [
         hint,
         "industrial automation equipment",
-        "look for PLC terminals, labels, sensors, pneumatics, weld tooling, motors, robots, machine frames"
+        "look for PLC terminals, labels, sensors, pneumatics, weld tooling, motors, robots, adhesive dispensers, machine frames"
       ].filter(Boolean).join(" | ");
 
       const retryClassification = await classifyImage({
@@ -121,6 +123,7 @@ ${hint || "No hint provided"}
 Allowed categories:
 - welding
 - pneumatics
+- adhesives
 - plc_electrical
 - robotics
 - motors_motion
@@ -188,7 +191,10 @@ Do NOT classify a cylindrical object as motors_motion unless motor or motion-sys
 6. machine_design
 Use for frames, brackets, plates, gussets, supports, guards, fixtures, bolted joints, welded frames, structural members, machine bases, and mechanical mounting hardware.
 
-7. unknown
+7. adhesives
+Use for hot melt tanks, heated glue hoses, dispensing nozzles, metering pumps and adhesive beads. Prefer this category over pneumatics when dispensing equipment is identifiable.
+
+8. unknown
 Use only if the image is not industrial or cannot reasonably be classified.
 
 Tie breakers:
@@ -337,6 +343,13 @@ function buildSuggestedLinks(category, visibleClues) {
       { label: "PLC Outputs Not Working", url: "/plc-outputs-not-working.html", reason: "For output cards, relays, and solenoids" },
       { label: "PLC Communication Troubleshooting", url: "/plc-communication-troubleshooting.html", reason: "For Ethernet/IP, device communication, and network issues" }
     ],
+    adhesives: [
+      { label: "Adhesives Hub", url: "/adhesives.html", reason: "Main adhesives and dispensing section" },
+      { label: "Adhesive Usage Calculator", url: "/adhesive-usage-calculator.html", reason: "Estimate adhesive use per part" },
+      { label: "Adhesive System Setup", url: "/adhesive-system-setup.html", reason: "For setup and dispensing tuning" },
+      { label: "Pattern Timing Calculator", url: "/pattern-timing-calculator.html", reason: "For timing and bead placement" },
+      { label: "Hot Melt Troubleshooting", url: "/hot-melt-troubleshooting.html", reason: "For stringing, clogging, and bead problems" }
+    ],
     pneumatics: [
       { label: "Pneumatics Hub", url: "/pneumatics.html", reason: "Main air cylinder and pneumatic tools section" },
       { label: "Pneumatic Force Calculator", url: "/pneumatic.html", reason: "For cylinder force and bore sizing" },
@@ -345,15 +358,15 @@ function buildSuggestedLinks(category, visibleClues) {
     ],
     welding: [
       { label: "Welding Hub", url: "/welding.html", reason: "Main resistance welding section" },
-      { label: "Spot Weld Calculator", url: "/spot-weld-calculator.html", reason: "For weld force, time, and current checks" },
-      { label: "Projection Weld Calculator", url: "/projection-weld-calculator.html", reason: "For projection weld setup review" },
-      { label: "Coolant Flow Calculator", url: "/coolant-flow-calculator.html", reason: "For weld gun and electrode cooling checks" }
+      { label: "Spot Weld Calculator", url: "/spot-weld.html", reason: "For weld force, time, and current checks" },
+      { label: "Projection Weld Calculator", url: "/projection-weld.html", reason: "For projection weld setup review" },
+      { label: "Coolant Flow Calculator", url: "/coolant-flow-sizing.html", reason: "For weld gun and electrode cooling checks" }
     ],
     robotics: [
       { label: "Robotics Hub", url: "/robotics.html", reason: "Main robot and EOAT section" },
       { label: "Robot Cycle Time Calculator", url: "/robot.html", reason: "For cycle time and movement estimates" },
-      { label: "Robot Reach Calculator", url: "/robot-reach-calculator.html", reason: "For reach and layout checks" },
-      { label: "Robot Payload Calculator", url: "/robot-payload-calculator.html", reason: "For payload and EOAT checks" }
+      { label: "Robot Reach Calculator", url: "/robot-reach.html", reason: "For reach and layout checks" },
+      { label: "Robot Payload Calculator", url: "/robot-payload.html", reason: "For payload and EOAT checks" }
     ],
     motors_motion: [
       { label: "Motors / Motion Hub", url: "/motors-motion.html", reason: "Main motors and motion section" },

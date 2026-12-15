@@ -667,7 +667,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculate();">Calculate Downtime Cost</button>
+      <button onclick="calculateAndTrack()">Calculate Downtime Cost</button>
       <button class="secondary" onclick="loadExample();">Load Example</button>
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
@@ -908,11 +908,7 @@
       interpretation = "This is a high-cost downtime event. It deserves root-cause attention and may justify automation, reliability upgrades, spare parts, or outside support quickly.";
     }
 
-    gtag('event','tool_calculation',{
-      tool:'downtime_cost',
-      downtime_hours:downtime,
-      total_cost:parseFloat(totalCost.toFixed(2))
-    });
+
 
     window.lastDowntimeCostCalculation = {
       inputs:{rate,value,downtime,laborRate,peopleAffected,overtimeCost,scrapCost,otherCost},
@@ -975,6 +971,14 @@
       "<br><br><strong>Next Step:</strong> If this event repeats, multiply this result by the expected number of events per month or year, then compare that annualized loss to the cost of a fix.";
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'downtime_cost_calculator'});
+    }
   }
 
   function loadExample(){

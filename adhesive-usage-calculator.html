@@ -766,7 +766,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculate(); gtag('event','adhesive_usage_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','adhesive_usage_clear');">Reset</button>
     </div>
@@ -1131,11 +1131,7 @@
       "<strong>Estimated Usage:</strong> " + lbPerHour.toFixed(2) + " lb/hr<br><br>" +
       recommendation;
 
-    gtag('event','tool_calculation',{
-      tool:'adhesive_usage',
-      lb_per_hour:parseFloat(lbPerHour.toFixed(3)),
-      parts_per_minute:partsPerMinute
-    });
+
 
     output.innerHTML =
       "<strong>Adhesive Usage Estimate</strong>" +
@@ -1207,6 +1203,14 @@
       "<br><br><strong>Next Step:</strong> Use this result with your real line speed and placement requirements to review timing and application control.";
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'adhesive_usage_calculator'});
+    }
   }
 
   function resetCalculator(){

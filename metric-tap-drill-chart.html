@@ -548,7 +548,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateTapDrill()">Calculate</button>
+        <button onclick="calculateAndTrack()">Calculate</button>
         <button class="secondary" onclick="loadM10Example()">Load Example</button>
         <button class="ghost" onclick="resetCalculator()">Reset</button>
       </div>
@@ -638,13 +638,18 @@
     const pitch = parseFloat(document.getElementById("pitch").value);
     const result = document.getElementById("result");
 
-    if(isNaN(majorDiameter) || isNaN(pitch) || majorDiameter <= 0 || pitch <= 0){
-      result.innerHTML = "<strong>Please enter a valid major diameter and pitch greater than 0.</strong>";
+    if(isNaN(majorDiameter) || isNaN(pitch) || majorDiameter <= 0 || pitch <= 0 || pitch >= majorDiameter){
+      result.innerHTML = "<strong>Please enter a positive pitch smaller than the major diameter.</strong>";
       scrollToResult();
       return;
     }
 
     const tapDrill = majorDiameter - pitch;
+    const common = Array.from(document.querySelectorAll("table tr")).find(row =>
+      row.cells.length >= 3 && parseFloat(row.cells[0].textContent.trim().slice(1)) === majorDiameter &&
+      Number(row.cells[1].textContent) === pitch);
+    const chartChoice = common ? "<strong>Common cutting tap drill (chart)</strong><br>" +
+      common.cells[2].textContent + " mm<br><br>" : "";
 
     let note = "";
     if(pitch >= 2.0){
@@ -656,7 +661,7 @@
     }
 
     result.innerHTML =
-      "<strong>Recommended Tap Drill</strong><br>" +
+      chartChoice + "<strong>Formula estimate (diameter minus pitch)</strong><br>" +
       tapDrill.toFixed(2) + " mm<br><br>" +
       "<strong>Calculation</strong><br>" +
       majorDiameter.toFixed(2) + " − " + pitch.toFixed(2) + " = " + tapDrill.toFixed(2) + " mm<br><br>" +
@@ -664,6 +669,14 @@
       note;
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateTapDrill();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'metric_tap_drill_chart'});
+    }
   }
 
   function resetCalculator(){

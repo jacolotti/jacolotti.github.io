@@ -355,7 +355,7 @@
       margin-top:14px;
     }
 
-    .internal-links a{
+    .internal-links a, .internal-links > span{
       display:inline-block;
       padding:10px 12px;
       background:white;
@@ -769,7 +769,7 @@
       </div>
 
       <div class="button-row">
-        <button class="btn btn-primary" onclick="calculate(); gtag('event','pneumatic_force_calculation');">Calculate</button>
+        <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate</button>
         <button class="btn btn-secondary" onclick="saveCurrentCalculation();">Save Calculation</button>
         <button class="btn btn-secondary" onclick="loadExample1();">Load Example</button>
         <button class="btn btn-secondary" onclick="resetCalculator(); gtag('event','pneumatic_force_clear');">Reset</button>
@@ -913,11 +913,11 @@
       <div class="cta-box" style="margin-top:22px;">
         <h3>Common mistakes in cylinder force calculations</h3>
         <div class="internal-links" style="margin-top:0;">
-          <a href="javascript:void(0)">Using theoretical force with no realistic derating</a>
-          <a href="javascript:void(0)">Ignoring pressure drop through valves and air lines</a>
-          <a href="javascript:void(0)">Overlooking side loading on the rod</a>
-          <a href="javascript:void(0)">Not accounting for friction, seal drag, or tooling resistance</a>
-          <a href="javascript:void(0)">Assuming supply pressure stays constant during operation</a>
+          <span>Using theoretical force with no realistic derating</span>
+          <span>Ignoring pressure drop through valves and air lines</span>
+          <span>Overlooking side loading on the rod</span>
+          <span>Not accounting for friction, seal drag, or tooling resistance</span>
+          <span>Assuming supply pressure stays constant during operation</span>
         </div>
       </div>
     </div>
@@ -1051,7 +1051,7 @@
       return null;
     }
 
-    if(rod < 0){
+    if(document.getElementById("rod").value === "" || rod < 0){
       output.innerHTML = "<strong>Please enter a rod diameter of 0 or greater.</strong>";
       scrollToOutput();
       return null;
@@ -1069,7 +1069,7 @@
       return null;
     }
 
-    if(stroke < 0){
+    if(document.getElementById("stroke").value === "" || stroke < 0){
       output.innerHTML = "<strong>Please enter a stroke length of 0 or greater.</strong>";
       scrollToOutput();
       return null;
@@ -1234,6 +1234,13 @@
 
     scrollToOutput();
     return latestPneumaticCalculation;
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pneumatic'});
+    }
   }
 
   function resetCalculator(){

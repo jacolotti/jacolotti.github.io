@@ -748,7 +748,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calculateMotorFLA(); gtag('event','motor_fla_calculation');">Calculate Motor Current</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate Motor Current</button>
       <button class="btn btn-secondary" onclick="loadExample3Phase(); gtag('event','motor_fla_example_button');">Load Example</button>
       <button class="btn btn-secondary" onclick="resetCalculator(); gtag('event','motor_fla_clear');">Reset Fields</button>
     </div>
@@ -1035,13 +1035,7 @@
 
     scrollToResult();
 
-    if(typeof gtag === "function"){
-      gtag("event", "motor_fla_calculation", {
-        power_mode: powerMode,
-        phase: phase,
-        current_rating: current_rating
-      });
-    }
+
 
     const calculationData = {
       power_mode: powerMode,
@@ -1064,6 +1058,13 @@
     window.currentCalculationData = calculationData;
 
     return calculationData;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateMotorFLA();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'motor_fla_calculator'});
+    }
   }
 
   function resetCalculator(){

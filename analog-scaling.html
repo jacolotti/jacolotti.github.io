@@ -752,7 +752,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calculateAnalogScaling(); gtag('event','analog_scaling_calculation');">Calculate Scaling</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate Scaling</button>
       <button class="btn btn-secondary" onclick="loadExample(); gtag('event','analog_scaling_example');">Load Standard Example</button>
       <button class="btn btn-secondary" onclick="clearCalculator(); gtag('event','analog_scaling_clear');">Reset Fields</button>
     </div>
@@ -1093,13 +1093,7 @@
     structuredTextBox.value = structuredText;
   }
 
-  if (typeof gtag === "function") {
-    gtag("event", "analog_scaling_calculation", {
-      preset: preset,
-      mode: mode,
-      status: status
-    });
-  }
+
 
   const calculationData = {
     preset: preset,
@@ -1125,6 +1119,13 @@
 
   return calculationData;
 }
+
+  function calculateAndTrack() {
+    const success = calculateAnalogScaling();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'analog_scaling'});
+    }
+  }
 
    
   function clearCalculator(){

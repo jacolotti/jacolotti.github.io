@@ -254,7 +254,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calc()">Calculate</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate</button>
       <button class="btn btn-secondary" onclick="resetCalc()">Reset</button>
     </div>
 
@@ -300,6 +300,14 @@ function calc(){
   const msg = pw > budget ? "Pulse exceeds the estimated timing budget" : "Possible missed pulses";
   output.innerHTML = "<strong>" + msg + "</strong><br>Scan + update + filter ≈ " +
     Number(budget.toPrecision(10)) + " ms. Verify input filtering, sample timing, task jitter and latching on the actual hardware.";
+  return true;
+}
+
+function calculateAndTrack() {
+  const success = calc();
+  if (typeof gtag === 'function') {
+    gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'plc_pulse_capture'});
+  }
 }
 
 function resetCalc(){

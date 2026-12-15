@@ -574,7 +574,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateGearboxTorque(); gtag('event','gearbox_torque_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
@@ -727,6 +727,14 @@
       comment;
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateGearboxTorque();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'gearbox_torque'});
+    }
   }
 
   function resetCalculator(){

@@ -639,7 +639,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculate(); gtag('event','robot_cycle_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','robot_cycle_clear');">Reset</button>
     </div>
@@ -964,6 +964,13 @@
       parts_per_minute: partsPerMinute.toFixed(2),
       parts_per_hour: partsPerHour.toFixed(0)
     };
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'robot'});
+    }
   }
 
   function resetCalculator(){

@@ -653,7 +653,7 @@ tr:nth-child(even){
       </div>
 
       <div class="button-row">
-        <button onclick="calculateAirFlow(); gtag('event','cfm_scfm_calculation');">Calculate Conversion</button>
+        <button onclick="calculateAndTrack()">Calculate Conversion</button>
         <button class="secondary" onclick="loadExample1();">Load Example</button>
         <button class="ghost" onclick="resetCalculator();">Reset</button>
       </div>
@@ -861,6 +861,13 @@ function calculateAirFlow(){
 
   scrollToResult();
   return calculationData;
+}
+
+function calculateAndTrack() {
+  const success = calculateAirFlow();
+  if (typeof gtag === 'function') {
+    gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'cfm_scfm_psi_calculator'});
+  }
 }
 
 function resetCalculator(){

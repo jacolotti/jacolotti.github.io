@@ -688,7 +688,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateSectionProperties(); gtag('event','calculator_run',{'calculator':'section_modulus'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'section_modulus'});">
@@ -1172,7 +1172,7 @@ r = √(I / A)</code>
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
 
-        if (od <= id) {
+        if (od <= id || !(document.getElementById('innerDiameter').valueAsNumber >= 0)) {
           valid = false;
           message = 'Outer diameter must be larger than inner diameter.';
         } else {
@@ -1275,6 +1275,14 @@ r = √(I / A)</code>
             radiusUnit: lengthUnit
           }
         };
+      }
+      return valid && !(A <= 0 || I <= 0 || c <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateSectionProperties();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'section_modulus_calculator'});
       }
     }
 

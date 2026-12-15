@@ -948,7 +948,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateVoltageDrop(); gtag('event','voltage_drop_calculation');">Calculate</button>
+        <button onclick="calculateAndTrack()">Calculate</button>
         <button class="secondary" onclick="loadExample1();">Load Example</button>
         <button class="ghost" onclick="clearCalculator(); gtag('event','voltage_drop_clear');">Reset</button>
       </div>
@@ -1163,6 +1163,7 @@
     }
 
     function calculateVoltageDrop(){
+  window.lastVoltageDropCalculation = null;
   const voltage = parseFloat(document.getElementById("voltage").value) || 0;
   const current = parseFloat(document.getElementById("current").value) || 0;
   const length = parseFloat(document.getElementById("length").value) || 0;
@@ -1177,13 +1178,13 @@
     return null;
   }
 
-  if(current < 0){
+  if(document.getElementById("current").value === "" || current < 0){
     output.innerHTML = "<strong>Please enter a current of 0 or greater.</strong>";
     scrollToOutput();
     return null;
   }
 
-  if(length < 0){
+  if(document.getElementById("length").value === "" || length < 0){
     output.innerHTML = "<strong>Please enter a wire length of 0 or greater.</strong>";
     scrollToOutput();
     return null;
@@ -1214,6 +1215,12 @@
   const voltageDrop = current * totalResistance;
   const percentDrop = voltage > 0 ? (voltageDrop / voltage) * 100 : 0;
   const finalVoltage = voltage - voltageDrop;
+
+  if (!(finalVoltage > 0)) {
+    output.textContent = "Infeasible current demand. The estimated wire drop equals or exceeds the supply voltage. Check current, wire size and one-way length.";
+    scrollToOutput();
+    return null;
+  }
 
   let dropRating = "Good";
   let interpretation = "This is a relatively low estimated voltage drop for many practical control circuits.";
@@ -1250,13 +1257,7 @@
 
   scrollToOutput();
 
-  if(typeof gtag === "function"){
-    gtag("event", "voltage_drop_calculation", {
-      awg: awg,
-      material: material,
-      drop_rating: dropRating
-    });
-  }
+
 
   const calculationData = {
     voltage: voltage,
@@ -1280,6 +1281,13 @@
 
   return calculationData;
 }
+
+    function calculateAndTrack() {
+      const success = calculateVoltageDrop();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'voltage_drop'});
+      }
+    }
 
 function clearCalculator(){
   document.getElementById("voltage").value = "24";

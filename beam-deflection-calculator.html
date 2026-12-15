@@ -830,7 +830,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateDeflection(); gtag('event','beam_deflection_calculation');">Calculate Deflection</button>
+      <button onclick="calculateAndTrack()">Calculate Deflection</button>
       <button class="secondary" onclick="loadCantileverSteelExample(); gtag('event','beam_deflection_example');">Load Example</button>
       <button class="ghost" onclick="clearCalculator(); gtag('event','beam_deflection_clear');">Reset Fields</button>
     </div>
@@ -1224,13 +1224,7 @@
       stiffnessComment = "Higher deflection result. Consider reducing span, increasing section stiffness, or changing material.";
     }
 
-    gtag('event','tool_calculation',{
-      tool:'beam_deflection',
-      beam_type:beamType,
-      load_lb:load,
-      length_in:length,
-      deflection_in:parseFloat(deflection.toFixed(5))
-    });
+
 
     result.innerHTML =
       "<strong>Estimated Beam Deflection</strong>" +
@@ -1291,6 +1285,14 @@
     };
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateDeflection();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'beam_deflection_calculator'});
+    }
   }
 
   function clearCalculator(){

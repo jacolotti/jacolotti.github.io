@@ -533,7 +533,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calcTorque()">Calculate Torque</button>
+      <button onclick="calculateAndTrack()">Calculate Torque</button>
       <button class="secondary" onclick="loadM10Example()">Load Example</button>
       <button class="ghost" onclick="resetCalculator()">Reset</button>
     </div>
@@ -618,6 +618,14 @@ function calcTorque(){
     comment;
 
   scrollToResult();
+  return true;
+}
+
+function calculateAndTrack() {
+  const success = calcTorque();
+  if (typeof gtag === 'function') {
+    gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bolt_torque_chart'});
+  }
 }
 
 function resetCalculator(){

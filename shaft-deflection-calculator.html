@@ -684,7 +684,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateShaftDeflection(); gtag('event','calculator_run',{'calculator':'shaft_deflection'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'shaft_deflection'});">
@@ -1210,7 +1210,7 @@ Bending Stress:
       if (shaftType === 'tube') {
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
-        if (od <= 0 || id < 0 || od <= id) {
+        if (od <= 0 || id < 0 || od <= id || !(document.getElementById('innerDiameter').valueAsNumber >= 0)) {
           valid = false;
           message = 'Outer diameter must be larger than inner diameter.';
         } else {
@@ -1253,6 +1253,11 @@ Bending Stress:
       var rightReaction = 0;
       var valid = true;
       var message = 'Shaft deflection calculated. Check bearing life and drive torque next.';
+      if (yieldStrength <= 0 || !(document.getElementById('deflectionLimit').valueAsNumber >= 0)) {
+        valid = false;
+        message = 'Enter positive yield strength and a nonnegative deflection limit.';
+      }
+
 
       if (L <= 0) {
         valid = false;
@@ -1370,6 +1375,14 @@ Bending Stress:
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(deflection <= 0 || props.I <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateShaftDeflection();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'shaft_deflection_calculator'});
       }
     }
 

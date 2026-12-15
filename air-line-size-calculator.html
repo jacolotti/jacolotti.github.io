@@ -355,7 +355,7 @@
       margin-top:12px;
     }
 
-    .internal-links a{
+    .internal-links a, .internal-links > span{
       display:inline-block;
       padding:10px 12px;
       background:white;
@@ -595,7 +595,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calculateAirLine(); gtag('event','tool_calculation',{tool:'air_line_size'});">Calculate Line Size</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate Line Size</button>
       <button class="btn btn-secondary" onclick="loadExample(); gtag('event','tool_example',{tool:'air_line_size'});">Load Example</button>
       <button class="btn btn-secondary" onclick="clearForm(); gtag('event','tool_clear',{tool:'air_line_size'});">Reset Fields</button>
     </div>
@@ -730,11 +730,11 @@
     <div class="cta-box" style="margin-top:22px;">
       <h3>Common air line sizing mistakes</h3>
       <div class="internal-links" style="margin-top:0;">
-        <a href="javascript:void(0)">Undersizing main lines based on average instead of peak demand</a>
-        <a href="javascript:void(0)">Ignoring fittings, quick disconnects, and regulator restrictions</a>
-        <a href="javascript:void(0)">Using long runs without increasing pipe diameter</a>
-        <a href="javascript:void(0)">Not accounting for multiple devices firing simultaneously</a>
-        <a href="javascript:void(0)">Choosing aggressive velocity targets with no safety margin</a>
+        <span>Undersizing main lines based on average instead of peak demand</span>
+        <span>Ignoring fittings, quick disconnects, and regulator restrictions</span>
+        <span>Using long runs without increasing pipe diameter</span>
+        <span>Not accounting for multiple devices firing simultaneously</span>
+        <span>Choosing aggressive velocity targets with no safety margin</span>
       </div>
     </div>
   </div>
@@ -904,6 +904,14 @@
       "Check regulators, fittings, valves, hose, and branch drops also. These often create more restriction than the main pipe.";
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateAirLine();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'air_line_size_calculator'});
+    }
   }
 
   function loadExample(){

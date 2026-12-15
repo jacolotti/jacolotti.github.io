@@ -725,7 +725,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateFrameRigidity(); gtag('event','calculator_run',{'calculator':'frame_rigidity'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'frame_rigidity'});">
@@ -1317,7 +1317,7 @@ S = I / c</code>
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
 
-        if (od <= 0 || id < 0 || od <= id) {
+        if (od <= 0 || id < 0 || od <= id || !(document.getElementById('innerDiameter').valueAsNumber >= 0)) {
           valid = false;
           message = 'Outer diameter must be larger than inner diameter.';
         } else {
@@ -1367,6 +1367,11 @@ S = I / c</code>
       var stiffness = 0;
       var valid = true;
       var message = 'Frame rigidity estimated. Compare deflection to the actual process tolerance, not just a general rule.';
+      if (yieldStrength <= 0 || !(document.getElementById('deflectionLimit').valueAsNumber >= 0)) {
+        valid = false;
+        message = 'Enter positive yield strength and a nonnegative deflection limit.';
+      }
+
 
       if (!props.valid) {
         valid = false;
@@ -1472,6 +1477,14 @@ S = I / c</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(deflection <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateFrameRigidity();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'frame_rigidity_estimator'});
       }
     }
 

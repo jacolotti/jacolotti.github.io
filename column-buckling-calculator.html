@@ -710,7 +710,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateColumnBuckling(); gtag('event','calculator_run',{'calculator':'column_buckling'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'column_buckling'});">
@@ -1302,7 +1302,7 @@ SFyield = yield strength / σc</code>
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
 
-        if (od <= 0 || id < 0 || od <= id) {
+        if (od <= 0 || id < 0 || od <= id || !(document.getElementById('innerDiameter').valueAsNumber >= 0)) {
           valid = false;
           message = 'Outer diameter must be larger than inner diameter.';
         } else {
@@ -1359,6 +1359,15 @@ SFyield = yield strength / σc</code>
       var slendernessRatio = 0;
       var valid = true;
       var message = 'Column buckling estimate calculated. Check end restraints, eccentric loading, base stiffness, and bracing before relying on this result.';
+      if (!(document.getElementById('appliedLoad').valueAsNumber >= 0)) {
+        valid = false;
+        message = 'Enter a nonnegative compressive load.';
+      }
+      if (yieldStrength <= 0) {
+        valid = false;
+        message = 'Enter positive yield strength.';
+      }
+
 
       if (!props.valid) {
         valid = false;
@@ -1409,6 +1418,9 @@ SFyield = yield strength / σc</code>
       if (!valid) {
         statusBox.classList.add('warn');
         statusBox.textContent = message;
+      } else if (appliedLoad === 0) {
+        statusBox.classList.add('warn');
+        statusBox.textContent = 'No load applied. Safety factors are undefined at zero load.';
       } else if (bucklingSafetyFactor < 1.5 || yieldSafetyFactor < 1.5) {
         statusBox.classList.add('bad');
         statusBox.textContent = 'Low safety margin. Increase section size, shorten unsupported length, improve bracing, reduce load, or redesign the support before relying on this column.';
@@ -1418,6 +1430,14 @@ SFyield = yield strength / σc</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(criticalLoad <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateColumnBuckling();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'column_buckling_calculator'});
       }
     }
 

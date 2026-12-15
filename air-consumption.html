@@ -350,7 +350,7 @@
       margin-top:12px;
     }
 
-    .internal-links a{
+    .internal-links a, .internal-links > span{
       display:inline-block;
       padding:10px 12px;
       background:white;
@@ -725,7 +725,7 @@
       </div>
 
       <div class="button-row">
-        <button class="btn btn-primary" onclick="calculateAirConsumption(); gtag('event','air_consumption_calculation');">Calculate Air Usage</button>
+        <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate Air Usage</button>
         <button class="btn btn-secondary" onclick="loadStandardExample(); gtag('event','air_consumption_example');">Load Example</button>
         <button class="btn btn-secondary" onclick="clearCalculator(); gtag('event','air_consumption_clear');">Reset Fields</button>
       </div>
@@ -882,11 +882,11 @@
       <div class="cta-box" style="margin-top:22px;">
         <h3>Common mistakes in pneumatic air sizing</h3>
         <div class="internal-links" style="margin-top:0;">
-          <a href="javascript:void(0)">Ignoring retract side air usage on double-acting cylinders</a>
-          <a href="javascript:void(0)">Not accounting for multiple actuators firing simultaneously</a>
-          <a href="javascript:void(0)">Undersized valves restricting flow at high cycle rates</a>
-          <a href="javascript:void(0)">Pressure drop from long or undersized air lines</a>
-          <a href="javascript:void(0)">Assuming ideal conditions instead of using a practical factor</a>
+          <span>Ignoring retract side air usage on double-acting cylinders</span>
+          <span>Not accounting for multiple actuators firing simultaneously</span>
+          <span>Undersized valves restricting flow at high cycle rates</span>
+          <span>Pressure drop from long or undersized air lines</span>
+          <span>Assuming ideal conditions instead of using a practical factor</span>
         </div>
       </div>
     </div>
@@ -956,7 +956,7 @@
         return null;
       }
 
-      if(rod < 0){
+      if(document.getElementById("rod").value === "" || rod < 0){
         output.innerHTML = "<strong>Please enter a rod diameter of 0 or greater.</strong>";
         scrollToOutput();
         return null;
@@ -980,7 +980,7 @@
         return null;
       }
 
-      if(cpm < 0){
+      if(document.getElementById("cpm").value === "" || cpm < 0){
         output.innerHTML = "<strong>Please enter cycles per minute of 0 or greater.</strong>";
         scrollToOutput();
         return null;
@@ -1061,6 +1061,13 @@
 
       scrollToOutput();
       return calculationData;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateAirConsumption();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'air_consumption'});
+      }
     }
 
     function clearCalculator(){

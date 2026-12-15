@@ -565,7 +565,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateConveyorSpeed(); gtag('event','conveyor_speed_calculation');">Calculate Speed</button>
+      <button onclick="calculateAndTrack()">Calculate Speed</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
@@ -695,6 +695,14 @@
       ppm.toFixed(2) + " parts/min";
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateConveyorSpeed();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'conveyor_speed'});
+    }
   }
 
   function resetCalculator(){

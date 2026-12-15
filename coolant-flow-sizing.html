@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="canonical" href="https://automationcalculators.net/coolant-flow-calculator.html">
+  <link rel="canonical" href="https://automationcalculators.net/coolant-flow-sizing.html">
   <meta name="robots" content="index, follow">
   <meta name="author" content="AutomationCalculators.net">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -701,7 +701,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateCoolantFlow(); gtag('event','weld_coolant_flow_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="resetCoolantForm(); gtag('event','weld_coolant_flow_reset');">Reset</button>
     </div>
 
@@ -1206,14 +1206,17 @@
       }
     };
 
-    if (typeof gtag === 'function') {
-      gtag('event', 'calculator_used', {
-        tool: 'weld_coolant_flow',
-        component_type: document.getElementById('componentType').value
-      });
-    }
+
 
     scrollToResults();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateCoolantFlow();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'coolant_flow_sizing'});
+    }
   }
 
   function resetCoolantForm() {

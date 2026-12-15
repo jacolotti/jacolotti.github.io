@@ -686,7 +686,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateCriticalSpeed(); gtag('event','calculator_run',{'calculator':'shaft_critical_speed'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'shaft_critical_speed'});">
@@ -1153,7 +1153,7 @@ Overhung tip deflection, bearing span L and extension a:
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
 
-        if (od <= 0 || id < 0 || od <= id) {
+        if (od <= 0 || id < 0 || od <= id || !(document.getElementById('innerDiameter').valueAsNumber >= 0)) {
           valid = false;
           message = 'Outer diameter must be larger than inner diameter.';
         } else {
@@ -1233,6 +1233,11 @@ Overhung tip deflection, bearing span L and extension a:
         message = 'Static deflection must be greater than zero.';
       }
 
+      if (['operatingRpm','targetSeparation'].some(id => !(document.getElementById(id).valueAsNumber >= 0))) {
+        valid = false;
+        message = 'Enter nonnegative operating speed and separation target.';
+      }
+
       var criticalSpeed = valid ? 187.7 / Math.sqrt(deflection) : 0;
       var speedRatio = criticalSpeed > 0 ? operatingRpm / criticalSpeed : 0;
       var separation = criticalSpeed > 0 ? Math.abs(criticalSpeed - operatingRpm) / criticalSpeed * 100 : 0;
@@ -1273,6 +1278,14 @@ Overhung tip deflection, bearing span L and extension a:
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateCriticalSpeed();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'shaft_critical_speed_calculator'});
       }
     }
 

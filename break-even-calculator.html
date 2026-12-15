@@ -650,7 +650,7 @@
     </div>
 
     <div class="button-row">
-      <button class="primary-btn" onclick="calculateBreakEven();">Calculate Break-Even</button>
+      <button class="primary-btn" onclick="calculateAndTrack()">Calculate Break-Even</button>
       <button class="secondary" onclick="loadExample();">Load Example</button>
       <button class="ghost" onclick="clearBreakEven();">Clear</button>
     </div>
@@ -869,6 +869,13 @@
     const projectCost = parseFloat(document.getElementById("projectCost").value) || 0;
     const annualSavings = parseFloat(document.getElementById("annualSavings").value) || 0;
     const annualOperatingCost = parseFloat(document.getElementById("annualOperatingCost").value) || 0;
+    if (!(projectCost > 0) || document.getElementById("annualOperatingCost").value === "" ||
+        [...document.querySelectorAll('input[type="number"]')].some(el => el.validity.badInput || el.valueAsNumber < 0)) {
+      window.lastBreakEvenCalculation = null;
+      document.getElementById("breakEvenOutput").textContent = "Enter a positive project cost and nonnegative savings and operating costs. Enter 0 for no added costs.";
+      return;
+    }
+
 
     const netSavings = annualSavings - annualOperatingCost;
     const monthlyNetSavings = netSavings / 12;
@@ -899,13 +906,7 @@
       interpretation = "This project has a longer payback period. Recheck project cost and savings assumptions, or identify strategic benefits beyond direct financial payback.";
     }
 
-    gtag('event','tool_calculation',{
-      tool:'break_even',
-      project_cost:projectCost,
-      annual_savings:annualSavings,
-      annual_operating_cost:annualOperatingCost,
-      break_even_months:parseFloat(breakEvenMonths.toFixed(1))
-    });
+
 
     window.lastBreakEvenCalculation = {
       inputs:{projectCost,annualSavings,annualOperatingCost},
@@ -964,6 +965,14 @@
       "<br><br><strong>Next Step:</strong> Verify the savings assumptions, then compare this result against the automation ROI calculator.";
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateBreakEven();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'break_even_calculator'});
+    }
   }
 
   function loadExample(){

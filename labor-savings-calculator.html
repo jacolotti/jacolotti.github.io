@@ -190,7 +190,7 @@ Labor Savings = Hours Saved × Labor Rate × Shifts × Days
 </div>
 
 <br>
-<button onclick="calc()">Calculate</button>
+<button onclick="calculateAndTrack()">Calculate</button>
 
 <div class="result" id="result">
 Enter values to calculate.
@@ -292,6 +292,14 @@ results:{annualLaborSavings:annual}
 
 document.getElementById("result").innerHTML =
 "<strong>Annual Labor Savings:</strong> $" + annual.toLocaleString();
+  return true;
+}
+
+function calculateAndTrack() {
+  const success = calc();
+  if (typeof gtag === 'function') {
+    gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'labor_savings_calculator'});
+  }
 }
 </script>
 

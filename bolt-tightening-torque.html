@@ -949,7 +949,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateTorque();">Calculate Torque</button>
+      <button onclick="calculateAndTrack()">Calculate Torque</button>
       <button class="secondary" onclick="loadGeneralM10Example();">Load Example</button>
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
@@ -1413,13 +1413,7 @@
       warningHtml += "<div class='" + cls + "'>" + w + "</div><br>";
     });
 
-    gtag('event','tool_calculation',{
-      tool:'bolt_tightening_torque',
-      bolt_size:boltSize,
-      property_class:propertyClass,
-      proof_percent:proofPercent,
-      thread_series:threadSeries
-    });
+
 
     output.innerHTML =
       "<strong>Bolt Tightening Torque Estimate</strong>" +
@@ -1498,6 +1492,14 @@
     };
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateTorque();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bolt_tightening_torque'});
+    }
   }
 
   function resetCalculator(){

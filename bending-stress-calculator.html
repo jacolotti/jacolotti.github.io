@@ -723,7 +723,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateBendingStress(); gtag('event','calculator_run',{'calculator':'bending_stress'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'bending_stress'});">
@@ -1233,7 +1233,7 @@ S = section modulus</code>
       } else if (shape === 'round_tube') {
         var od = getValue('outerDiameter');
         var id = getValue('innerDiameter');
-        if (od > id) {
+        if (od > id && id >= 0 && document.getElementById('innerDiameter').value !== '') {
           I = Math.PI * (Math.pow(od, 4) - Math.pow(id, 4)) / 64;
           c = od / 2;
         }
@@ -1250,6 +1250,17 @@ S = section modulus</code>
       var yieldStrength = getValue('yieldStrength');
       var M = calculateMoment();
       var props = calculateSectionProperties();
+      var mode = document.getElementById('loadCase').value;
+      if (!(props.S > 0 && yieldStrength > 0 && M > 0 && Number.isFinite(M / props.S)) ||
+          (mode !== 'direct_moment' && getValue('span') <= 0)) {
+        ['momentResult','inertiaResult','sectionModulusResult','stressResult','safetyFactorResult']
+          .forEach(id => document.getElementById(id).textContent = '—');
+        var warning = document.getElementById('statusBox');
+        warning.className = 'status warn';
+        warning.textContent = 'Check section dimensions, yield strength and loading. Enter a positive bending moment or a load producing one. Tube ID must be nonnegative and smaller than OD.';
+        window.lastBendingStressCalculation = null;
+        return;
+      }
       var stress = props.S > 0 ? M / props.S : 0;
       var safetyFactor = stress > 0 ? yieldStrength / stress : 0;
 
@@ -1312,6 +1323,14 @@ S = section modulus</code>
           stressUnit: stressUnit
         }
       } : null;
+      return true;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateBendingStress();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bending_stress_calculator'});
+      }
     }
 
     function resetCalculator() {
