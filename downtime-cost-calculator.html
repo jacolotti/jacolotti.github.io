@@ -886,6 +886,13 @@
     let scrapCost = parseFloat(document.getElementById("scrapCost").value) || 0;
     let otherCost = parseFloat(document.getElementById("otherCost").value) || 0;
 
+    if (["rate", "value", "downtime"].some(id => document.getElementById(id).value === "")
+        || [rate, value, downtime, laborRate, peopleAffected, overtimeCost, scrapCost, otherCost]
+          .some(v => !Number.isFinite(v) || v < 0)) {
+      window.lastDowntimeCostCalculation = null;
+      document.getElementById("result").textContent = "Please enter rate, part value and duration. All entries must be nonnegative.";
+      return;
+    }
     let lostParts = rate * downtime;
     let lostProductionCost = rate * value * downtime;
     let laborCost = laborRate * peopleAffected * downtime;

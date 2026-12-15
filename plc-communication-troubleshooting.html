@@ -1573,8 +1573,14 @@ function showResults(){
   }
 
   let html = "";
+  // Preserve reported physical symptoms ahead of protocol-based guesses.
+  if (powerCondition === "unstable") {
+    likelyCause = "Unstable power or brownout condition affecting communications";
+  } else if (linkCondition === "bad") {
+    likelyCause = "Physical layer issue";
+  }
   html += "<h3>Troubleshooting Results</h3>";
-  html += "<div class='result-section'><strong>Most Likely Root Cause</strong>" + likelyCause + "</div>";
+  html += "<div class='result-section'><strong>First area to check</strong>" + likelyCause + "</div>";
   html += "<div class='result-section'><strong>Likely Causes</strong>" + addList(uniqueList(likelyCauses)) + "</div>";
   html += "<div class='result-section'><strong>What To Test First</strong>" + addList(uniqueList(testFirst)) + "</div>";
 

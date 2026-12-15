@@ -960,11 +960,81 @@
       return text.toLowerCase().trim();
     }
 
+    // Match calculator names before broad symptom rules such as "time" or "torque".
+    const toolNames = {
+      "adhesive-usage-calculator": "Adhesive Usage Calculator",
+      "air-consumption": "Pneumatic Air Consumption Calculator",
+      "air-line-size-calculator": "Compressed Air Line Size Calculator",
+      "analog-scaling": "PLC Analog Scaling Calculator",
+      "automation-roi": "Automation ROI Calculator",
+      "beam-deflection-calculator": "Beam Deflection Calculator",
+      "beam-load-calculator": "Beam Load & Reaction Calculator",
+      "bearing-life-calculator": "Bearing Life Calculator",
+      "bending-stress-calculator": "Bending Stress Calculator",
+      "bolt-shear-joint-separation-calculator": "Bolt Shear & Joint Separation Calculator",
+      "bolt-tightening-torque": "Bolt Tightening Torque Calculator",
+      "bolt-torque-chart": "Bolt Torque Chart",
+      "break-even-calculator": "Break-Even Calculator",
+      "cfm-scfm-psi-calculator": "CFM SCFM PSI Calculator",
+      "column-buckling-calculator": "Column Buckling Calculator",
+      "conveyor-speed": "Conveyor Speed Calculator",
+      "coolant-flow-sizing": "Resistance Welding Coolant Flow & Line Sizing Calculator",
+      "downtime-cost-calculator": "Downtime Cost Calculator",
+      "frame-rigidity-estimator": "Frame Rigidity Estimator",
+      "gear-ratio": "Gear Ratio Calculator",
+      "gearbox-torque": "Gearbox Output Torque Calculator",
+      "gusset-plate-bracket-calculator": "Gusset Plate & Bracket Stiffness Calculator",
+      "hp-torque-rpm-calculator": "HP Torque RPM Calculator",
+      "labor-savings-calculator": "Labor Savings Calculator",
+      "metric-tap-drill-chart": "Metric Tap Drill Chart (M3–M20)",
+      "motor-fla-calculator": "Motor Full Load Current Calculator",
+      "motor": "Conveyor Motor Sizing Calculator",
+      "multi-stage-torque-sequence": "Multi-Stage Torque Sequence Calculator",
+      "pattern-timing-calculator": "Adhesive Pattern Timing Calculator",
+      "plate-deflection-calculator": "Plate Deflection Calculator",
+      "plc-pulse-capture": "PLC Scan Time & Pulse Capture",
+      "pneumatic-speed": "Pneumatic Cylinder Speed Calculator",
+      "pneumatic": "Pneumatic Cylinder Force Calculator",
+      "projection-weld": "Projection Weld Starting Parameter Calculator",
+      "psi-to-force-calculator": "PSI to Force Calculator",
+      "robot-payload": "Robot Payload Calculator",
+      "robot-reach": "Robot Reach Calculator",
+      "robot": "Robot Cycle Time Calculator",
+      "safety-distance": "Safety Distance Calculator",
+      "section-modulus-calculator": "Section Modulus & Moment of Inertia Calculator",
+      "servo-torque": "Servo Motor Torque Calculator",
+      "shaft-critical-speed-calculator": "Shaft Critical Speed Calculator",
+      "shaft-deflection-calculator": "Shaft Deflection Calculator",
+      "spot-weld": "Resistance Spot Weld Starting Parameter Calculator",
+      "torque-angle": "Torque Angle Calculator",
+      "torque-clamp-load": "Torque to Clamp Load Calculator",
+      "voltage-drop": "Voltage Drop Calculator for PLC Panels, 24VDC Controls, and Real Machine Wiring",
+      "weld-size-calculator": "Weld Size Calculator",
+      "wire-gauge-amps": "Wire Gauge vs Amps Chart",
+      "wire-size-calculator": "Wire Size Calculator for Controls Panels, Machine Wiring, Motors, and Field Devices"
+    };
+    function toolKey(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/ calculator$/, "");
+    }
+
     function findByKeyword() {
       const input = normalizeText(document.getElementById("keywordInput").value);
 
       if (!input) {
         alert("Please type your issue first.");
+        return;
+      }
+
+      const query = toolKey(input);
+      const slug = Object.keys(toolNames).find(key => toolKey(key) === query)
+        || Object.keys(toolNames).find(key => toolKey(toolNames[key]) === query);
+      if (slug) {
+        showResult({
+          title: toolNames[slug],
+          description: "Open the matching tool to enter your values.",
+          primaryText: "Open " + toolNames[slug],
+          primaryUrl: "/" + slug + ".html"
+        }, "Exact tool name");
         return;
       }
 

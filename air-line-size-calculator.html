@@ -605,7 +605,7 @@
     </div>
 
     <p class="note">
-      This calculator uses a practical sizing method based on air velocity and a simple line-length penalty. It is intended for early design and troubleshooting. Final sizing should also consider fittings, quick disconnects, regulators, filters, hose restrictions, branch drops, simultaneous demand, and allowable pressure drop at peak flow. The existing sizing logic was preserved from your current page. :contentReference[oaicite:1]{index=1}
+      This calculator uses a practical sizing method based on air velocity and a simple line-length penalty. It is intended for early design and troubleshooting. Final sizing should also consider fittings, quick disconnects, regulators, filters, hose restrictions, branch drops, simultaneous demand, and allowable pressure drop at peak flow.
     </p>
   </div>
 </section>
@@ -881,7 +881,7 @@
 
     result.innerHTML =
       "<strong>Recommended Line Size</strong><br>" +
-      formatSizeLabel(selectedSize) + "<br><br>" +
+      (selectedVelocity > velocityTarget ? "No listed size meets target" : formatSizeLabel(selectedSize)) + "<br><br>" +
 
       "<strong>Estimated Actual Flow in Line</strong><br>" +
       roundTo(actualCFM, 2) + " ACFM<br><br>" +
@@ -889,11 +889,13 @@
       "<strong>Length-Adjusted Flow Used for Sizing</strong><br>" +
       roundTo(adjustedFlow, 2) + " ACFM<br><br>" +
 
-      "<strong>Estimated Air Velocity at Recommended Size</strong><br>" +
+      "<strong>Estimated air velocity at " + formatSizeLabel(selectedSize) + " ID</strong><br>" +
+      roundTo(selectedVelocity / lengthPenalty, 1) + " ft/s<br><br>" +
+      "<strong>Velocity with length allowance</strong><br>" +
       roundTo(selectedVelocity, 1) + " ft/s<br><br>" +
 
       "<strong>Next Size Up for Extra Margin</strong><br>" +
-      formatSizeLabel(nextSize) + "<br><br>" +
+      (nextSize === selectedSize ? "Beyond table" : formatSizeLabel(nextSize)) + "<br><br>" +
 
       "<strong>Recommendation</strong><br>" +
       recommendation + "<br><br>" +

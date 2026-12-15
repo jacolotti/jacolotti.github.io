@@ -996,6 +996,7 @@
   const resultBox = document.getElementById("output");
   const structuredTextBox = document.getElementById("structuredText");
 
+  if (structuredTextBox) structuredTextBox.value = "";
   if (
     isNaN(rawInput) ||
     isNaN(rawMin) ||
@@ -1032,18 +1033,10 @@
   let percentOfRawRange = ((rawInput - rawMin) / rawSpan) * 100;
   let scaledValue = engMin + ((rawInput - rawMin) * engSpan) / rawSpan;
 
-  let clampedValue = scaledValue;
-  let status = "In Range";
-
-  if (rawInput < rawMin) {
-    status = "Below Raw Range";
-    clampedValue = engMin;
-  } else if (rawInput > rawMax) {
-    status = "Above Raw Range";
-    clampedValue = engMax;
-  }
-
-  const displayValue = Number(clampedValue).toFixed(decimals);
+  const clampedValue = clamp(scaledValue, Math.min(engMin, engMax), Math.max(engMin, engMax));
+  const status = rawInput < Math.min(rawMin, rawMax) ? "Below Raw Range"
+    : rawInput > Math.max(rawMin, rawMax) ? "Above Raw Range" : "In Range";
+  const displayValue = (mode === "clamp" ? clampedValue : scaledValue).toFixed(decimals);
 
   let statusClass = "result-good";
   if (status !== "In Range") {
@@ -1058,7 +1051,7 @@
     `Engineering Range: ${engMin} to ${engMax} ${units}\n` +
     `Mode: ${mode}\n` +
     `Scaled Value: ${Number(scaledValue).toFixed(decimals)} ${units}\n` +
-    `Clamped Value: ${displayValue} ${units}\n` +
+    `Clamped Value: ${clampedValue.toFixed(decimals)} ${units}\n` +
     `Percent of Raw Range: ${percentOfRawRange.toFixed(2)}%\n` +
     `Status: ${status}`;
 

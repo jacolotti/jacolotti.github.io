@@ -1070,7 +1070,7 @@
         return size;
       }
     }
-    return nominalSizes[nominalSizes.length - 1];
+    return null;
   }
 
   function formatNominalSize(size) {
@@ -1093,20 +1093,30 @@
   }
 
   function calculateCoolantFlow() {
-    const deviceCount = parseFloat(document.getElementById('deviceCount').value) || 0;
-    const flowPerDevice = parseFloat(document.getElementById('flowPerDevice').value) || 0;
-    const simultaneousFactor = parseFloat(document.getElementById('simultaneousFactor').value) || 1;
-    const safetyFactor = parseFloat(document.getElementById('safetyFactor').value) || 1;
-    const hoseId = parseFloat(document.getElementById('hoseId').value) || 0;
-    const equivalentLength = parseFloat(document.getElementById('equivalentLength').value) || 0;
-    const availablePressure = parseFloat(document.getElementById('availablePressure').value) || 0;
-    const allowableDrop = parseFloat(document.getElementById('allowableDrop').value) || 0;
-    const restrictionFactor = parseFloat(document.getElementById('restrictionFactor').value) || 1;
-    const maxPreferredVelocity = parseFloat(document.getElementById('maxPreferredVelocity').value) || 5;
+    const deviceCount = parseFloat(document.getElementById('deviceCount').value);
+    const flowPerDevice = parseFloat(document.getElementById('flowPerDevice').value);
+    const simultaneousFactor = parseFloat(document.getElementById('simultaneousFactor').value);
+    const safetyFactor = parseFloat(document.getElementById('safetyFactor').value);
+    const hoseId = parseFloat(document.getElementById('hoseId').value);
+    const equivalentLength = parseFloat(document.getElementById('equivalentLength').value);
+    const availablePressure = parseFloat(document.getElementById('availablePressure').value);
+    const allowableDrop = parseFloat(document.getElementById('allowableDrop').value);
+    const restrictionFactor = parseFloat(document.getElementById('restrictionFactor').value);
+    const maxPreferredVelocity = parseFloat(document.getElementById('maxPreferredVelocity').value);
     const coolantType = document.getElementById('coolantType').value;
 
-    if (deviceCount <= 0 || flowPerDevice <= 0 || hoseId <= 0 || equivalentLength <= 0) {
-      alert('Please enter valid values for device count, target flow, line size, and equivalent length.');
+    if (![deviceCount, flowPerDevice, simultaneousFactor, safetyFactor, hoseId, equivalentLength,
+          availablePressure, allowableDrop, restrictionFactor, maxPreferredVelocity].every(Number.isFinite)
+        || !Number.isInteger(deviceCount) || deviceCount < 1 || flowPerDevice <= 0 || hoseId <= 0
+        || equivalentLength < 1 || availablePressure < 0 || allowableDrop < 0 || restrictionFactor <= 0
+        || maxPreferredVelocity < 1 || simultaneousFactor < 0.1 || simultaneousFactor > 1
+        || safetyFactor < 1 || safetyFactor > 2) {
+      window.lastCoolantFlowCalculation = null;
+      document.querySelectorAll('#resultSection .result-value').forEach(el => el.textContent = '—');
+      document.getElementById('resultSection').style.display = 'block';
+      document.getElementById('warningBox').textContent = '';
+      document.getElementById('statusBox').textContent = 'Check all fields. Enter a positive whole device count, positive flow, length and velocity of at least 1, nonnegative pressure limits, simultaneous factor 0.1–1 and safety factor 1–2.';
+      scrollToResults();
       return;
     }
 
@@ -1123,7 +1133,7 @@
     document.getElementById('velocityResult').textContent = velocity.toFixed(2) + ' ft/s';
     document.getElementById('pressureDropResult').textContent = pressureDrop.toFixed(2) + ' psi';
     document.getElementById('pressureMarginResult').textContent = pressureMargin.toFixed(2) + ' psi';
-    document.getElementById('lineSizeResult').textContent = formatNominalSize(recommendedLine);
+    document.getElementById('lineSizeResult').textContent = recommendedLine === null ? 'No listed size meets velocity limit' : formatNominalSize(recommendedLine);
 
     const warnings = [];
     let goodMessage = 'This line size looks reasonable as a starting point. Still verify actual delivered flow at the machine.';
@@ -1152,7 +1162,9 @@
       warnings.push('Water/glycol usually adds some flow resistance compared to plain water. Treat this result as a screening estimate.');
     }
 
-    if (recommendedLine > hoseId) {
+    if (recommendedLine === null) {
+      goodMessage = 'Check a larger internal diameter or parallel branches.';
+    } else if (recommendedLine > hoseId) {
       goodMessage = 'The selected line looks small for the requested flow. The suggested minimum line size is larger.';
     }
 

@@ -599,7 +599,7 @@
                   <option value="simple_center">Between bearings, center point load</option>
                   <option value="simple_offset">Between bearings, off-center point load</option>
                   <option value="simple_udl">Between bearings, uniform load</option>
-                  <option value="overhung_end">Overhung load past one bearing</option>
+                  <option value="overhung_end">End load beyond right bearing (two simple supports)</option>
                 </select>
               </div>
 
@@ -697,7 +697,7 @@
             <div class="result-box">
               <h3>Estimated Maximum Deflection</h3>
               <div id="deflectionResult" class="result-value">—</div>
-              <div class="result-sub">Largest calculated shaft deflection.</div>
+              <div class="result-sub" id="deflectionDetail">Largest calculated shaft deflection.</div>
             </div>
 
             <div class="result-box">
@@ -818,8 +818,13 @@ Simply Supported, Uniform Load:
 δmax = 5 × w × L⁴ / (384 × E × I)
 Mmax = w × L² / 8
 
-Cantilever / Overhung End Load:
-δmax = P × a³ / (3 × E × I)
+Off-center load, b = distance to nearer support:
+δmax = P × b × (L² − b²)^(3/2) / (9 × √3 × E × I × L)
+
+Overhung end load beyond two bearings, span L and extension a:
+Negative left reaction requires hold-down. Compare absolute tip and span deflections.
+δtip = P × a² × (L + a) / (3 × E × I)
+δspan = P × a × L² / (9 × √3 × E × I)
 Mmax = P × a
 
 Bending Stress:
@@ -1281,14 +1286,9 @@ Bending Stress:
           rightReaction = P * a / L;
           moment = P * a * b / L;
 
-          var maxSide = Math.max(a, b);
-          var minSide = Math.min(a, b);
-
-          deflection = (P * minSide * (Math.pow(L, 2) - Math.pow(minSide, 2)) * Math.sqrt(3 * Math.pow(L, 2) - 4 * Math.pow(minSide, 2))) / (27 * E * props.I * L);
-
-          if (!isFinite(deflection) || deflection <= 0) {
-            deflection = (P * a * b * (L + maxSide)) / (27 * E * props.I);
-          }
+          var bNear = Math.min(a, b);
+          deflection = P * bNear * Math.pow(L * L - bNear * bNear, 1.5)
+            / (9 * Math.sqrt(3) * E * props.I * L);
         }
       }
 
@@ -1305,13 +1305,19 @@ Bending Stress:
           valid = false;
           message = 'Overhung distance must be greater than zero.';
         } else {
-          leftReaction = P;
-          rightReaction = 0;
+          leftReaction = -P * overhang / L;
+          rightReaction = P - leftReaction;
           moment = P * overhang;
-          deflection = (P * Math.pow(overhang, 3)) / (3 * E * props.I);
+          var tip = P * overhang * overhang * (L + overhang) / (3 * E * props.I);
+          var spanPeak = P * overhang * L * L / (9 * Math.sqrt(3) * E * props.I);
+          deflection = Math.max(tip, spanPeak);
         }
       }
 
+      if (valid && (!Number.isFinite(deflection) || deflection <= 0)) {
+        valid = false;
+        message = 'Enter a positive load. A point load directly at a simple support produces zero bending.';
+      }
       if (valid && props.S > 0) {
         stress = moment / props.S;
       }
@@ -1326,6 +1332,9 @@ Bending Stress:
       var stressUnit = system === 'imperial' ? 'psi' : 'MPa';
       var inertiaUnit = system === 'imperial' ? 'in⁴' : 'mm⁴';
 
+      document.getElementById('deflectionDetail').textContent = valid && loadCase === 'overhung_end'
+        ? 'Tip ' + formatNumber(tip, 5) + ' ' + lengthUnit + ' / Span peak ' + formatNumber(spanPeak, 5) + ' ' + lengthUnit + '. Verify hold-down at the left bearing.'
+        : 'Largest calculated shaft deflection.';
       if (!valid || deflection <= 0 || props.I <= 0) {
         document.getElementById('deflectionResult').textContent = '—';
         document.getElementById('inertiaResult').textContent = '—';
@@ -1340,11 +1349,7 @@ Bending Stress:
         document.getElementById('stressResult').textContent = formatNumber(stress, 2) + ' ' + stressUnit;
         document.getElementById('safetyFactorResult').textContent = safetyFactor > 0 ? formatNumber(safetyFactor, 2) + ':1' : '—';
 
-        if (loadCase === 'overhung_end') {
-          document.getElementById('reactionResult').textContent = 'Fixed-side reaction ≈ ' + formatNumber(leftReaction, 2) + ' ' + forceUnit;
-        } else {
-          document.getElementById('reactionResult').textContent = 'Left ' + formatNumber(leftReaction, 2) + ' ' + forceUnit + ' / Right ' + formatNumber(rightReaction, 2) + ' ' + forceUnit;
-        }
+        document.getElementById('reactionResult').textContent = 'Left ' + formatNumber(leftReaction, 2) + ' ' + forceUnit + ' / Right ' + formatNumber(rightReaction, 2) + ' ' + forceUnit;
       }
 
       var statusBox = document.getElementById('statusBox');

@@ -984,10 +984,10 @@
 
     if(
       isNaN(voltage) || voltage <= 0 ||
-      isNaN(efficiencyPercent) || efficiencyPercent <= 0 ||
-      isNaN(pf) || pf <= 0
+      isNaN(efficiencyPercent) || efficiencyPercent <= 0 || efficiencyPercent > 100 ||
+      isNaN(pf) || pf <= 0 || pf > 1
     ){
-      result.innerHTML = "<strong>Please enter valid voltage, efficiency, and power factor values greater than 0.</strong>";
+      result.innerHTML = "<strong>Please enter positive voltage, efficiency up to 100% and power factor up to 1. All three must be positive.</strong>";
       scrollToResult();
       return null;
     }

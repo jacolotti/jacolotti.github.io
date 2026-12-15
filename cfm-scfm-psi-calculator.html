@@ -801,6 +801,11 @@ function calculateAirFlow(){
   const actualTempR = airTempF + 459.67;
   const stdTempR = stdTempF + 459.67;
 
+  if (actualPressureAbs <= 0 || actualTempR <= 0 || stdTempR <= 0) {
+    result.textContent = "Please enter pressure above −14.7 psig and temperatures above −459.67 °F.";
+    return null;
+  }
+
   let convertedFlow;
   let modeText;
   let outputUnit;

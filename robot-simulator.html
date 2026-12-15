@@ -742,7 +742,7 @@
     <h2>How This Simulator Works</h2>
 
     <p class="description">
-      This simulator treats the robot as a simplified articulated arm. The target is treated as the tool center point location, and the model estimates a basic inverse kinematic pose using the upper arm length, forearm length, base height, and tool offset.
+      This simulator treats the robot as a simplified articulated arm. The tool stays horizontal and points away from the base. The target is the tool center point, and the model estimates a basic inverse kinematic pose using the upper arm length, forearm length, base height, and tool offset.
     </p>
 
     <p class="description">
@@ -1110,7 +1110,6 @@
     if (!event.value) {
       syncInputsFromTarget();
       updateRobotPose(false);
-      snapTargetToTcpTip();
     }
   });
 
@@ -1184,17 +1183,6 @@
     targetZ.value = target.position.y.toFixed(1);
   }
 
-  function snapTargetToTcpTip(){
-    const tcpWorld = new THREE.Vector3();
-    tcpTip.getWorldPosition(tcpWorld);
-
-    target.position.copy(tcpWorld);
-
-    targetX.value = tcpWorld.x.toFixed(1);
-    targetY.value = tcpWorld.z.toFixed(1);
-    targetZ.value = tcpWorld.y.toFixed(1);
-  }
-
   function updateFixture(){
     const w = Math.max(1, parseFloat(fixtureWidth.value) || 1);
     const d = Math.max(1, parseFloat(fixtureDepth.value) || 1);
@@ -1220,19 +1208,11 @@
     const tcpY = target.position.z;
     const tcpZ = target.position.y;
 
-    const yaw = Math.atan2(tcpY, tcpX || 0.0001);
-
-    const horizontalMag = Math.sqrt(tcpX * tcpX + tcpY * tcpY);
-    const ux = horizontalMag > 0.0001 ? tcpX / horizontalMag : 1;
-    const uy = horizontalMag > 0.0001 ? tcpY / horizontalMag : 0;
-
-    const wristX = tcpX - ux * tcp;
-    const wristY = tcpY - uy * tcp;
-    const wristZ = tcpZ;
-
-    const radial = Math.sqrt(tcpX * tcpX + tcpY * tcpY);
-    const wristRadial = Math.sqrt(wristX * wristX + wristY * wristY);
-    const vertical = wristZ - (8 + bh);
+    const yaw = Math.atan2(tcpY, tcpX);
+    const radial = Math.hypot(tcpX, tcpY);
+    // A close target can put the wrist behind the shoulder.
+    const wristRadial = radial - tcp;
+    const vertical = tcpZ - (8 + bh);
 
     const d = Math.sqrt(wristRadial * wristRadial + vertical * vertical);
 
@@ -1240,16 +1220,11 @@
     const minR = Math.abs(l1 - l2);
     const reachable = d <= maxR && d >= minR;
 
-    const clampedD = Math.min(Math.max(d, minR + 0.0001), maxR - 0.0001);
-
-    const cosElbow = THREE.MathUtils.clamp((l1*l1 + l2*l2 - clampedD*clampedD) / (2*l1*l2), -1, 1);
-    const elbowInterior = Math.acos(cosElbow);
-    const elbowAngle = Math.PI - elbowInterior;
-
-    const cosShoulder = THREE.MathUtils.clamp((clampedD*clampedD + l1*l1 - l2*l2) / (2 * l1 * clampedD), -1, 1);
-    const shoulderOffset = Math.acos(cosShoulder);
-    const lineAngle = Math.atan2(vertical, wristRadial);
-    const shoulderAngle = lineAngle + shoulderOffset;
+    const clampedD = Math.min(Math.max(d, minR), maxR);
+    const cosElbow = THREE.MathUtils.clamp((clampedD*clampedD - l1*l1 - l2*l2) / (2*l1*l2), -1, 1);
+    const elbowAngle = -Math.acos(cosElbow);
+    const shoulderAngle = Math.atan2(vertical, wristRadial) -
+      Math.atan2(l2 * Math.sin(elbowAngle), l1 + l2 * Math.cos(elbowAngle));
 
     radialDistance.textContent = radial.toFixed(1) + ' in';
     verticalOffset.textContent = (tcpZ - (8 + bh)).toFixed(1) + ' in';
@@ -1288,6 +1263,7 @@
     j1Group.rotation.y = -pose.yaw;
     shoulderPivot.rotation.z = pose.shoulder;
     elbowPivot.rotation.z = pose.elbow;
+    wristPivot.rotation.z = -(pose.shoulder + pose.elbow);
 
     const ok = lastReachable;
     target.material.color.set(ok ? 0xdc2626 : 0x7f1d1d);
@@ -1340,7 +1316,6 @@
   updateFixture();
   applyInputsToTarget();
   updateRobotPose(false);
-  snapTargetToTcpTip();
   animate();
 </script>
 
