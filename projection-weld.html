@@ -725,7 +725,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateProjectionWeld();">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1(); gtag('event','projection_weld_example',{'type':'weld_nut_button'});">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','projection_weld_clear');">Reset</button>
     </div>
@@ -1179,14 +1179,7 @@
     else if(partType === "stampedPart") typeLabel = "Multi-Projection Stamped Part";
     else typeLabel = "Custom Projection Part";
 
-    gtag('event', 'projection_weld_calculation', {
-      part_type: partType,
-      size: size,
-      projections: projections,
-      machine_type: machine,
-      material: material,
-      base_thickness_mm: baseThickness
-    });
+
 
     output.innerHTML =
       "<strong>Application Type</strong><br>" +
@@ -1258,6 +1251,14 @@
     };
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateProjectionWeld();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'projection_weld'});
+    }
   }
 
   function resetCalculator(){

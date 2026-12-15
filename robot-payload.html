@@ -624,7 +624,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateRobotPayload(); gtag('event','robot_payload_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1(); gtag('event','robot_payload_example',{'type':'standard_button'});">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','robot_payload_clear');">Reset</button>
     </div>
@@ -875,6 +875,14 @@
       interpretation;
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateRobotPayload();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'robot_payload'});
+    }
   }
 
   function resetCalculator(){

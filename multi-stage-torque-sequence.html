@@ -604,7 +604,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateSequence();">Calculate Sequence</button>
+        <button onclick="calculateAndTrack()">Calculate Sequence</button>
         <button class="secondary" onclick="loadRecommendedStages();">Load Recommended Stages</button>
         <button class="secondary" onclick="window.print(); gtag('event','torque_sequence_print');">Print Setup Sheet</button>
         <button class="ghost" onclick="resetCalculator();">Reset</button>
@@ -1042,16 +1042,18 @@
       html += "<br><br><strong>Total Programmed Angle</strong><br>" + totalAngle.toFixed(0) + "°";
     }
 
-    gtag('event', 'torque_sequence_calculate', {
-      brand: brand,
-      sequence_mode: sequenceMode,
-      stage_count: stageCount,
-      final_torque: finalTorque,
-      joint_preset: jointPreset
-    });
+
 
     document.getElementById("output").innerHTML = html;
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateSequence();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'multi_stage_torque_sequence'});
+    }
   }
 
   function resetCalculator(){

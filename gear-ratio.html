@@ -671,7 +671,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateGearRatio(); gtag('event','gear_ratio_calculate');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample();">Load Example</button>
       <button class="ghost" onclick="clearCalculator(); gtag('event','gear_ratio_clear');">Clear</button>
     </div>
@@ -967,6 +967,14 @@
       "</table>";
 
     document.getElementById("output").scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateGearRatio();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'gear_ratio'});
+    }
   }
 
   function clearCalculator(){

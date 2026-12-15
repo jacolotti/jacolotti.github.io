@@ -470,7 +470,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateBearingLife(); gtag('event','bearing_life_calculation');">Calculate Bearing Life</button>
+        <button onclick="calculateAndTrack()">Calculate Bearing Life</button>
         <button class="secondary" onclick="loadBallBearingExample(); gtag('event','bearing_life_example');">Load Example</button>
         <button class="ghost" onclick="clearCalculator(); gtag('event','bearing_life_clear');">Reset Fields</button>
       </div>
@@ -558,7 +558,7 @@
     const C = parseFloat(document.getElementById("dynamicRating").value);
     const P = parseFloat(document.getElementById("appliedLoad").value);
     const rpm = parseFloat(document.getElementById("rpm").value);
-    const p = parseFloat(document.getElementById("bearingType").value);
+    const p = document.getElementById("bearingType").value === "3.333" ? 10 / 3 : 3;
     const result = document.getElementById("result");
 
     if(isNaN(C) || C <= 0){
@@ -607,6 +607,14 @@
       lifeComment;
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateBearingLife();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bearing_life_calculator'});
+    }
   }
 
   function clearCalculator(){

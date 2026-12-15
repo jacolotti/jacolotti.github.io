@@ -122,3 +122,54 @@ vm.runInNewContext(excerpt('bin-simulator', 'function getSinglePartArea', '  han
 });
 assert.match(output.innerHTML,/inside bin bounds<\/strong><br>1.*4500\.0 px²/);
 console.log('Calculator and simulator checks passed');
+
+// Second audit. Exercise invalid transitions after a valid example.
+for (const field of ['machineStop','responseTime','intrusion','approachSpeed']) {
+  check('safety-distance', {[field]:''}, /Enter both/);
+}
+check('safety-distance', {machineStop:0}, /Enter both/);
+check('safety-distance', {}, /600\.0 mm/);
+check('safety-distance', {intrusion:0}, /480\.0 mm/);
+check('bearing-life-calculator', {bearingType:'3.333',dynamicRating:5000,appliedLoad:1800}, /30\.13 million/);
+check('weld-size-calculator', {weldCase:'eccentric_load',appliedLoad:14422.8}, /Requires weld group analysis.*0\.4:1/);
+check('weld-size-calculator', {weldCase:'direct_shear'}, /14,422\.8 lb/);
+check('voltage-drop', {voltage:12,current:50,length:250,awg:'16'}, /Infeasible/);
+check('metric-tap-drill-chart', {majorDiameter:8,pitch:1.25}, /6\.8 mm.*6\.75 mm/);
+check('metric-tap-drill-chart', {majorDiameter:12,pitch:1.75}, /10\.2 mm.*10\.25 mm/);
+for (const slug of ['automation-roi','break-even-calculator']) {
+  check(slug, {annualOperatingCost:-1000}, /nonnegative/);
+}
+for (const [slug, inputs] of [
+  [joint, {boltDiameter:-0.5}],
+  ['shaft-critical-speed-calculator', {operatingRpm:-600}],
+  ['beam-load-calculator', {loadCase:'simple_two_point',load2:-100}],
+  ['bending-stress-calculator', {shape:'round_tube',innerDiameter:-1}],
+  ['section-modulus-calculator', {shape:'round_tube',innerDiameter:-1}],
+  ['column-buckling-calculator', {appliedLoad:-1}],
+  [shaft, {yieldStrength:-1}]
+]) check(slug, inputs, /— —/);
+
+const tools = fs.readdirSync(root).filter(f => f.endsWith('.html') && /onclick="calc/i.test(read(f.slice(0,-5))));
+assert.ok(tools.length >= 50);
+for (const file of tools) {
+  const slug = file.slice(0,-5);
+  page(slug, (w,d) => {
+    const events = [];
+    w.gtag = (type, name, data) => {
+      if (type === 'event' && ['calculator_run','calculator_error'].includes(name)) events.push([name,data.calculator]);
+    };
+    d.querySelector('[onclick^="load" i]:not([onclick*="Saved"])')?.click();
+    if (slug === 'labor-savings-calculator') d.querySelectorAll('input[type=number]').forEach(el => el.value = 2);
+    assert.deepEqual(events, [], slug);
+    const button = d.querySelector('[onclick^="calc" i]');
+    button.click();
+    assert.deepEqual(events, [['calculator_run',slug.replaceAll('-','_')]], slug);
+    if (slug === 'safety-distance') {
+      d.getElementById('machineStop').value = '';
+      button.click();
+      assert.doesNotMatch(d.getElementById('output').textContent, /600\.0 mm/);
+      assert.deepEqual(events.slice(1), [['calculator_error','safety_distance']]);
+    }
+  });
+}
+console.log(tools.length + ' explicit calculation event checks passed');

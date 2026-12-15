@@ -655,7 +655,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateWeldSize(); gtag('event','calculator_run',{'calculator':'weld_size'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'weld_size'});">
@@ -684,9 +684,9 @@
             </div>
 
             <div class="result-box">
-              <h3>Estimated Allowable Load</h3>
+              <h3>Direct Shear Estimate (SF = 1)</h3>
               <div id="allowableLoadResult" class="result-value">—</div>
-              <div class="result-sub">Approximate load capacity using allowable weld stress.</div>
+              <div class="result-sub">Direct shear at SF = 1 only. This value excludes the target safety margin.</div>
             </div>
 
             <div class="result-box">
@@ -781,13 +781,15 @@ Adjusted Effective Area:
 Aeff = A × quality factor
 
 Factored Load:
-Pfactored = applied load × dynamic factor
+Pfactored = (applied load + moment add-on) × dynamic factor
+Use zero add-on for direct shear.
 
 Direct Weld Stress:
 τ = Pfactored / Aeff
 
 Allowable Load:
-Pallowable = allowable weld stress × Aeff
+Pallowable = allowable weld stress × Aeff / dynamic factor
+Direct shear only at SF = 1. The target factor is a separate comparison.
 
 Safety Factor:
 SF = allowable weld stress / calculated weld stress
@@ -1144,6 +1146,11 @@ Pcombined ≈ P + Pmoment</code>
         message = 'Weld size, weld length, and allowable weld stress must be greater than zero.';
       }
 
+      if (weldCase !== 'allowable_load' && appliedLoad <= 0) {
+        valid = false;
+        message = 'Enter a positive applied load.';
+      }
+
       if (dynamicFactor < 1) {
         valid = false;
         message = 'Dynamic factor must be 1.0 or greater.';
@@ -1179,7 +1186,7 @@ Pcombined ≈ P + Pmoment</code>
       if (valid && weldCase !== 'allowable_load') {
         factoredLoad = combinedLoad * dynamicFactor;
         weldStress = effectiveArea > 0 ? factoredLoad / effectiveArea : 0;
-        allowableLoad = allowableWeldStress * effectiveArea / dynamicFactor;
+        if (weldCase === 'direct_shear') allowableLoad = allowableWeldStress * effectiveArea / dynamicFactor;
         safetyFactor = weldStress > 0 ? allowableWeldStress / weldStress : 0;
       }
 
@@ -1199,7 +1206,8 @@ Pcombined ≈ P + Pmoment</code>
         document.getElementById('throatResult').textContent = formatNumber(throat, 4) + ' ' + lengthUnit;
         document.getElementById('areaResult').textContent = formatNumber(effectiveArea, 4) + ' ' + areaUnit;
         document.getElementById('stressResult').textContent = weldCase === 'allowable_load' ? 'N/A' : formatNumber(weldStress, 2) + ' ' + stressUnit;
-        document.getElementById('allowableLoadResult').textContent = formatNumber(allowableLoad, 2) + ' ' + forceUnit;
+        document.getElementById('allowableLoadResult').textContent = weldCase === 'eccentric_load'
+          ? 'Requires weld group analysis' : formatNumber(allowableLoad, 2) + ' ' + forceUnit;
         document.getElementById('safetyFactorResult').textContent = weldCase === 'allowable_load' ? 'N/A' : formatNumber(safetyFactor, 2) + ':1';
         document.getElementById('momentAddOnResult').textContent = weldCase === 'eccentric_load' ? formatNumber(momentAddOnLoad, 2) + ' ' + forceUnit : 'N/A';
       }
@@ -1210,6 +1218,10 @@ Pcombined ≈ P + Pmoment</code>
       if (!valid) {
         statusBox.classList.add('warn');
         statusBox.textContent = message;
+      } else if (weldCase === 'eccentric_load') {
+        statusBox.classList.add(safetyFactor < targetSafetyFactor ? 'bad' : 'warn');
+        statusBox.textContent = (safetyFactor < targetSafetyFactor ? 'Below target factor. ' : '') +
+          'The simplified eccentric stress estimate cannot establish capacity. Have a qualified engineer analyze the weld group.';
       } else if (weldCase === 'allowable_load') {
         statusBox.classList.add('good');
         statusBox.textContent = 'Allowable load estimated from weld size, length, allowable stress, quality factor, and dynamic factor.';
@@ -1222,6 +1234,14 @@ Pcombined ≈ P + Pmoment</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateWeldSize();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'weld_size_calculator'});
       }
     }
 

@@ -664,7 +664,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateBeamLoad(); gtag('event','calculator_run',{'calculator':'beam_load'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'beam_load'});">
@@ -1197,6 +1197,14 @@ Mmax = w × L² / 2</code>
         message = 'Span or beam length must be greater than zero.';
       }
 
+      const required = loadCase.endsWith('_udl') ? ['uniformLoad'] : ['load1'];
+      if (loadCase.endsWith('_offset') || loadCase === 'simple_two_point') required.push('position1');
+      if (loadCase === 'simple_two_point') required.push('load2', 'position2');
+      if (required.some(id => !(document.getElementById(id).valueAsNumber >= 0))) {
+        valid = false;
+        message = 'Enter nonnegative downward loads and positions for the selected load case.';
+      }
+
       if (valid && loadCase === 'simple_center') {
         totalLoad = P1;
         leftReaction = P1 / 2;
@@ -1311,6 +1319,14 @@ Mmax = w × L² / 2</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(totalLoad < 0 || maxMoment < 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateBeamLoad();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'beam_load_calculator'});
       }
     }
 

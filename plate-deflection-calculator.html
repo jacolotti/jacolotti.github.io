@@ -675,7 +675,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculatePlateDeflection(); gtag('event','calculator_run',{'calculator':'plate_deflection'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'plate_deflection'});">
@@ -1211,6 +1211,11 @@ Bending Stress:
       var stiffness = 0;
       var valid = true;
       var message = 'Plate deflection estimated. Compare this to the real process tolerance and support layout.';
+      if (yieldStrength <= 0 || !(document.getElementById('deflectionLimit').valueAsNumber >= 0)) {
+        valid = false;
+        message = 'Enter positive yield strength and a nonnegative deflection limit.';
+      }
+
 
       if (dynamicFactor < 1) {
         valid = false;
@@ -1319,6 +1324,14 @@ Bending Stress:
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(deflection <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculatePlateDeflection();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'plate_deflection_calculator'});
       }
     }
 

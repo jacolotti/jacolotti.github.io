@@ -491,7 +491,7 @@
         </div>
 
         <div class="button-row">
-          <button onclick="calculate()">Calculate</button>
+          <button onclick="calculateAndTrack()">Calculate</button>
           <button class="secondary" onclick="loadExampleTorque()">Load Example</button>
           <button class="ghost" onclick="resetCalculator()">Reset</button>
         </div>
@@ -608,6 +608,13 @@ function calculate(){
   const torqueValid = !isNaN(torque) && torque > 0;
   const rpmValid = !isNaN(rpm) && rpm > 0;
 
+  if (['hp','torque','rpm'].some(id => {
+    const field = document.getElementById(id);
+    return field.validity.badInput || (field.value !== '' && field.valueAsNumber <= 0);
+  })) {
+    result.textContent = "Enter two positive values and leave the unknown field blank.";
+    return false;
+  }
   if(hpValid && rpmValid && !torqueValid){
     let t = (hp * 5252) / rpm;
     result.innerHTML =
@@ -632,6 +639,15 @@ function calculate(){
   else{
     result.innerHTML = "<strong>Enter any two values greater than 0 to calculate the third.</strong>";
     scrollToResult();
+    return false;
+  }
+  return true;
+}
+
+function calculateAndTrack() {
+  const success = calculate();
+  if (typeof gtag === 'function') {
+    gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'hp_torque_rpm_calculator'});
   }
 }
 

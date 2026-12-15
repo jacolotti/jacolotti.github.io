@@ -948,7 +948,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateWireSize(); gtag('event','wire_size_calculation');">Calculate</button>
+        <button onclick="calculateAndTrack()">Calculate</button>
         <button class="secondary" onclick="loadExample1();">Load Example</button>
         <button class="ghost" onclick="resetCalculator(); gtag('event','wire_size_clear');">Reset</button>
       </div>
@@ -1301,6 +1301,14 @@
       }
 
       scrollToResult();
+      return true;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateWireSize();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'wire_size_calculator'});
+      }
     }
 
     function resetCalculator(){

@@ -797,7 +797,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateSpotWeld();">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1(); gtag('event','spot_weld_example',{'type':'galvanized_equal_button'});">Load Example</button>
       <button class="ghost" onclick="clearCalculator(); gtag('event','spot_weld_clear');">Reset</button>
     </div>
@@ -1162,13 +1162,7 @@
       balanceNote = "Sheet thicknesses are reasonably close, which usually improves starting-point predictability.";
     }
 
-    gtag('event', 'spot_weld_calculation', {
-      material: material,
-      machine_type: machine,
-      total_thickness_mm: totalThickness,
-      quality: quality,
-      stack_type: stackType
-    });
+
 
     output.innerHTML =
       "<strong>Total Thickness</strong><br>" +
@@ -1237,6 +1231,13 @@
 
     scrollToOutput();
     return calculationData;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateSpotWeld();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'spot_weld'});
+    }
   }
 
   function clearCalculator(){

@@ -770,7 +770,7 @@
     </div>
 
     <div class="button-row">
-      <button class="btn btn-primary" onclick="calculateServoTorque(); gtag('event','servo_torque_calculation');">Calculate Servo Torque</button>
+      <button class="btn btn-primary" onclick="calculateAndTrack()">Calculate Servo Torque</button>
       <button class="btn btn-secondary" onclick="loadExample1(); gtag('event','servo_torque_example_button');">Load Example</button>
       <button class="btn btn-secondary" onclick="clearCalculator(); gtag('event','servo_torque_clear');">Reset Fields</button>
     </div>
@@ -1152,13 +1152,7 @@
       helpTorque.value = recommendedMotorTorqueNm.toFixed(2) + " N·m recommended torque";
     }
 
-    if(typeof gtag === "function"){
-      gtag("event", "servo_torque_calculation", {
-        mode: mode,
-        gear_ratio: gearRatio,
-        safety_factor: safetyFactor
-      });
-    }
+
 
     output.innerHTML =
       "<strong>Application Mode</strong><br>" +
@@ -1263,6 +1257,13 @@
     window.currentCalculationData = calculationData;
 
     return calculationData;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateServoTorque();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'servo_torque'});
+    }
   }
 
   function clearCalculator(){

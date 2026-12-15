@@ -662,7 +662,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateBoltJoint(); gtag('event','calculator_run',{'calculator':'bolt_shear_joint_separation'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'bolt_shear_joint_separation'});">
@@ -1127,6 +1127,7 @@ Fslip = μ × Fremaining (simultaneous loading)</code>
       }
 
       var diameter = getValue('boltDiameter');
+      if (!(diameter > 0)) return 0;
       return Math.PI * Math.pow(diameter, 2) / 4;
     }
 
@@ -1207,6 +1208,14 @@ Fslip = μ × Fremaining (simultaneous loading)</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid;
+    }
+
+    function calculateAndTrack() {
+      const success = calculateBoltJoint();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bolt_shear_joint_separation_calculator'});
       }
     }
 

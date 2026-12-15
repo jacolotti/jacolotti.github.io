@@ -848,7 +848,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateTorqueAngle();">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
@@ -1171,11 +1171,7 @@
       interpretation = "This is a larger angle move. Make sure the joint, bolt, and tightening strategy are validated so the fastener is not being over-stretched or driven into unstable joint behavior.";
     }
 
-    gtag('event','tool_calculation',{
-      tool:'torque_angle',
-      bolt_size:boltSize,
-      angle:angle
-    });
+
 
     document.getElementById("output").innerHTML =
       "<strong>Torque-Angle Estimate</strong>" +
@@ -1250,6 +1246,14 @@
     };
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateTorqueAngle();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'torque_angle'});
+    }
   }
 
   function resetCalculator(){

@@ -788,7 +788,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculate(); gtag('event','pattern_timing_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','pattern_timing_clear');">Reset</button>
     </div>
@@ -1186,11 +1186,7 @@
       "<strong>Estimated Gun ON Time:</strong> " + (onTimeSec * 1000).toFixed(1) + " ms<br><br>" +
       recommendation;
 
-    gtag('event','tool_calculation',{
-      tool:'pattern_timing',
-      line_speed_m_min:lineSpeed,
-      on_time_ms:parseFloat((onTimeSec * 1000).toFixed(1))
-    });
+
 
     output.innerHTML =
       "<strong>Adhesive Pattern Timing Estimate</strong>" +
@@ -1284,6 +1280,14 @@
     };
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pattern_timing_calculator'});
+    }
   }
 
   function resetCalculator(){

@@ -696,7 +696,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculateClampLoad(); gtag('event','torque_clamp_load_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1(); gtag('event','torque_clamp_load_example',{'type':'m10_nm_button'});">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','torque_clamp_load_reset');">Reset</button>
     </div>
@@ -1042,6 +1042,14 @@
     };
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateClampLoad();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'torque_clamp_load'});
+    }
   }
 
   function resetCalculator(){

@@ -676,7 +676,7 @@
     </div>
 
     <div class="button-row">
-      <button class="primary-btn" onclick="calculateROI();">Calculate ROI</button>
+      <button class="primary-btn" onclick="calculateAndTrack()">Calculate ROI</button>
       <button class="secondary" onclick="loadExample();">Load Example</button>
       <button class="ghost" onclick="clearROI();">Clear</button>
     </div>
@@ -948,6 +948,13 @@
     const scrapSavings = parseFloat(document.getElementById("scrapSavings").value) || 0;
     const throughputSavings = parseFloat(document.getElementById("throughputSavings").value) || 0;
     const otherSavings = parseFloat(document.getElementById("otherSavings").value) || 0;
+    if (!(projectCost > 0) || document.getElementById("annualOperatingCost").value === "" ||
+        [...document.querySelectorAll('input[type="number"]')].some(el => el.validity.badInput || el.valueAsNumber < 0)) {
+      window.lastAutomationROICalculation = null;
+      document.getElementById("roiOutput").textContent = "Enter a positive project cost and nonnegative savings and operating costs. Enter 0 for no added costs.";
+      return;
+    }
+
 
     const detailedSavings = laborSavings + downtimeSavings + scrapSavings + throughputSavings + otherSavings;
     const grossAnnualSavings = detailedSavings > 0 ? detailedSavings : baseAnnualSavings;
@@ -985,13 +992,7 @@
       interpretation = "This is a longer payback project. It may still be worth doing for safety, quality, customer, or strategic reasons, but the financial case needs a careful review.";
     }
 
-    gtag('event','tool_calculation',{
-      tool:'automation_roi',
-      project_cost:projectCost,
-      annual_savings:grossAnnualSavings,
-      annual_operating_cost:annualOperatingCost,
-      roi_percent:parseFloat(roi.toFixed(2))
-    });
+
     window.lastAutomationROICalculation = {
       inputs:{projectCost,annualSavings:baseAnnualSavings,annualOperatingCost,laborSavings,downtimeSavings,scrapSavings,throughputSavings,otherSavings},
       results:{grossAnnualSavings,netSavings,roi,paybackYears,paybackMonths,monthlyNetSavings,fiveYearGrossSavings,fiveYearOperatingCost,fiveYearNetValue}
@@ -1057,6 +1058,14 @@
       "<br><br><strong>Next Step:</strong> Use the break-even calculator and document the assumptions behind the savings number before presenting the project.";
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateROI();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'automation_roi'});
+    }
   }
 
   function loadExample(){

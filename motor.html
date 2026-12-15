@@ -579,7 +579,7 @@
     </div>
 
     <div class="button-row">
-      <button onclick="calculate(); gtag('event','conveyor_motor_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample();">Load Example</button>
       <button class="ghost" onclick="clearCalculator(); gtag('event','conveyor_motor_clear');">Reset</button>
     </div>
@@ -789,6 +789,13 @@
       roller_rpm: rollerRPM.toFixed(2),
       required_power_kw: powerKw.toFixed(3)
     };
+  }
+
+  function calculateAndTrack() {
+    const success = calculate();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'motor'});
+    }
   }
 
   function clearCalculator(){

@@ -685,7 +685,7 @@
             </div>
 
             <div class="button-row">
-              <button class="btn btn-primary" type="button" onclick="calculateGussetBracket(); gtag('event','calculator_run',{'calculator':'gusset_bracket'});">
+              <button class="btn btn-primary" type="button" onclick="calculateAndTrack()">
                 Calculate
               </button>
               <button class="btn btn-secondary" type="button" onclick="resetCalculator(); gtag('event','calculator_reset',{'calculator':'gusset_bracket'});">
@@ -1220,6 +1220,11 @@ Reduction % = (1 - δgusset / δoriginal) × 100</code>
       var safetyFactor = 0;
       var valid = true;
       var message = 'Gusset improvement estimated. Verify welds, bolts, base plate, and frame stiffness before relying on the bracket.';
+      if (yieldStrength <= 0 || !(document.getElementById('deflectionLimit').valueAsNumber >= 0)) {
+        valid = false;
+        message = 'Enter positive yield strength and a nonnegative deflection limit.';
+      }
+
 
       if (dynamicFactor < 1) {
         valid = false;
@@ -1319,6 +1324,14 @@ Reduction % = (1 - δgusset / δoriginal) × 100</code>
       } else {
         statusBox.classList.add('good');
         statusBox.textContent = message;
+      }
+      return valid && !(originalDeflection <= 0);
+    }
+
+    function calculateAndTrack() {
+      const success = calculateGussetBracket();
+      if (typeof gtag === 'function') {
+        gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'gusset_plate_bracket_calculator'});
       }
     }
 

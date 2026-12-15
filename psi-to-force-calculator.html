@@ -523,7 +523,7 @@
       </div>
 
       <div class="button-row">
-        <button onclick="calculateForce(); gtag('event','psi_force_calculation');">Calculate</button>
+        <button onclick="calculateAndTrack()">Calculate</button>
         <button class="secondary" onclick="loadExample1();">Load Example</button>
         <button class="ghost" onclick="resetCalculator(); gtag('event','psi_force_clear');">Reset</button>
       </div>
@@ -710,6 +710,14 @@
       interpretation;
 
     scrollToResult();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateForce();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'psi_to_force_calculator'});
+    }
   }
 
   function resetCalculator(){

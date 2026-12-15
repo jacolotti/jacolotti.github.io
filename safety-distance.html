@@ -436,7 +436,7 @@
 
   <section class="section">
     <div class="section-label">What this calculator does</div>
-    <h2>Estimate Required Safety Distance for Machine Guarding</h2>
+    <h2>Preliminary Safety Distance Estimate for Machine Guarding</h2>
 
     <p class="description">
       This calculator estimates the minimum separation distance between a safeguarding device and a machine hazard using stop time, safety system response time, approach speed, and intrusion factor.
@@ -513,7 +513,7 @@
 
   <section class="section" id="calculator">
     <div class="section-label">Calculator</div>
-    <h2>Estimate Required Safety Distance</h2>
+    <h2>Preliminary Safety Distance Estimate</h2>
 
     <p class="description">
       Enter the machine stop time, safety system response time, approach speed, and intrusion factor to estimate the required safety distance.
@@ -537,27 +537,27 @@
     <div class="controls">
       <div class="control-group">
         <label for="machineStop">Machine Stop Time (ms)</label>
-        <input id="machineStop" type="number" value="250" min="0" step="1">
+        <input id="machineStop" required type="number" value="250" min="0" step="1">
       </div>
 
       <div class="control-group">
         <label for="responseTime">Safety System Response Time (ms)</label>
-        <input id="responseTime" type="number" value="50" min="0" step="1">
+        <input id="responseTime" required type="number" value="50" min="0" step="1">
       </div>
 
       <div class="control-group">
         <label for="approachSpeed">Approach Speed (mm/s)</label>
-        <input id="approachSpeed" type="number" value="1600" min="1" step="1">
+        <input id="approachSpeed" required type="number" value="1600" min="1" step="1">
       </div>
 
       <div class="control-group">
         <label for="intrusion">Intrusion Factor C (mm)</label>
-        <input id="intrusion" type="number" value="120" min="0" step="1">
+        <input id="intrusion" required type="number" value="120" min="0" step="1">
       </div>
     </div>
 
     <div class="button-row">
-      <button onclick="calculateSafetyDistance(); gtag('event','safety_distance_calculation');">Calculate</button>
+      <button onclick="calculateAndTrack()">Calculate</button>
       <button class="secondary" onclick="loadExample1();">Load Example</button>
       <button class="ghost" onclick="resetCalculator(); gtag('event','safety_distance_clear');">Reset</button>
     </div>
@@ -625,31 +625,21 @@
   }
 
   function calculateSafetyDistance(){
-    let machineStop = parseFloat(document.getElementById("machineStop").value) || 0;
-    let responseTime = parseFloat(document.getElementById("responseTime").value) || 0;
-    let approachSpeed = parseFloat(document.getElementById("approachSpeed").value) || 0;
-    let intrusion = parseFloat(document.getElementById("intrusion").value) || 0;
-
+    const [machineStop, responseTime, approachSpeed, intrusion] =
+      ["machineStop", "responseTime", "approachSpeed", "intrusion"].map(id => document.getElementById(id).valueAsNumber);
     const output = document.getElementById("output");
+    const totalTimeMs = machineStop + responseTime;
+    const totalTimeSec = totalTimeMs / 1000;
+    const safetyDistance = approachSpeed * totalTimeSec + intrusion;
 
-    if(machineStop < 0 || responseTime < 0 || approachSpeed <= 0 || intrusion < 0){
-      output.innerHTML = "<strong>Please enter valid values.</strong>";
+    if (!(machineStop > 0 && responseTime > 0 && approachSpeed >= 1 && intrusion >= 0)
+        || !Number.isFinite(safetyDistance * 10) || safetyDistance <= 0) {
+      output.textContent = "Enter both stop and response times above zero, an approach speed of at least 1 mm/s and an explicit nonnegative intrusion distance.";
       scrollToOutput();
       return;
     }
 
-    let totalTimeMs = machineStop + responseTime;
-    let totalTimeSec = totalTimeMs / 1000;
-    let safetyDistance = (approachSpeed * totalTimeSec) + intrusion;
-
-    let interpretation = "";
-    if(safetyDistance < 300){
-      interpretation = "This is a relatively compact estimated safety distance. Make sure the stopping performance, intrusion factor, and safeguarding method are all correct before assuming this is acceptable.";
-    } else if(safetyDistance < 800){
-      interpretation = "This is a moderate estimated safety distance that is common in many machine safeguarding layouts, but it still needs proper validation.";
-    } else {
-      interpretation = "This is a larger estimated safety distance. Review stop-time performance, safeguarding method, and whether the machine layout can practically support the required separation.";
-    }
+    const interpretation = "Preliminary estimate only. Distance is rounded up to 0.1 mm. Have a qualified specialist verify worst-case stopping time, all delays, device geometry and applicable standards before positioning a guard.";
 
     output.innerHTML =
       "<strong>Total Stop Time</strong><br>" +
@@ -658,13 +648,21 @@
       "<strong>Total Stop Time (seconds)</strong><br>" +
       totalTimeSec.toFixed(3) + " s<br><br>" +
 
-      "<strong>Required Safety Distance</strong><br>" +
-      safetyDistance.toFixed(1) + " mm<br><br>" +
+      "<strong>Preliminary Safety Distance</strong><br>" +
+      (Math.ceil(safetyDistance * 10) / 10).toFixed(1) + " mm<br><br>" +
 
       "<strong>Interpretation</strong><br>" +
       interpretation;
 
     scrollToOutput();
+    return true;
+  }
+
+  function calculateAndTrack() {
+    const success = calculateSafetyDistance();
+    if (typeof gtag === 'function') {
+      gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'safety_distance'});
+    }
   }
 
   function resetCalculator(){
