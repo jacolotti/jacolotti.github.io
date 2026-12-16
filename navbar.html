@@ -397,6 +397,22 @@
       padding: 9px 10px;
     }
   }
+  .nav-search{display:none}
+  @media(max-width:1250px){
+    .navbar:not(.open) .nav-search{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#0a548f;background:#eef5fc;border-radius:10px}
+    .navbar .menu-toggle{min-height:44px;width:auto}
+    .navbar-inner{gap:8px}
+  }
+  @media(min-width:1251px){
+    .navbar .nav-left,.navbar .nav-right,.navbar .nav-wrap{gap:4px}
+    .navbar .nav-link,.navbar .dropbtn{font-size:14px;padding:10px 8px}
+    .navbar .nav-left>a:first-child{display:none}
+  }
+  @media(min-width:1251px) and (max-width:1349px){
+    .navbar .nav-link,.navbar .dropbtn{padding-inline:6px}
+    .navbar .nav-left,.navbar .nav-right,.navbar .nav-wrap{gap:2px}
+    .navbar .navbar-inner{padding-inline:12px;gap:10px}
+  }
 </style>
 
 <div class="navbar" id="siteNavbar">
@@ -405,6 +421,9 @@
       Automation Tools
     </a>
 
+    <a href="/#find" class="nav-search" aria-label="Search tools">
+      <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+    </a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Navigation Menu" aria-expanded="false"
       onclick="
         const nav = document.getElementById('siteNavbar');
@@ -427,11 +446,11 @@
         <a href="/" class="nav-link" onclick="gtag('event','nav_click',{'location':'navbar','item':'home'});">Home</a>
 
         <a href="/photo-tool-finder.html" class="nav-link" onclick="gtag('event','nav_click',{'location':'navbar','item':'photo_tool_finder'});">
-          Photo Tool Finder
+          Photo finder
         </a>
 
         <a href="/problem-solver.html" class="nav-link" onclick="gtag('event','nav_click',{'location':'navbar','item':'problem_solver'});">
-          Start With Your Issue
+          Troubleshoot
         </a>
 
         <a href="/automation-calculators.html" class="nav-link" onclick="gtag('event','nav_click',{'location':'navbar','item':'all_calculators'});">
@@ -439,7 +458,7 @@
         </a>
 
         <a href="/saved-calculations.html" class="nav-link" onclick="gtag('event','nav_click',{'location':'navbar','item':'saved_calculations'});">
-          My Saved Tools
+          Saved tools
         </a>
 
         <div class="dropdown">
@@ -651,7 +670,7 @@
               <div class="mega-col">
                 <h4>Start Here</h4>
                 <div class="mega-links">
-                  <a href="/problem-solver.html" onclick="gtag('event','nav_click',{'location':'navbar','item':'problem_solver_resource'});">Start With Your Issue</a>
+                  <a href="/problem-solver.html" onclick="gtag('event','nav_click',{'location':'navbar','item':'problem_solver_resource'});">Troubleshoot</a>
                   <a href="/photo-tool-finder.html" onclick="gtag('event','nav_click',{'location':'navbar','item':'photo_tool_resource'});">Photo Tool Finder</a>
                   <a href="/automation-calculators.html" onclick="gtag('event','nav_click',{'location':'navbar','item':'all_calculators_resource'});">Automation Calculators Overview</a>
                   <a href="/reference-charts.html" onclick="gtag('event','nav_click',{'location':'navbar','item':'reference_charts'});">Reference Charts</a>

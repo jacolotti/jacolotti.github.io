@@ -525,6 +525,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -534,7 +536,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Frame Rigidity Estimator</h1>
+        <h1 id="ac-start">Frame Rigidity Estimator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate basic machine frame rigidity, member deflection, support stiffness, and load-path risk
           for automation frames, brackets, tooling plates, crossmembers, sensor stands, guards, and machine
@@ -542,9 +545,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'frame_rigidity','target':'calculator','location':'hero'});">
-            Open Estimator
-          </a>
+
           <a class="btn btn-secondary" href="/beam-deflection-calculator.html" onclick="gtag('event','page_cta_click',{'page':'frame_rigidity','target':'beam_deflection','location':'hero'});">
             Beam Deflection
           </a>
@@ -581,7 +582,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Frame Rigidity Estimator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateFrameRigidity();">
@@ -734,7 +736,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Estimated Deflection</h3>
               <div id="deflectionResult" class="result-value">—</div>
@@ -775,6 +777,7 @@
               Enter frame values to estimate rigidity.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1483,6 +1486,7 @@ S = I / c</code>
 
     function calculateAndTrack() {
       const success = calculateFrameRigidity();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'frame_rigidity_estimator'});
       }
@@ -1500,7 +1504,7 @@ S = I / c</code>
       calculateFrameRigidity();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

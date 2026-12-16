@@ -431,6 +431,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -439,12 +441,13 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Motors & Motion Calculator</div>
-    <h1>Gearbox Output Torque Calculator</h1>
+    <h1 id="ac-start">Gearbox Output Torque Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Calculate reducer output torque, output speed, and transmitted horsepower using motor torque, motor speed, gear ratio, and gearbox efficiency.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Calculator</a>
+
       <a href="#saved-calculations" class="secondary" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
       <a href="/gear-ratio.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'gearbox_torque_hero','to':'gear_ratio'});">Gear Ratio Calculator</a>
       <a href="/motors-motion.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'gearbox_torque_hero','to':'motors_motion_hub'});">Motors & Motion Hub</a>
@@ -551,7 +554,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','gearbox_torque_example',{'type':'lower_efficiency'});">Lower Efficiency</button>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Gearbox Output Torque Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="input-card">
         <label for="motorTorque">Motor Torque (lb-in)</label>
         <input id="motorTorque" type="number" value="50" min="0.01" step="0.01">
@@ -579,9 +583,10 @@
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
   </section>
 
 
@@ -732,6 +737,7 @@
 
   function calculateAndTrack() {
     const success = calculateGearboxTorque();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'gearbox_torque'});
     }
@@ -810,7 +816,7 @@
   savedToolsInit(GEARBOX_TORQUE_SAVE_CONFIG);
 
 
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       const nav = document.getElementById("navbar");

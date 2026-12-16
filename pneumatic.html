@@ -622,6 +622,8 @@
     }
   </style>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -630,7 +632,8 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <h1>Pneumatic Cylinder Force Calculator</h1>
+        <h1 id="ac-start">Pneumatic Cylinder Force Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate cylinder extend force, retract force, derated force, area, and approximate work per stroke so you can verify whether a pneumatic setup is realistically sized before ordering hardware.
         </p>
@@ -639,7 +642,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta',{'location':'hero','action':'open_calculator'});">Open Calculator</a>
+
           <a class="btn btn-secondary" href="#saved-calculations" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
           <a class="btn btn-secondary" href="/pneumatics.html" onclick="gtag('event','page_cta',{'location':'hero','action':'pneumatics_hub'});">Pneumatics Hub</a>
           <a class="btn btn-secondary" href="/air-consumption.html" onclick="gtag('event','page_cta',{'location':'hero','action':'air_consumption'});">Next: Air Consumption</a>
@@ -717,7 +720,8 @@
         </div>
       </div>
 
-      <div class="controls">
+      <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Pneumatic Cylinder Force Calculator</span><a href="#ac-start">Back to top</a></div>
         <div class="control-group">
           <label for="lengthUnit">Length Units</label>
           <select id="lengthUnit" onchange="updateLabels()">
@@ -775,9 +779,10 @@
         <button class="btn btn-secondary" onclick="resetCalculator(); gtag('event','pneumatic_force_clear');">Reset</button>
       </div>
 
-      <div class="result" id="output">
+      <div class="result" id="output" aria-live="polite">
         Enter values and press <strong>Calculate</strong>.
       </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
       <p class="note">
         This calculator estimates theoretical cylinder force from pressure and area, then applies the entered derating percentage. It does not account for seal drag, friction losses, pressure drop, cushioning, side loading, spring force in single-acting cylinders, mounting effects, or other real-world losses.
@@ -988,7 +993,7 @@
     </div>
   </section>
 
-  
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase.js?v=debug1"></script>
   <script src="/saved-tools.js?v=6"></script>
@@ -1200,7 +1205,7 @@
 
       "<strong>Interpretation</strong><br>" +
       recommendation +
-      "<br><br><strong>Next Step:</strong> Use this force value to estimate air consumption and verify your system can maintain performance under real conditions.";
+      "<br><br><strong>Next Step:</strong> Use the cylinder dimensions, pressure and cycle rate to estimate air consumption.";
 
     latestPneumaticCalculation = {
       bore: bore,
@@ -1238,6 +1243,7 @@
 
   function calculateAndTrack() {
     const success = calculate();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pneumatic'});
     }
@@ -1386,7 +1392,7 @@
   updateLabels();
   savedToolsInit(PNEUMATIC_SAVE_CONFIG);
 
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

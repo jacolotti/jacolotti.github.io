@@ -448,7 +448,7 @@
         width:100%;
       }
     }
-  
+
     .btn{
       display:inline-block;
       padding:12px 16px;
@@ -509,6 +509,8 @@
     #saved-calculations .btn-danger:hover{background:#fecaca;text-decoration:none;}
 
 </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -517,7 +519,8 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Resistance Welding Coolant Flow &amp; Line Sizing Calculator</h1>
+    <h1 id="ac-start">Resistance Welding Coolant Flow &amp; Line Sizing Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate coolant flow requirements, hose size, velocity, and pressure-drop risk for resistance welding systems including weld guns, transformers, secondary cables, holders, arms, and cooling circuits.
     </p>
@@ -526,7 +529,7 @@
     </p>
 
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'from':'weld_coolant_flow','to':'calculator'});">Open Calculator</a>
+
       <a href="/spot-weld.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'weld_coolant_flow_hero','to':'spot_weld'});">Spot Weld Calculator</a>
     </div>
   </div>
@@ -617,7 +620,8 @@
       The calculator returns base flow, recommended total flow, line velocity, estimated pressure drop, pressure margin, suggested minimum line size, and warning notes for common cooling risks.
     </p>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Resistance Welding Coolant Flow &amp; Line Sizing Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="componentType">Primary Cooled Component</label>
         <select id="componentType">
@@ -705,7 +709,7 @@
       <button class="secondary" onclick="resetCoolantForm(); gtag('event','weld_coolant_flow_reset');">Reset</button>
     </div>
 
-    <div id="resultSection" class="result" style="display:none;">
+    <div id="resultSection" class="result" style="display:none;" aria-live="polite">
       <h2>Results</h2>
 
       <div class="result-grid">
@@ -743,6 +747,7 @@
       <div id="statusBox"></div>
       <div id="warningBox"></div>
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
   </section>
 
   <section id="saved-calculations" class="section">
@@ -1214,6 +1219,7 @@
 
   function calculateAndTrack() {
     const success = calculateCoolantFlow();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'coolant_flow_sizing'});
     }
@@ -1241,7 +1247,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

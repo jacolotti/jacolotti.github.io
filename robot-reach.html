@@ -417,6 +417,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -425,7 +427,8 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Robot Reach Calculator</h1>
+    <h1 id="ac-start">Robot Reach Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate whether a robot can physically reach a target point using horizontal distance, vertical distance, available robot reach, and a safety margin.
     </p>
@@ -434,7 +437,7 @@
     </p>
 
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'from':'robot_reach','to':'calculator'});">Open Calculator</a>
+
       <a href="/robot-payload.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'robot_reach_hero','to':'robot_payload'});">Robot Payload Calculator</a>
     </div>
   </div>
@@ -600,7 +603,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','robot_reach_example',{'type':'out_of_range'});">Out of Range</button>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Robot Reach Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="robotReach">Robot Reach (in)</label>
         <input id="robotReach" type="number" value="60" min="0.01" step="0.01">
@@ -628,9 +632,10 @@
       <button class="ghost" onclick="resetCalculator(); gtag('event','robot_reach_clear');">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <p class="note">
       This is a straight-line reach estimate from the robot mounting point to the target point. It does not account for joint limits, wrist orientation, interference, tooling length, singularities, dress pack constraints, or real safe working envelope restrictions.
@@ -850,6 +855,7 @@
 
   function calculateAndTrack() {
     const success = calculateRobotReach();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'robot_reach'});
     }
@@ -889,7 +895,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

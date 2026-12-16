@@ -432,6 +432,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -440,12 +442,13 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>HP Torque RPM Calculator</h1>
+    <h1 id="ac-start">HP Torque RPM Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Calculate torque from horsepower and RPM, horsepower from torque, or RPM from known power and torque. Useful for motors, conveyors, robotics, reducers, and general mechanical design.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Calculator</a>
+
       <a href="/gearbox-torque.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'hp_torque_rpm_hero','to':'gearbox_torque'});">Gearbox Output Torque</a>
     </div>
   </div>
@@ -473,7 +476,8 @@
           <button type="button" onclick="loadExampleRPM(); gtag('event','hp_torque_rpm_example',{'type':'rpm_from_hp_torque'});">RPM from HP & Torque</button>
         </div>
 
-        <div class="grid">
+        <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>HP Torque RPM Calculator</span><a href="#ac-start">Back to top</a></div>
           <div class="input-card">
             <label for="hp">Horsepower (HP)</label>
             <input type="number" id="hp" step="0.01" placeholder="e.g. 5">
@@ -496,9 +500,10 @@
           <button class="ghost" onclick="resetCalculator()">Reset</button>
         </div>
 
-        <div class="result" id="result">
+        <div class="result" id="result" aria-live="polite">
           Enter any two values and click <strong>Calculate</strong>.
         </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
         <div class="cta-box">
           <h3>Need help applying this to a real machine?</h3>
@@ -646,6 +651,7 @@ function calculate(){
 
 function calculateAndTrack() {
   const success = calculate();
+  document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
   if (typeof gtag === 'function') {
     gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'hp_torque_rpm_calculator'});
   }

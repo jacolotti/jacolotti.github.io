@@ -560,7 +560,7 @@
         width:100%;
       }
     }
-  
+
     .btn{
       display:inline-block;
       padding:12px 16px;
@@ -594,6 +594,8 @@
     .saved-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
 
 </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -602,7 +604,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Adhesives / Usage Calculator</div>
-    <h1>Adhesive Usage Calculator</h1>
+    <h1 id="ac-start">Adhesive Usage Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate adhesive volume, grams per part, grams per minute, kilograms per shift, pounds per hour, and material usage direction using bead dimensions, part rate, shift length, and adhesive density.
     </p>
@@ -610,7 +613,7 @@
       Use this for early planning, refill expectations, material cost direction, bead size comparisons, and adhesive process conversations before validating with real measured usage.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'page':'adhesive_usage','target':'calculator'});">Open Calculator</a>
+
       <a href="/nordson-parameters-explained.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'adhesive_usage_hero','to':'nordson_parameters'});">Parameter Explanations</a>
       <a href="/adhesives.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'adhesive_usage_hero','to':'adhesives_hub'});">Adhesives Hub</a>
     </div>
@@ -721,7 +724,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','adhesive_usage_example',{'type':'higher_usage'});">Higher Usage</button>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Adhesive Usage Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="beadWidth">Bead Width (mm)</label>
         <input id="beadWidth" type="number" value="3" min="0.001" step="0.001">
@@ -771,9 +775,10 @@
       <button class="ghost" onclick="resetCalculator(); gtag('event','adhesive_usage_clear');">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
   <section id="saved-calculations" class="section">
     <div class="section-label">Saved Calculations</div>
@@ -1208,6 +1213,7 @@
 
   function calculateAndTrack() {
     const success = calculate();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'adhesive_usage_calculator'});
     }
@@ -1261,7 +1267,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

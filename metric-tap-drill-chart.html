@@ -447,6 +447,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -455,13 +457,14 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Metric Tap Drill Chart (M3–M20)</h1>
+    <h1 id="ac-start">Metric Tap Drill Chart (M3–M20)</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Quickly look up common metric tap drill sizes and estimate drill diameter using thread major diameter and pitch. Useful for machining, fixture building, maintenance, and design work.
     </p>
     <div class="hero-cta">
       <a href="#tap-chart" class="primary">Jump to Chart</a>
-      <a href="/metric-tap-drill-chart.html#calculator" class="secondary">Open Calculator</a>
+
     </div>
   </div>
 </section>
@@ -523,7 +526,8 @@
         <button type="button" onclick="loadM12FineExample(); gtag('event','tap_drill_example',{'type':'m12_fine'});">M12 × 1.5</button>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Metric Tap Drill Chart (M3–M20)</span><a href="#ac-start">Back to top</a></div>
         <div class="input-card">
           <label for="majorDiameter">Major Diameter (mm)</label>
           <select id="majorDiameter">
@@ -553,9 +557,10 @@
         <button class="ghost" onclick="resetCalculator()">Reset</button>
       </div>
 
-      <div class="result" id="result">
+      <div class="result" id="result" aria-live="polite">
         Enter a major diameter and pitch, then click <strong>Calculate</strong>.
       </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
       <div class="cta-box">
         <h3>Need more fastening and machining references?</h3>
@@ -674,6 +679,7 @@
 
   function calculateAndTrack() {
     const success = calculateTapDrill();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'metric_tap_drill_chart'});
     }

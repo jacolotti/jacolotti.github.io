@@ -474,6 +474,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase.js?v=debug1"></script>
   <script src="/saved-tools.js?v=6"></script>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -482,7 +484,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <h1>Compressed Air Line Size Calculator</h1>
+      <h1 id="ac-start">Compressed Air Line Size Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
       <p>
         Estimate a practical compressed air line size using SCFM, line length, operating pressure, and target velocity for pneumatic machine design, troubleshooting, and plant air distribution decisions.
       </p>
@@ -491,7 +494,7 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta',{'location':'hero','action':'open_calculator'});">Open Calculator</a>
+
         <a class="btn btn-secondary" href="/pneumatics.html" onclick="gtag('event','page_cta',{'location':'hero','action':'pneumatics_hub'});">Pneumatics Hub</a>
         <a class="btn btn-secondary" href="#saved-calculations" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
         <a class="btn btn-secondary" href="/pneumatic-system-sizing-guide.html" onclick="gtag('event','page_cta',{'location':'hero','action':'system_guide'});">System Guide</a>
@@ -568,7 +571,8 @@
       </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Compressed Air Line Size Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="field-card">
         <label for="scfm">Air Flow (SCFM)</label>
         <input id="scfm" type="number" min="0.1" step="0.1" value="40">
@@ -600,9 +604,10 @@
       <button class="btn btn-secondary" onclick="clearForm(); gtag('event','tool_clear',{tool:'air_line_size'});">Reset Fields</button>
     </div>
 
-    <div class="result" id="result">
+    <div class="result" id="result" aria-live="polite">
       Enter your values above and click <strong>Calculate Line Size</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <p class="note">
       This calculator uses a practical sizing method based on air velocity and a simple line-length penalty. It is intended for early design and troubleshooting. Final sizing should also consider fittings, quick disconnects, regulators, filters, hose restrictions, branch drops, simultaneous demand, and allowable pressure drop at peak flow.
@@ -909,6 +914,7 @@
 
   function calculateAndTrack() {
     const success = calculateAirLine();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'air_line_size_calculator'});
     }
@@ -948,7 +954,7 @@
 </script>
 
 <script>
-  
+
   const AIR_LINE_SIZE_SAVE_CONFIG = {
     toolName: document.title.replace(' | Automation Calculators',''),
     toolUrl: '/' + window.location.pathname.split('/').pop(),
@@ -976,7 +982,7 @@
   function handleAuthButton(){ savedToolsHandleAuthButton(AIR_LINE_SIZE_SAVE_CONFIG); }
   savedToolsInit(AIR_LINE_SIZE_SAVE_CONFIG);
 
-fetch('/navbar.html?v=20260422')
+fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

@@ -577,7 +577,7 @@
         width:100%;
       }
     }
-  
+
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;text-decoration:none;transition:all .2s ease;}
     .btn-primary{background:var(--accent);color:#fff;}
     .btn-primary:hover{background:var(--accent-dark);text-decoration:none;}
@@ -599,6 +599,8 @@
     .saved-actions{display:flex;gap:8px;flex-wrap:wrap;}
 
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -607,7 +609,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Fastening / Torque Strategy</div>
-    <h1>Torque Angle Calculator</h1>
+    <h1 id="ac-start">Torque Angle Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate theoretical thread advance, effective joint movement, approximate clamp load increase, and preload stress increase from bolt pitch, tightening angle, joint transfer, and joint stiffness assumptions.
     </p>
@@ -615,7 +618,7 @@
       This tool is intended for torque-angle planning, fastener process review, and first-pass assembly setup work before validating the real joint with actual parts and tooling.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'page':'torque_angle','target':'calculator'});">Open Calculator</a>
+
       <a href="/torque-clamp-load.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'torque_angle_hero','to':'torque_clamp_load'});">Torque Clamp Load Calculator</a>
       <a href="/fastening.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'torque_angle_hero','to':'fastening_hub'});">Fastening Hub</a>
     </div>
@@ -799,7 +802,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','torque_angle_example',{'type':'m12_120_deg'});">M12 at 120°</button>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Torque Angle Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="boltSize">Metric Bolt Size</label>
         <select id="boltSize" onchange="applyBoltData()">
@@ -853,9 +857,10 @@
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
 
   <section id="saved-calculations" class="section">
@@ -1251,6 +1256,7 @@
 
   function calculateAndTrack() {
     const success = calculateTorqueAngle();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'torque_angle'});
     }
@@ -1296,7 +1302,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

@@ -179,6 +179,8 @@
       .hero-inner{grid-template-columns:1fr;}
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -188,13 +190,14 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <h1>PLC Scan Time & Pulse Capture</h1>
+      <h1 id="ac-start">PLC Scan Time & Pulse Capture</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
       <p>
         Estimate whether your PLC can detect short pulses based on scan time, input update rate, and filtering. This helps explain missed counts, unreliable sensors, and fast machine events.
       </p>
 
       <div style="margin-top:18px;">
-        <a class="btn btn-primary" href="#calc">Open Calculator</a>
+
         <a class="btn btn-secondary" href="/plc-troubleshooter.html">PLC Troubleshooter</a>
       </div>
     </div>
@@ -231,7 +234,8 @@
   <div class="card">
     <h2>Pulse Detection Calculator</h2>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>PLC Scan Time &amp; Pulse Capture</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label>Pulse Width (ms)</label>
         <input id="pulseWidth" type="number" value="8">
@@ -258,9 +262,10 @@
       <button class="btn btn-secondary" onclick="resetCalc()">Reset</button>
     </div>
 
-    <div id="result" class="result">
+    <div id="result" class="result" aria-live="polite">
       Enter values and click Calculate.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <div class="internal-links">
       <a href="/plc-inputs-not-working.html">PLC Inputs</a>
@@ -305,6 +310,7 @@ function calc(){
 
 function calculateAndTrack() {
   const success = calc();
+  document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
   if (typeof gtag === 'function') {
     gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'plc_pulse_capture'});
   }
@@ -320,7 +326,7 @@ function resetCalc(){
 </script>
 
 <script>
-fetch('/navbar.html?v=20260422')
+fetch('/navbar.html?v=20261216')
 .then(r=>r.text())
 .then(d=>document.getElementById('navbar').innerHTML=d);
 </script>
