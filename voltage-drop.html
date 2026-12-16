@@ -697,6 +697,7 @@
   </style>
   <link rel="stylesheet" href="/tool-library.css?v=1">
   <script defer src="/tool-library.js?v=1"></script>
+  <script src="/wire-data.js?v=1"></script>
 </head>
 <body>
 
@@ -911,6 +912,7 @@
       </div>
 
       <div class="controls" id="tool-inputs" tabindex="-1">
+        <p>Estimates use solid copper resistance at 20 °C or 1.64 times that value for aluminum. Check actual cable data, temperature and applicable electrical codes.</p>
         <div class="ac-input-title"><span>Voltage Drop Calculator</span><a href="#ac-start">Back to top</a></div>
         <div class="control-group">
           <label for="voltage">System Voltage (V)</label>
@@ -1195,28 +1197,10 @@
     return null;
   }
 
-  const copperResistance = {
-    "18": 6.385,
-    "16": 4.016,
-    "14": 2.525,
-    "12": 1.588,
-    "10": 0.999,
-    "8": 0.6282,
-    "6": 0.3951,
-    "4": 0.2485,
-    "2": 0.1563
-  };
-
-  const aluminumMultiplier = 1.61;
-
-  let resistancePer1000Ft = copperResistance[awg];
-
-  if(material === "aluminum"){
-    resistancePer1000Ft = resistancePer1000Ft * aluminumMultiplier;
-  }
+  const resistancePer1000Ft = acWireData(material).find(w => w.awg === awg).ohms;
 
   const totalLength = length * 2;
-  const totalResistance = (resistancePer1000Ft / 1000) * totalLength;
+  const totalResistance = resistancePer1000Ft * (totalLength / 1000);
   const voltageDrop = current * totalResistance;
   const percentDrop = voltage > 0 ? (voltageDrop / voltage) * 100 : 0;
   const finalVoltage = voltage - voltageDrop;
@@ -1238,6 +1222,11 @@
     interpretation = "This is a moderate voltage drop. It may still work, but device sensitivity, startup current, and supply tolerance should be reviewed carefully.";
   }
 
+  if(percentDrop > 3 && percentDrop <= 5){
+    dropRating = "Above 3%";
+    interpretation = "This exceeds the 3% screening target used by the wire sizing tools.";
+  }
+
   output.innerHTML =
     "<strong>Round-Trip Circuit Length</strong><br>" +
     totalLength.toFixed(1) + " ft<br><br>" +
@@ -1249,7 +1238,7 @@
     voltageDrop.toFixed(3) + " V<br><br>" +
 
     "<strong>Percent Drop</strong><br>" +
-    percentDrop.toFixed(2) + "%<br><br>" +
+    percentDrop.toFixed(4) + "%<br><br>" +
 
     "<strong>Final Voltage At Load</strong><br>" +
     finalVoltage.toFixed(3) + " V<br><br>" +

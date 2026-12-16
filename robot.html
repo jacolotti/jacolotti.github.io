@@ -784,17 +784,23 @@
     let distanceUnit = document.getElementById("distanceUnit").value;
     let speedUnit = document.getElementById("speedUnit").value;
 
-    let jointDistance = parseFloat(document.getElementById("jointDistance").value) || 0;
-    let linearDistance = parseFloat(document.getElementById("linearDistance").value) || 0;
-    let speed = parseFloat(document.getElementById("speed").value) || 0;
-    let pickPoints = parseFloat(document.getElementById("pickPoints").value) || 0;
-    let placePoints = parseFloat(document.getElementById("placePoints").value) || 0;
-    let dwell = parseFloat(document.getElementById("dwell").value) || 0;
-    let payload = parseFloat(document.getElementById("payload").value) || 0;
+    let jointDistance = document.getElementById("jointDistance").valueAsNumber;
+    let linearDistance = document.getElementById("linearDistance").valueAsNumber;
+    let speed = document.getElementById("speed").valueAsNumber;
+    let pickPoints = document.getElementById("pickPoints").valueAsNumber;
+    let placePoints = document.getElementById("placePoints").valueAsNumber;
+    let dwell = document.getElementById("dwell").valueAsNumber;
+    let payload = document.getElementById("payload").valueAsNumber;
 
     let blend = document.getElementById("blend").value;
     let accelProfile = document.getElementById("accelProfile").value;
     const output = document.getElementById("output");
+
+    if(![jointDistance, linearDistance, speed, pickPoints, placePoints, dwell, payload].every(Number.isFinite)){
+      output.innerHTML = "<strong>Complete all motion fields. Enter 0 where none applies.</strong>";
+      scrollToOutput();
+      return null;
+    }
 
     if(jointDistance < 0 || linearDistance < 0){
       output.innerHTML = "<strong>Please enter move distances of 0 or greater.</strong>";
@@ -808,8 +814,8 @@
       return null;
     }
 
-    if(pickPoints < 0 || placePoints < 0){
-      output.innerHTML = "<strong>Please enter pick and place points of 0 or greater.</strong>";
+    if(!Number.isSafeInteger(pickPoints) || !Number.isSafeInteger(placePoints) || pickPoints < 0 || placePoints < 0){
+      output.innerHTML = "<strong>Enter whole numbers of pick and place points, each 0 or greater.</strong>";
       scrollToOutput();
       return null;
     }
@@ -891,6 +897,12 @@
     let motionTimePerPoint = jointMoveTime + linearMoveTime;
     let timePerPoint = motionTimePerPoint + dwellSeconds;
     let totalCycleTime = timePerPoint * totalPoints;
+    if(!Number.isFinite(totalCycleTime) || totalCycleTime <= 0){
+      output.innerHTML = "<strong>Enter a positive move distance or dwell time.</strong>";
+      scrollToOutput();
+      return null;
+    }
+
     let partsPerMinute = totalCycleTime > 0 ? 60 / totalCycleTime : 0;
     let partsPerHour = partsPerMinute * 60;
     let partsPerShift = partsPerHour * 8;
