@@ -841,12 +841,18 @@
   }
 
   function calculateRobotPayload(){
-    let partWeight = parseFloat(document.getElementById("partWeight").value) || 0;
-    let gripperWeight = parseFloat(document.getElementById("gripperWeight").value) || 0;
-    let toolingWeight = parseFloat(document.getElementById("toolingWeight").value) || 0;
-    let safetyFactor = parseFloat(document.getElementById("safetyFactor").value) || 0;
+    let partWeight = document.getElementById("partWeight").valueAsNumber;
+    let gripperWeight = document.getElementById("gripperWeight").valueAsNumber;
+    let toolingWeight = document.getElementById("toolingWeight").valueAsNumber;
+    let safetyFactor = document.getElementById("safetyFactor").valueAsNumber;
 
     const output = document.getElementById("output");
+
+    if(![partWeight, gripperWeight, toolingWeight, safetyFactor].every(Number.isFinite)){
+      output.innerHTML = "<strong>Enter every weight and the safety factor. Enter 0 where none applies.</strong>";
+      scrollToOutput();
+      return null;
+    }
 
     if(partWeight < 0 || gripperWeight < 0 || toolingWeight < 0 || safetyFactor < 0){
       output.innerHTML = "<strong>Please enter values of 0 or greater.</strong>";
@@ -855,6 +861,12 @@
     }
 
     let totalWeight = partWeight + gripperWeight + toolingWeight;
+    if(totalWeight <= 0){
+      output.innerHTML = "<strong>Enter a positive total carried weight.</strong>";
+      scrollToOutput();
+      return null;
+    }
+
     let requiredPayload = totalWeight * (1 + safetyFactor / 100);
 
     let interpretation = "";

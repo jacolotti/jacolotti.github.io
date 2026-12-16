@@ -1081,8 +1081,8 @@
       return;
     }
 
-    if(beadsPerPart <= 0){
-      output.innerHTML = "<strong>Please enter beads per part greater than 0.</strong>";
+    if(!Number.isSafeInteger(beadsPerPart) || beadsPerPart <= 0){
+      output.innerHTML = "<strong>Please enter a positive whole number of beads per part.</strong>";
       scrollToOutput();
       return;
     }

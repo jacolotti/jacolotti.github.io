@@ -308,7 +308,7 @@
       font-size:13px;
     }
 
-    .control-group input{
+    .control-group input, .control-group select{
       width:100%;
       padding:10px 12px;
       font-size:16px;
@@ -318,7 +318,7 @@
       font-family:Arial, sans-serif;
     }
 
-    .control-group input:focus{
+    .control-group input:focus, .control-group select:focus{
       outline:none;
       border-color:#5a78b5;
       box-shadow:0 0 0 3px rgba(90,120,181,.12);
@@ -637,6 +637,14 @@
       </div>
 
       <div class="control-group">
+        <label for="savingsSource">Savings used for ROI</label>
+        <select id="savingsSource">
+          <option value="total">Annual total</option>
+          <option value="details">Sum of savings categories</option>
+        </select>
+        <small>Editing the total or a category selects that source. You can switch back here.</small>
+      </div>
+      <div class="control-group">
         <label for="annualSavings">Expected Annual Savings ($)</label>
         <input type="number" id="annualSavings" value="42000" min="0" step="0.01">
         <small>Use this if you already have one total annual savings estimate.</small>
@@ -943,7 +951,18 @@
     });
   }
 
+  const detailFields = ["laborSavings", "downtimeSavings", "scrapSavings", "throughputSavings", "otherSavings"];
+  const sourceControl = document.getElementById("savingsSource");
+  for (const id of ["annualSavings", ...detailFields]) {
+    const field = document.getElementById(id);
+    const chooseSource = () => { sourceControl.value = id === "annualSavings" ? "total" : "details"; };
+    field.addEventListener("input", chooseSource);
+    field.addEventListener("change", chooseSource);
+  }
+
   function calculateROI(){
+    const savingsSource = sourceControl.value;
+    const useDetails = savingsSource === "details";
     const projectCost = parseFloat(document.getElementById("projectCost").value) || 0;
     const baseAnnualSavings = parseFloat(document.getElementById("annualSavings").value) || 0;
     const annualOperatingCost = parseFloat(document.getElementById("annualOperatingCost").value) || 0;
@@ -953,7 +972,9 @@
     const scrapSavings = parseFloat(document.getElementById("scrapSavings").value) || 0;
     const throughputSavings = parseFloat(document.getElementById("throughputSavings").value) || 0;
     const otherSavings = parseFloat(document.getElementById("otherSavings").value) || 0;
-    if (!(projectCost > 0) || document.getElementById("annualOperatingCost").value === "" ||
+    if ((useDetails ? detailFields.every(id => document.getElementById(id).value === "")
+                    : document.getElementById("annualSavings").value === "") ||
+        !(projectCost > 0) || document.getElementById("annualOperatingCost").value === "" ||
         [...document.querySelectorAll('input[type="number"]')].some(el => el.validity.badInput || el.valueAsNumber < 0)) {
       window.lastAutomationROICalculation = null;
       document.getElementById("roiOutput").textContent = "Enter a positive project cost and nonnegative savings and operating costs. Enter 0 for no added costs.";
@@ -962,7 +983,7 @@
 
 
     const detailedSavings = laborSavings + downtimeSavings + scrapSavings + throughputSavings + otherSavings;
-    const grossAnnualSavings = detailedSavings > 0 ? detailedSavings : baseAnnualSavings;
+    const grossAnnualSavings = useDetails ? detailedSavings : baseAnnualSavings;
     const netSavings = grossAnnualSavings - annualOperatingCost;
 
     let roi = 0;
@@ -999,7 +1020,7 @@
 
 
     window.lastAutomationROICalculation = {
-      inputs:{projectCost,annualSavings:baseAnnualSavings,annualOperatingCost,laborSavings,downtimeSavings,scrapSavings,throughputSavings,otherSavings},
+      inputs:{projectCost,savingsSource,annualSavings:baseAnnualSavings,annualOperatingCost,laborSavings,downtimeSavings,scrapSavings,throughputSavings,otherSavings},
       results:{grossAnnualSavings,netSavings,roi,paybackYears,paybackMonths,monthlyNetSavings,fiveYearGrossSavings,fiveYearOperatingCost,fiveYearNetValue}
     };
 
@@ -1041,12 +1062,13 @@
       "</div>" +
 
       "<strong>Cost and Savings Breakdown</strong><br><br>" +
+      "Savings source: " + (useDetails ? "Sum of categories" : "Annual total") + "<br>" +
       "Project cost: " + formatCurrency(projectCost) + "<br>" +
       "Gross annual savings used: " + formatCurrency(grossAnnualSavings) + "<br>" +
       "Added annual operating cost: " + formatCurrency(annualOperatingCost) + "<br>" +
       "Annual net savings: " + formatCurrency(netSavings) + "<br><br>" +
 
-      "<strong>Detailed Savings Categories</strong><br>" +
+      "<strong>Detailed Savings Categories" + (useDetails ? "" : " (excluded)") + "</strong><br>" +
       "Labor savings: " + formatCurrency(laborSavings) + "<br>" +
       "Downtime savings: " + formatCurrency(downtimeSavings) + "<br>" +
       "Scrap / quality savings: " + formatCurrency(scrapSavings) + "<br>" +
@@ -1075,6 +1097,7 @@
   }
 
   function loadExample(){
+    sourceControl.value = "details";
     document.getElementById("projectCost").value = "85000";
     document.getElementById("annualSavings").value = "42000";
     document.getElementById("annualOperatingCost").value = "5000";
@@ -1087,6 +1110,7 @@
   }
 
   function clearROI(){
+    sourceControl.value = "total";
     document.getElementById("projectCost").value = "";
     document.getElementById("annualSavings").value = "";
     document.getElementById("annualOperatingCost").value = "";
@@ -1134,6 +1158,8 @@ const SAVE_CONFIG = {
   },
   reloadData(data){
     if(!data || !data.inputs) return;
+    sourceControl.value = data.inputs.savingsSource ??
+      (detailFields.some(id => Number(data.inputs[id]) > 0) ? "details" : "total");
     document.getElementById("projectCost").value = data.inputs.projectCost ?? "";
     document.getElementById("annualSavings").value = data.inputs.annualSavings ?? "";
     document.getElementById("annualOperatingCost").value = data.inputs.annualOperatingCost ?? "";

@@ -804,12 +804,18 @@
   }
 
   function calculateRobotReach(){
-    let robotReach = parseFloat(document.getElementById("robotReach").value) || 0;
-    let horizontalDistance = parseFloat(document.getElementById("horizontalDistance").value) || 0;
-    let verticalDistance = parseFloat(document.getElementById("verticalDistance").value) || 0;
-    let safetyMargin = parseFloat(document.getElementById("safetyMargin").value) || 0;
+    let robotReach = document.getElementById("robotReach").valueAsNumber;
+    let horizontalDistance = document.getElementById("horizontalDistance").valueAsNumber;
+    let verticalDistance = document.getElementById("verticalDistance").valueAsNumber;
+    let safetyMargin = document.getElementById("safetyMargin").valueAsNumber;
 
     const output = document.getElementById("output");
+
+    if(![robotReach, horizontalDistance, verticalDistance, safetyMargin].every(Number.isFinite)){
+      output.innerHTML = "<strong>Enter the reach, both distances and the margin. Enter 0 for no offset or margin.</strong>";
+      scrollToOutput();
+      return null;
+    }
 
     if(robotReach <= 0){
       output.innerHTML = "<strong>Please enter a robot reach greater than 0.</strong>";
@@ -821,6 +827,12 @@
       output.innerHTML = "<strong>Please enter values of 0 or greater.</strong>";
       scrollToOutput();
       return;
+    }
+
+    if(safetyMargin >= robotReach){
+      output.innerHTML = "<strong>Enter a safety margin smaller than the robot reach.</strong>";
+      scrollToOutput();
+      return null;
     }
 
     let requiredReach = Math.sqrt(Math.pow(horizontalDistance, 2) + Math.pow(verticalDistance, 2));

@@ -568,6 +568,7 @@
   </style>
   <link rel="stylesheet" href="/tool-library.css?v=1">
   <script defer src="/tool-library.js?v=1"></script>
+  <script src="/wire-data.js?v=1"></script>
 </head>
 <body>
 
@@ -688,14 +689,21 @@
           <th>Ohms / 1000 ft</th>
           <th>Area (mm²)</th>
         </tr>
+        <tr><td>20</td><td>5A</td><td>10.152</td><td>0.52</td></tr>
+        <tr><td>18</td><td>7A</td><td>6.385</td><td>0.82</td></tr>
+        <tr><td>16</td><td>10A</td><td>4.016</td><td>1.31</td></tr>
         <tr><td>14</td><td>15A</td><td>2.525</td><td>2.08</td></tr>
         <tr><td>12</td><td>20A</td><td>1.588</td><td>3.31</td></tr>
         <tr><td>10</td><td>30A</td><td>0.999</td><td>5.26</td></tr>
-        <tr><td>8</td><td>40A</td><td>0.628</td><td>8.37</td></tr>
-        <tr><td>6</td><td>55A</td><td>0.395</td><td>13.3</td></tr>
-        <tr><td>4</td><td>70A</td><td>0.248</td><td>21.1</td></tr>
-        <tr><td>2</td><td>95A</td><td>0.156</td><td>33.6</td></tr>
-        <tr><td>1/0</td><td>125A</td><td>0.098</td><td>53.5</td></tr>
+        <tr><td>8</td><td>40A</td><td>0.6282</td><td>8.37</td></tr>
+        <tr><td>6</td><td>55A</td><td>0.3951</td><td>13.3</td></tr>
+        <tr><td>4</td><td>70A</td><td>0.2485</td><td>21.1</td></tr>
+        <tr><td>2</td><td>95A</td><td>0.1563</td><td>33.6</td></tr>
+        <tr><td>1</td><td>110A</td><td>0.1239</td><td>42.4</td></tr>
+        <tr><td>1/0</td><td>125A</td><td>0.0983</td><td>53.5</td></tr>
+        <tr><td>2/0</td><td>145A</td><td>0.0779</td><td>67.4</td></tr>
+        <tr><td>3/0</td><td>165A</td><td>0.0618</td><td>85.0</td></tr>
+        <tr><td>4/0</td><td>195A</td><td>0.0490</td><td>107.0</td></tr>
       </table>
     </div>
   </section>
@@ -714,6 +722,7 @@
     </div>
 
     <div class="controls" id="tool-inputs" tabindex="-1">
+        <p>Estimates use solid copper resistance at 20 °C or 1.64 times that value for aluminum. Check actual cable data, temperature and applicable electrical codes.</p>
         <div class="ac-input-title"><span>Wire Gauge vs Amps Chart</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="amps">Current (A)</label>
@@ -818,17 +827,6 @@
 <script src="/saved-tools.js?v=6"></script>
 
 <script>
-  const wireDataCopper = [
-    { awg: "14", amps: 15, ohms: 2.525 },
-    { awg: "12", amps: 20, ohms: 1.588 },
-    { awg: "10", amps: 30, ohms: 0.999 },
-    { awg: "8",  amps: 40, ohms: 0.628 },
-    { awg: "6",  amps: 55, ohms: 0.395 },
-    { awg: "4",  amps: 70, ohms: 0.248 },
-    { awg: "2",  amps: 95, ohms: 0.156 },
-    { awg: "1/0", amps: 125, ohms: 0.098 }
-  ];
-
   function scrollToResult(){
     document.getElementById("result").scrollIntoView({
       behavior: "smooth",
@@ -848,20 +846,13 @@
     result.innerHTML = "";
     statusMessage.innerHTML = "";
 
-    if(isNaN(amps) || isNaN(distance) || amps <= 0 || distance <= 0){
+    if(!(voltage > 0) || isNaN(amps) || isNaN(distance) || amps <= 0 || distance <= 0){
       result.innerHTML = "Please enter valid current and distance values.";
       scrollToResult();
       return;
     }
 
-    let wireData = JSON.parse(JSON.stringify(wireDataCopper));
-
-    if(material === "aluminum"){
-      wireData.forEach(w => {
-        w.ohms *= 1.64;
-        w.amps *= 0.85;
-      });
-    }
+    const wireData = acWireData(material);
 
     let selectedWire = null;
     let selectedDrop = null;
@@ -877,7 +868,7 @@
         const voltageDrop = amps * resistance;
         const percentDrop = (voltageDrop / voltage) * 100;
 
-        if(percentDrop <= 3){
+        if(voltageDrop < voltage && voltageDrop <= voltage * 0.03){
           selectedWire = wire;
           selectedDrop = voltageDrop;
           selectedPercent = percentDrop;
@@ -902,7 +893,7 @@
         selectedDrop.toFixed(2) + " V<br><br>" +
 
         "<strong>Estimated Voltage Drop Percent</strong><br>" +
-        selectedPercent.toFixed(2) + "%";
+        selectedPercent.toFixed(4) + "%";
 
       if(selectedPercent <= 3){
         statusMessage.innerHTML = '<div class="success">Estimated voltage drop is within a common 3% design target.</div>';
@@ -912,7 +903,7 @@
     } else {
       result.innerHTML =
         "No size in the quick reference table meets both the ampacity and 3% voltage drop check.<br><br>" +
-        "Try a larger conductor than 1/0 AWG or use the detailed voltage drop calculator.";
+        "Try a larger conductor than 4/0 AWG or use the detailed voltage drop calculator.";
 
       statusMessage.innerHTML = '<div class="warning">Your load or distance likely requires a larger cable size than this quick table covers.</div>';
     }

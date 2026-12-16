@@ -1128,7 +1128,8 @@
     const boltSize = document.getElementById("boltSize").value;
     const pitch = safeParseFloat("pitch", 0);
     const tensileArea = safeParseFloat("tensileArea", 0);
-    const angle = safeParseFloat("angle", 0);
+    window.lastTorqueAngleCalculation = null;
+    const angle = document.getElementById("angle").valueAsNumber;
     const jointEfficiency = safeParseFloat("jointEfficiency", 0);
     const jointRate = safeParseFloat("jointRate", 0);
 
@@ -1144,7 +1145,7 @@
       return;
     }
 
-    if(angle < 0){
+    if(!Number.isFinite(angle) || angle < 0){
       document.getElementById("output").innerHTML = "<strong>Please enter an angle of 0 or greater.</strong>";
       scrollToOutput();
       return;

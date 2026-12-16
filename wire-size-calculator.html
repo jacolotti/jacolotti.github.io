@@ -708,6 +708,7 @@
   </style>
   <link rel="stylesheet" href="/tool-library.css?v=1">
   <script defer src="/tool-library.js?v=1"></script>
+  <script src="/wire-data.js?v=1"></script>
 </head>
 <body>
 
@@ -913,6 +914,7 @@
       </div>
 
       <div class="controls" id="tool-inputs" tabindex="-1">
+        <p>Estimates use solid copper resistance at 20 °C or 1.64 times that value for aluminum. Check actual cable data, temperature and applicable electrical codes.</p>
         <div class="ac-input-title"><span>Wire Size Calculator</span><a href="#ac-start">Back to top</a></div>
         <p class="ac-caution">Estimate only. Check equipment ratings and applicable electrical codes before selecting components.</p>
         <div class="control-group">
@@ -948,7 +950,7 @@
 
         <div class="control-group">
           <label for="maxDrop">Allowable Voltage Drop (%)</label>
-          <input type="number" id="maxDrop" step="0.1" value="3" min="0.1">
+          <input type="number" id="maxDrop" step="any" value="3" min="0" max="100">
         </div>
       </div>
 
@@ -1046,21 +1048,21 @@
           <th>Resistance Copper (Ω / 1000 ft)</th>
           <th>Typical Copper Ampacity</th>
         </tr>
-        <tr><td>20</td><td>0.52</td><td>10.15</td><td>5 A</td></tr>
-        <tr><td>18</td><td>0.82</td><td>6.39</td><td>7 A</td></tr>
-        <tr><td>16</td><td>1.31</td><td>4.02</td><td>10 A</td></tr>
-        <tr><td>14</td><td>2.08</td><td>2.53</td><td>15 A</td></tr>
-        <tr><td>12</td><td>3.31</td><td>1.59</td><td>20 A</td></tr>
-        <tr><td>10</td><td>5.26</td><td>1.00</td><td>30 A</td></tr>
-        <tr><td>8</td><td>8.37</td><td>0.63</td><td>40 A</td></tr>
-        <tr><td>6</td><td>13.3</td><td>0.40</td><td>55 A</td></tr>
-        <tr><td>4</td><td>21.1</td><td>0.25</td><td>70 A</td></tr>
-        <tr><td>2</td><td>33.6</td><td>0.16</td><td>95 A</td></tr>
-        <tr><td>1</td><td>42.4</td><td>0.13</td><td>110 A</td></tr>
-        <tr><td>1/0</td><td>53.5</td><td>0.10</td><td>125 A</td></tr>
-        <tr><td>2/0</td><td>67.4</td><td>0.08</td><td>145 A</td></tr>
-        <tr><td>3/0</td><td>85.0</td><td>0.06</td><td>165 A</td></tr>
-        <tr><td>4/0</td><td>107</td><td>0.05</td><td>195 A</td></tr>
+        <tr><td>20</td><td>0.52</td><td>10.152</td><td>5 A</td></tr>
+        <tr><td>18</td><td>0.82</td><td>6.385</td><td>7 A</td></tr>
+        <tr><td>16</td><td>1.31</td><td>4.016</td><td>10 A</td></tr>
+        <tr><td>14</td><td>2.08</td><td>2.525</td><td>15 A</td></tr>
+        <tr><td>12</td><td>3.31</td><td>1.588</td><td>20 A</td></tr>
+        <tr><td>10</td><td>5.26</td><td>0.999</td><td>30 A</td></tr>
+        <tr><td>8</td><td>8.37</td><td>0.6282</td><td>40 A</td></tr>
+        <tr><td>6</td><td>13.3</td><td>0.3951</td><td>55 A</td></tr>
+        <tr><td>4</td><td>21.1</td><td>0.2485</td><td>70 A</td></tr>
+        <tr><td>2</td><td>33.6</td><td>0.1563</td><td>95 A</td></tr>
+        <tr><td>1</td><td>42.4</td><td>0.1239</td><td>110 A</td></tr>
+        <tr><td>1/0</td><td>53.5</td><td>0.0983</td><td>125 A</td></tr>
+        <tr><td>2/0</td><td>67.4</td><td>0.0779</td><td>145 A</td></tr>
+        <tr><td>3/0</td><td>85.0</td><td>0.0618</td><td>165 A</td></tr>
+        <tr><td>4/0</td><td>107.0</td><td>0.0490</td><td>195 A</td></tr>
       </table>
     </div>
   </section>
@@ -1176,24 +1178,6 @@
   </footer>
 
   <script>
-    const wireDataCopper = [
-      { awg: "20", area: 0.52, ohms: 10.15, amps: 5 },
-      { awg: "18", area: 0.82, ohms: 6.39, amps: 7 },
-      { awg: "16", area: 1.31, ohms: 4.02, amps: 10 },
-      { awg: "14", area: 2.08, ohms: 2.53, amps: 15 },
-      { awg: "12", area: 3.31, ohms: 1.59, amps: 20 },
-      { awg: "10", area: 5.26, ohms: 1.00, amps: 30 },
-      { awg: "8", area: 8.37, ohms: 0.63, amps: 40 },
-      { awg: "6", area: 13.3, ohms: 0.40, amps: 55 },
-      { awg: "4", area: 21.1, ohms: 0.25, amps: 70 },
-      { awg: "2", area: 33.6, ohms: 0.16, amps: 95 },
-      { awg: "1", area: 42.4, ohms: 0.13, amps: 110 },
-      { awg: "1/0", area: 53.5, ohms: 0.10, amps: 125 },
-      { awg: "2/0", area: 67.4, ohms: 0.08, amps: 145 },
-      { awg: "3/0", area: 85.0, ohms: 0.06, amps: 165 },
-      { awg: "4/0", area: 107.0, ohms: 0.05, amps: 195 }
-    ];
-
     function scrollToResult(){
       document.getElementById("result").scrollIntoView({
         behavior: "smooth",
@@ -1219,21 +1203,14 @@
         isNaN(amps) || amps <= 0 ||
         isNaN(voltage) || voltage <= 0 ||
         isNaN(distance) || distance <= 0 ||
-        isNaN(maxDropPercent) || maxDropPercent <= 0
+        !Number.isFinite(maxDropPercent) || maxDropPercent <= 0 || maxDropPercent >= 100
       ){
-        result.innerHTML = "Please enter valid current, voltage, distance, and allowable voltage drop values.";
+        result.innerHTML = "Enter positive current, voltage and distance. Allowable drop must be greater than 0% and less than 100%.";
         scrollToResult();
         return;
       }
 
-      let wireData = JSON.parse(JSON.stringify(wireDataCopper));
-
-      if(material === "aluminum"){
-        wireData.forEach(w => {
-          w.ohms *= 1.64;
-          w.amps *= 0.85;
-        });
-      }
+      const wireData = acWireData(material);
 
       const maxDropVolts = voltage * (maxDropPercent / 100);
 
@@ -1250,9 +1227,9 @@
           let voltageDrop;
 
           if(phase === "three"){
-            voltageDrop = 1.732 * amps * wire.ohms * (distance / 1000);
+            voltageDrop = amps * (wire.ohms * (Math.sqrt(3) * distance / 1000));
           } else {
-            voltageDrop = 2 * amps * wire.ohms * (distance / 1000);
+            voltageDrop = amps * (wire.ohms * (2 * distance / 1000));
           }
 
           const dropPercent = (voltageDrop / voltage) * 100;
@@ -1261,7 +1238,7 @@
             ? Math.sqrt(3) * voltageDrop * amps
             : voltageDrop * amps;
 
-          if(voltageDrop <= maxDropVolts){
+          if(finalVoltage > 0 && Number.isFinite(voltageDrop) && voltageDrop <= maxDropVolts){
             selectedWire = wire;
             selectedDropVolts = voltageDrop;
             selectedDropPercent = dropPercent;
@@ -1281,7 +1258,7 @@
           selectedDropVolts.toFixed(2) + " V<br><br>" +
 
           "<strong>Estimated Voltage Drop Percent</strong><br>" +
-          selectedDropPercent.toFixed(2) + "%<br><br>" +
+          selectedDropPercent.toFixed(4) + "%<br><br>" +
 
           "<strong>Estimated Final Voltage</strong><br>" +
           selectedFinalVoltage.toFixed(2) + " V<br><br>" +

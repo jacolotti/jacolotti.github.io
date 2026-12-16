@@ -8,7 +8,8 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const root = path.join(__dirname, '..');
 const read = slug => fs.readFileSync(path.join(root, slug + '.html'), 'utf8');
 function page(slug, test) {
-  const html = read(slug).replace(/<script src="[^"]*saved-tools.js[^"]*"><\/script>/g,
+  const html = read(slug).replace('<script src="/wire-data.js?v=1"></script>',
+    () => '<script>' + fs.readFileSync(path.join(root, 'wire-data.js'), 'utf8') + '</script>').replace(/<script src="[^"]*saved-tools.js[^"]*"><\/script>/g,
     () => '<script>' + fs.readFileSync(path.join(root, 'saved-tools.js'), 'utf8') + '</script>');
   const errors = [];
   const dom = new JSDOM(html, {
@@ -173,3 +174,38 @@ for (const file of tools) {
   });
 }
 console.log(tools.length + ' explicit calculation event checks passed');
+
+// Third audit. Reproduce the 3% boundary with the same two-way copper circuit.
+const circuit = {voltage:24,amps:21,material:'copper'};
+for (const [slug, extra] of [['wire-size-calculator',{phase:'single',maxDrop:3}],['wire-gauge-amps',{}]]) {
+  check(slug, {...circuit,...extra,distance:69}, /2 AWG/);
+  check(slug, {...circuit,...extra,distance:68}, /4 AWG/);
+  check(slug, {...circuit,...extra,distance:69,material:'aluminum'}, /1 AWG/);
+}
+check('voltage-drop',{voltage:24,current:21,length:69,awg:'4'},/3.0006%.*Above 3%/);
+for (const maxDrop of [0,100,200]) {
+  check('wire-size-calculator',{voltage:12,amps:5,distance:200,phase:'single',maxDrop},/less than 100%/);
+}
+for (const field of ['thickness1','thickness2']) {
+  check('spot-weld',{[field]:0.01},/at least 0.1 mm/);
+  check('spot-weld',{[field]:6.01},/up to about 6 mm/);
+}
+check('spot-weld',{thickness1:0.1,thickness2:0.1},/Starting Weld Time Range2 to 2/);
+for (const field of ['partWeight','gripperWeight','toolingWeight','safetyFactor']) {
+  check('robot-payload',{[field]:''},/Enter every weight/);
+}
+check('robot-payload',{partWeight:0,gripperWeight:0,toolingWeight:0},/positive total/);
+check('robot-payload',{gripperWeight:0},/13.20 lb/);
+check('robot-reach',{horizontalDistance:'',verticalDistance:''},/both distances/);
+check('robot-reach',{verticalDistance:0},/40.00 in/);
+for (const safetyMargin of [60,80]) check('robot-reach',{safetyMargin},/smaller than/);
+for (const field of ['pickPoints','placePoints']) check('robot',{[field]:1.5},/whole numbers/);
+check('robot',{jointDistance:0,linearDistance:0,dwell:0},/positive move/);
+check('robot',{pickPoints:2},/2.417 sec/);
+check('adhesive-usage-calculator',{beadsPerPart:1.5},/whole number/);
+check('torque-angle',{angle:''},/enter an angle/);
+check('torque-angle',{angle:0},/0.0000 mm/);
+check('automation-roi',{annualSavings:90000},/85,000.00.*Savings source: Annual total/);
+check('automation-roi',{annualSavings:90000,savingsSource:'details'},/37,000.00.*Savings source: Sum of categories/);
+check('automation-roi',{annualSavings:90000,laborSavings:23000},/38,000.00.*Savings source: Sum of categories/);
+console.log('Third audit checks passed');

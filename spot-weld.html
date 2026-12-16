@@ -1059,8 +1059,9 @@
     const machine = document.getElementById("machine").value;
     const output = document.getElementById("output");
 
-    if(t1 <= 0 || t2 <= 0){
-      output.innerHTML = "<strong>Please enter sheet thickness values greater than 0.</strong>";
+    window.lastSpotWeldCalculation = null;
+    if(t1 < 0.1 || t2 < 0.1){
+      output.innerHTML = "<strong>Enter at least 0.1 mm for each sheet.</strong>";
       scrollToOutput();
       return null;
     }
@@ -1157,6 +1158,11 @@
 
     const timeLow = weldTimeCycles * 0.90;
     const timeHigh = weldTimeCycles * 1.10;
+    if(Math.round(timeLow) < 1 || !Number.isFinite(timeHigh)){
+      output.textContent = "No usable weld time range for these inputs.";
+      scrollToOutput();
+      return null;
+    }
     const timeLowMs = timeLow * (1000 / 60);
     const timeHighMs = timeHigh * (1000 / 60);
 
