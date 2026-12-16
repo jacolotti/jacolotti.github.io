@@ -526,6 +526,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -535,7 +537,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Shaft Critical Speed Calculator</h1>
+        <h1 id="ac-start">Shaft Critical Speed Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate the first critical speed of a rotating shaft using shaft deflection, geometry, material,
           and operating RPM. Use this for conveyor rollers, drive shafts, long unsupported shafts, pulleys,
@@ -543,9 +546,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'shaft_critical_speed','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/shaft-deflection-calculator.html" onclick="gtag('event','page_cta_click',{'page':'shaft_critical_speed','target':'shaft_deflection','location':'hero'});">
             Check Shaft Deflection
           </a>
@@ -582,7 +583,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Shaft Critical Speed Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateCriticalSpeed();">
@@ -695,7 +697,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Estimated First Critical Speed</h3>
               <div id="criticalSpeedResult" class="result-value">—</div>
@@ -730,6 +732,7 @@
               Enter values to calculate critical speed.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1284,6 +1287,7 @@ Overhung tip deflection, bearing span L and extension a:
 
     function calculateAndTrack() {
       const success = calculateCriticalSpeed();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'shaft_critical_speed_calculator'});
       }
@@ -1302,7 +1306,7 @@ Overhung tip deflection, bearing span L and extension a:
       calculateCriticalSpeed();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

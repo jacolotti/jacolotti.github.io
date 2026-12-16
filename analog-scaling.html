@@ -571,6 +571,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -580,7 +582,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <h1>PLC Analog Scaling Calculator</h1>
+      <h1 id="ac-start">PLC Analog Scaling Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
       <p>
         Convert 4-20 mA, 0-10 V, or PLC raw counts into engineering units using standard linear scaling.
         Use it for pressure transmitters, temperature inputs, tank level, flow, speed references, HMIs, and PLC logic.
@@ -590,10 +593,7 @@
       </p>
 
       <div class="hero-actions">
-  <a class="btn btn-primary" href="#calculator"
-     onclick="gtag('event','page_cta',{'location':'hero','action':'open_calculator'});">
-     Open Calculator
-  </a>
+
 
   <a class="btn btn-secondary" href="#saved-calculations"
      onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">
@@ -687,7 +687,8 @@
       </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>PLC Analog Scaling Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="field-card">
         <label for="preset">Preset Signal Type</label>
         <select id="preset" onchange="applyPreset()">
@@ -757,9 +758,10 @@
       <button class="btn btn-secondary" onclick="clearCalculator(); gtag('event','analog_scaling_clear');">Reset Fields</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter your signal range and engineering range, then press <strong>Calculate Scaling</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <section id="saved-calculations" class="section">
   <div class="card">
@@ -1122,12 +1124,13 @@
 
   function calculateAndTrack() {
     const success = calculateAnalogScaling();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'analog_scaling'});
     }
   }
 
-   
+
   function clearCalculator(){
     document.getElementById("preset").value = "custom";
     document.getElementById("rawInput").value = "12";
@@ -1253,7 +1256,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

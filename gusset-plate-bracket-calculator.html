@@ -525,6 +525,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -534,7 +536,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Gusset Plate & Bracket Stiffness Calculator</h1>
+        <h1 id="ac-start">Gusset Plate & Bracket Stiffness Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate how much a gusset plate can improve a cantilevered bracket, arm, post, or support.
           Use this for sensor arms, actuator mounts, robot fixture brackets, guard supports, welded frames,
@@ -542,9 +545,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'gusset_bracket','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/frame-rigidity-estimator.html" onclick="gtag('event','page_cta_click',{'page':'gusset_bracket','target':'frame_rigidity','location':'hero'});">
             Frame Rigidity
           </a>
@@ -582,7 +583,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Gusset Plate &amp; Bracket Stiffness Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateGussetBracket();">
@@ -694,7 +696,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Original Bracket Deflection</h3>
               <div id="originalDeflectionResult" class="result-value">—</div>
@@ -735,6 +737,7 @@
               Enter bracket values to calculate gusset improvement.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1330,6 +1333,7 @@ Reduction % = (1 - δgusset / δoriginal) × 100</code>
 
     function calculateAndTrack() {
       const success = calculateGussetBracket();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'gusset_plate_bracket_calculator'});
       }
@@ -1347,7 +1351,7 @@ Reduction % = (1 - δgusset / δoriginal) × 100</code>
       calculateGussetBracket();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

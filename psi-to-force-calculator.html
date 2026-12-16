@@ -448,6 +448,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase.js?v=debug1"></script>
   <script src="/saved-tools.js?v=6"></script>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -455,12 +457,13 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>PSI to Force Calculator</h1>
+    <h1 id="ac-start">PSI to Force Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Convert pressure and diameter into theoretical force using piston area. Useful for pneumatic cylinders, hydraulic cylinders, clamps, presses, tooling, and quick pressure-to-force checks.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Calculator</a>
+
       <a href="/pneumatic.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'psi_force_hero','to':'pneumatic_force'});">Pneumatic Force Calculator</a>
       <a href="#saved-calculations" class="secondary" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
     </div>
@@ -497,7 +500,8 @@
         <button type="button" onclick="loadExample3(); gtag('event','psi_force_example',{'type':'hydraulic'});">Hydraulic Example</button>
       </div>
 
-      <div class="controls">
+      <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>PSI to Force Calculator</span><a href="#ac-start">Back to top</a></div>
         <div class="control-group">
           <label for="pressure">Pressure (psi)</label>
           <input type="number" id="pressure" step="0.01" value="100" placeholder="e.g. 100">
@@ -528,9 +532,10 @@
         <button class="ghost" onclick="resetCalculator(); gtag('event','psi_force_clear');">Reset</button>
       </div>
 
-      <div class="result" id="result">
+      <div class="result" id="result" aria-live="polite">
         Enter values and press <strong>Calculate</strong>.
       </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
       <div class="cta-box">
         <h3>Need help applying this to a real machine?</h3>
@@ -715,6 +720,7 @@
 
   function calculateAndTrack() {
     const success = calculateForce();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'psi_to_force_calculator'});
     }
@@ -754,7 +760,7 @@
 </script>
 
 <script>
-  
+
   const PSI_FORCE_SAVE_CONFIG = {
     toolName: document.title.replace(' | Automation Calculators',''),
     toolUrl: '/' + window.location.pathname.split('/').pop(),

@@ -525,6 +525,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -534,7 +536,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design / Fastening Calculator</div>
-        <h1>Bolt Shear & Joint Separation Calculator</h1>
+        <h1 id="ac-start">Bolt Shear & Joint Separation Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate bolt shear stress, shear safety factor, clamp load margin, and joint separation risk
           for machine brackets, plates, fixtures, guarding, frames, tooling, and automation structures.
@@ -542,9 +545,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'bolt_shear_joint_separation','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/torque-clamp-load.html" onclick="gtag('event','page_cta_click',{'page':'bolt_shear_joint_separation','target':'torque_clamp_load','location':'hero'});">
             Torque to Clamp Load
           </a>
@@ -581,7 +582,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Bolt Shear &amp; Joint Separation Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateBoltJoint();">
@@ -671,7 +673,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Shear Load per Bolt</h3>
               <div id="shearPerBoltResult" class="result-value">—</div>
@@ -712,6 +714,7 @@
               Enter bolt and load values to calculate joint risk.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1214,6 +1217,7 @@ Fslip = μ × Fremaining (simultaneous loading)</code>
 
     function calculateAndTrack() {
       const success = calculateBoltJoint();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bolt_shear_joint_separation_calculator'});
       }
@@ -1231,7 +1235,7 @@ Fslip = μ × Fremaining (simultaneous loading)</code>
       calculateBoltJoint();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

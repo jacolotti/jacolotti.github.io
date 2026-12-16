@@ -460,7 +460,7 @@
       text-align:center;
     }
 
-    
+
 
     .save-status{
   margin-top:12px;
@@ -566,6 +566,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -574,12 +576,13 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">PLC / Electrical Reference</div>
-    <h1>Wire Gauge vs Amps Chart</h1>
+    <h1 id="ac-start">Wire Gauge vs Amps Chart</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Quickly compare common AWG copper wire sizes, typical ampacity, resistance, and area. Use the built-in estimator for a fast first-pass wire gauge recommendation based on current, distance, and system voltage.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Estimator</a>
+
       <a href="/voltage-drop.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'wire_gauge_chart_hero','to':'voltage_drop'});">Voltage Drop Calculator</a>
       <a href="/plc-electrical.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'wire_gauge_chart_hero','to':'plc_electrical_hub'});">PLC & Electrical Hub</a>
       <a href="#saved-calculations" class="secondary" onclick="gtag('event','related_tool_click',{'from':'wire_gauge_chart_hero','to':'saved_calculations'});">My Saved Calculations</a>
@@ -710,7 +713,8 @@
       This quick estimator checks both basic ampacity coverage and a conservative 3% voltage drop screen using round-trip conductor length.
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Wire Gauge vs Amps Chart</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="amps">Current (A)</label>
         <input type="number" id="amps" value="24" min="0.01" step="0.01">
@@ -747,9 +751,10 @@
       <button class="ghost" onclick="resetCalculator()">Reset</button>
     </div>
 
-    <div class="result" id="result">
+    <div class="result" id="result" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <div id="statusMessage"></div>
 
@@ -918,6 +923,7 @@
 
   function calculateAndTrack() {
     const success = calculateWireGauge();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'wire_gauge_amps'});
     }
@@ -973,7 +979,7 @@
   function handleAuthButton(){ savedToolsHandleAuthButton(WIRE_GAUGE_AMPS_SAVE_CONFIG); }
   savedToolsInit(WIRE_GAUGE_AMPS_SAVE_CONFIG);
 
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

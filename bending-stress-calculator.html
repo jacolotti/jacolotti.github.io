@@ -544,7 +544,7 @@
         width: 100%;
       }
     }
-  
+
     .save-status{margin-top:12px;font-weight:700;min-height:22px;}
     .save-status.success{color:#15803d;}
     .save-status.error{color:#b91c1c;}
@@ -569,6 +569,8 @@
     #saved-calculations .btn-danger:hover{background:#fecaca;text-decoration:none;}
 
 </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -578,16 +580,15 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Bending Stress Calculator</h1>
+        <h1 id="ac-start">Bending Stress Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Calculate bending stress for beams, shafts, tubes, bars, brackets, rails, machine frames,
           and automation structures. Use this with beam deflection to check both strength and stiffness.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'bending_stress','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/beam-deflection-calculator.html" onclick="gtag('event','page_cta_click',{'page':'bending_stress','target':'beam_deflection','location':'hero'});">
             Check Beam Deflection
           </a>
@@ -624,7 +625,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Bending Stress Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateBendingStress();">
@@ -732,7 +734,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Maximum Bending Moment</h3>
               <div id="momentResult" class="result-value">—</div>
@@ -767,6 +769,7 @@
               Enter values to calculate bending stress.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1328,6 +1331,7 @@ S = section modulus</code>
 
     function calculateAndTrack() {
       const success = calculateBendingStress();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'bending_stress_calculator'});
       }
@@ -1343,7 +1347,7 @@ S = section modulus</code>
       calculateBendingStress();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

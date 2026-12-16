@@ -603,6 +603,8 @@
     }
   </style>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -613,7 +615,8 @@
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Motors &amp; Motion Calculator</div>
-      <h1>Servo Motor Torque Calculator</h1>
+      <h1 id="ac-start">Servo Motor Torque Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
       <p>
         Estimate running torque, acceleration torque, recommended motor torque, reflected inertia, and motor power for linear or rotary motion systems.
       </p>
@@ -622,7 +625,7 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta',{'location':'hero','action':'open_calculator'});">Open Calculator</a>
+
         <a class="btn btn-secondary" href="/gear-ratio.html" onclick="gtag('event','page_cta',{'location':'hero','action':'gear_ratio'});">Gear Ratio Calculator</a>
         <a class="btn btn-secondary" href="/motors-motion.html" onclick="gtag('event','page_cta',{'location':'hero','action':'motors_motion_hub'});">Motors &amp; Motion Hub</a>
       </div>
@@ -704,7 +707,8 @@
       </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Servo Motor Torque Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="field-card">
         <label for="mode">Application Mode</label>
         <select id="mode" onchange="toggleModeFields()">
@@ -775,9 +779,10 @@
       <button class="btn btn-secondary" onclick="clearCalculator(); gtag('event','servo_torque_clear');">Reset Fields</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate Servo Torque</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <section id="saved-calculations" class="section">
       <div class="card">
@@ -1261,6 +1266,7 @@
 
   function calculateAndTrack() {
     const success = calculateServoTorque();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'servo_torque'});
     }
@@ -1407,7 +1413,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

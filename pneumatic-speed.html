@@ -486,6 +486,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase.js?v=debug1"></script>
   <script src="/saved-tools.js?v=6"></script>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -494,7 +496,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <h1>Pneumatic Cylinder Speed Calculator</h1>
+      <h1 id="ac-start">Pneumatic Cylinder Speed Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
       <p>
         Estimate pneumatic cylinder extend and retract speed using cylinder size, flow rate, and simplified free-air assumptions for automation systems.
       </p>
@@ -503,7 +506,7 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta',{'location':'hero','action':'open_calculator'});">Open Calculator</a>
+
         <a class="btn btn-secondary" href="/pneumatics.html" onclick="gtag('event','page_cta',{'location':'hero','action':'pneumatics_hub'});">Pneumatics Hub</a>
         <a class="btn btn-secondary" href="/air-line-size-calculator.html" onclick="gtag('event','page_cta',{'location':'hero','action':'air_line_size'});">Next: Air Line Size</a>
         <a class="btn btn-secondary" href="#saved-calculations" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
@@ -585,7 +588,8 @@
       </div>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Pneumatic Cylinder Speed Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="bore">Bore Diameter (in)</label>
         <input id="bore" type="number" value="2" min="0.01" step="0.01">
@@ -618,9 +622,10 @@
       <button class="btn btn-secondary" onclick="resetCalculator();">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
     <p class="note">
       This ideal estimate converts standard flow to volume at chamber pressure. Real cylinder speed depends heavily on pressure, valve Cv, tubing length, regulator performance, load, cushioning, exhaust restriction, and meter-in or meter-out control.
@@ -892,6 +897,7 @@
 
   function calculateAndTrack() {
     const success = calculatePneumaticSpeed();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pneumatic_speed'});
     }
@@ -935,7 +941,7 @@
 </script>
 
 <script>
-  
+
   const PNEUMATIC_SPEED_SAVE_CONFIG = {
     toolName: document.title.replace(' | Automation Calculators',''),
     toolUrl: '/' + window.location.pathname.split('/').pop(),
@@ -965,7 +971,7 @@
   function handleAuthButton(){ savedToolsHandleAuthButton(PNEUMATIC_SPEED_SAVE_CONFIG); }
   savedToolsInit(PNEUMATIC_SPEED_SAVE_CONFIG);
 
-fetch('/navbar.html?v=20260422')
+fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

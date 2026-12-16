@@ -527,7 +527,7 @@
         width:100%;
       }
     }
-  
+
     .save-status{margin-top:12px;font-weight:700;min-height:22px;}
     .save-status.success{color:#15803d;}
     .save-status.error{color:#b91c1c;}
@@ -552,6 +552,8 @@
     #saved-calculations .btn-danger:hover{background:#fecaca;text-decoration:none;}
 
 </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -561,7 +563,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Beam Load & Reaction Calculator</h1>
+        <h1 id="ac-start">Beam Load & Reaction Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Calculate support reactions, total load, maximum shear, and maximum bending moment for common
           beam load cases. Use this as the first step before checking bending stress, beam deflection,
@@ -569,9 +572,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'beam_load','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/bending-stress-calculator.html" onclick="gtag('event','page_cta_click',{'page':'beam_load','target':'bending_stress','location':'hero'});">
             Check Bending Stress
           </a>
@@ -608,7 +609,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Beam Load &amp; Reaction Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateBeamLoad();">
@@ -673,7 +675,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Total Applied Load</h3>
               <div id="totalLoadResult" class="result-value">—</div>
@@ -708,6 +710,7 @@
               Enter values to calculate beam reactions.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1325,6 +1328,7 @@ Mmax = w × L² / 2</code>
 
     function calculateAndTrack() {
       const success = calculateBeamLoad();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'beam_load_calculator'});
       }
@@ -1338,7 +1342,7 @@ Mmax = w × L² / 2</code>
       calculateBeamLoad();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

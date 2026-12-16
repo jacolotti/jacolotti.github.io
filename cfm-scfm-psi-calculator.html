@@ -566,6 +566,8 @@ tr:nth-child(even){
 }
 </style>
 
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -574,12 +576,13 @@ tr:nth-child(even){
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>CFM SCFM PSI Calculator</h1>
+    <h1 id="ac-start">CFM SCFM PSI Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Convert between actual CFM and standard SCFM using pressure and temperature so you can compare compressor capacity, pneumatic demand, and compressed air flow under real operating conditions.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Calculator</a>
+
       <a href="#saved-calculations" class="secondary" onclick="gtag('event','page_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
       <a href="/integrators.html" class="secondary" onclick="gtag('event','integrator_cta_click',{'source':'cfm_scfm_hero'});">Find an Integrator</a>
     </div>
@@ -617,7 +620,8 @@ tr:nth-child(even){
         <button type="button" onclick="loadExample3(); gtag('event','cfm_scfm_example',{'type':'100scfm_to_cfm'});">100 SCFM to CFM</button>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>CFM SCFM PSI Calculator</span><a href="#ac-start">Back to top</a></div>
         <div class="input-card">
           <label for="calcMode">Calculation Mode</label>
           <select id="calcMode">
@@ -658,9 +662,10 @@ tr:nth-child(even){
         <button class="ghost" onclick="resetCalculator();">Reset</button>
       </div>
 
-      <div class="result" id="result">
+      <div class="result" id="result" aria-live="polite">
         Enter values above and click <strong>Calculate Conversion</strong>.
       </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
       <section id="saved-calculations" class="section">
         <div class="saved-header">
@@ -865,6 +870,7 @@ function calculateAirFlow(){
 
 function calculateAndTrack() {
   const success = calculateAirFlow();
+  document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
   if (typeof gtag === 'function') {
     gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'cfm_scfm_psi_calculator'});
   }

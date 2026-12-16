@@ -580,7 +580,7 @@
       .button-row button{width:100%;}
       .timing-table{display:block; overflow-x:auto;}
     }
-  
+
     .btn{
       display:inline-block;
       padding:12px 16px;
@@ -614,6 +614,8 @@
     .saved-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
 
 </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -622,7 +624,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Adhesives / Pattern Timing</div>
-    <h1>Adhesive Pattern Timing Calculator</h1>
+    <h1 id="ac-start">Adhesive Pattern Timing Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Convert conveyor speed and product spacing into practical adhesive gun timing. Estimate bead start time, gun on-time, bead end timing, off-time, total cycle time, and placement timing from real line-speed and product-distance inputs.
     </p>
@@ -630,7 +633,7 @@
       Use this when a bead is landing in the wrong spot, drifting after a speed change, ending too early, running too long, or when controls needs a cleaner starting point than guessing milliseconds.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'page':'pattern_timing','target':'calculator'});">Open Calculator</a>
+
       <a href="/hot-melt-troubleshooting.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'pattern_timing_hero','to':'hot_melt_troubleshooting'});">Troubleshooting Tool</a>
       <a href="/adhesives.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'pattern_timing_hero','to':'adhesives_hub'});">Adhesives Hub</a>
     </div>
@@ -746,7 +749,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','pattern_timing_example',{'type':'longer_pattern'});">Longer Pattern</button>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Adhesive Pattern Timing Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="lineSpeed">Line Speed (m/min)</label>
         <input id="lineSpeed" type="number" value="30" min="0.001" step="0.001">
@@ -793,9 +797,10 @@
       <button class="ghost" onclick="resetCalculator(); gtag('event','pattern_timing_clear');">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
 
   <section id="saved-calculations" class="section">
     <div class="section-label">Saved Calculations</div>
@@ -1285,6 +1290,7 @@
 
   function calculateAndTrack() {
     const success = calculate();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'pattern_timing_calculator'});
     }
@@ -1335,7 +1341,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

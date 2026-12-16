@@ -424,6 +424,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 <body>
 
@@ -432,12 +434,13 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Robotics Calculator</div>
-    <h1>Robot Cycle Time Calculator</h1>
+    <h1 id="ac-start">Robot Cycle Time Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate robot cycle time, throughput per minute, throughput per hour, and shift output using travel distance, robot speed, dwell time, payload, blend settings, and robot preset assumptions.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary">Open Calculator</a>
+
       <a href="#saved-calculations" class="secondary" onclick="gtag('event','robot_cycle_cta',{'location':'hero','action':'saved_calculations'});">My Saved Calculations</a>
       <a href="/robot-payload.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'robot_cycle_hero','to':'robot_payload'});">Robot Payload Calculator</a>
       <a href="/robot-reach.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'robot_cycle_hero','to':'robot_reach'});">Robot Reach Calculator</a>
@@ -556,7 +559,8 @@
       <button type="button" onclick="loadExample3(); gtag('event','robot_cycle_example',{'type':'heavy_robot'});">Heavy Robot</button>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Robot Cycle Time Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="distanceUnit">Distance Units</label>
         <select id="distanceUnit" onchange="updateLabels()">
@@ -644,9 +648,10 @@
       <button class="ghost" onclick="resetCalculator(); gtag('event','robot_cycle_clear');">Reset</button>
     </div>
 
-    <div class="result" id="output">
+    <div class="result" id="output" aria-live="polite">
       Enter values and press <strong>Calculate</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
   </section>
 
   <section class="section">
@@ -968,6 +973,7 @@
 
   function calculateAndTrack() {
     const success = calculate();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'robot'});
     }
@@ -1045,7 +1051,7 @@
   updateLabels();
   applyPreset();
 
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById("navbar").innerHTML = data;

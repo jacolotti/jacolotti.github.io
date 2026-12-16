@@ -525,6 +525,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -534,7 +536,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design / Welding Calculator</div>
-        <h1>Weld Size Calculator</h1>
+        <h1 id="ac-start">Weld Size Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate fillet weld throat area, weld stress, allowable load, and safety factor for brackets,
           gussets, tabs, frames, plates, machine bases, and welded automation structures. Use this after
@@ -542,9 +545,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'weld_size','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/gusset-plate-bracket-calculator.html" onclick="gtag('event','page_cta_click',{'page':'weld_size','target':'gusset_bracket','location':'hero'});">
             Gusset / Bracket Check
           </a>
@@ -581,7 +582,9 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Weld Size Calculator</span><a href="#ac-start">Back to top</a></div>
+        <p class="ac-caution">Preliminary estimate. Eccentric loads require weld group analysis.</p>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateWeldSize();">
@@ -664,7 +667,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Effective Throat</h3>
               <div id="throatResult" class="result-value">—</div>
@@ -705,6 +708,7 @@
               Enter weld values to estimate weld stress.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1240,6 +1244,7 @@ Pcombined ≈ P + Pmoment</code>
 
     function calculateAndTrack() {
       const success = calculateWeldSize();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'weld_size_calculator'});
       }
@@ -1256,7 +1261,7 @@ Pcombined ≈ P + Pmoment</code>
       calculateWeldSize();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

@@ -342,6 +342,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -351,6 +353,8 @@
     <div class="hero-inner">
       <div>
         <h1>Automation Engineering Tools in One Place</h1>
+        <div class="ac-finder"><input id="ac-query" type="search" aria-label="Search calculators and guides" autocomplete="off" placeholder="Try 4–20 mA, motor amps, M8…"><div id="ac-count" role="status"></div><div id="ac-matches" hidden></div></div>
+        <div id="ac-recent" hidden></div>
         <p>
           Browse calculators, troubleshooting tools, setup guides, and category hubs across PLCs, pneumatics, robotics, motors, motion, machine design, welding, fastening, adhesives, ROI, and supporting references.
         </p>
@@ -415,7 +419,7 @@
         <p>Start here for cylinder force, speed, air use, line sizing, and pneumatic workflow pages.</p>
       </a>
 
-      <a class="mini-card" href="/automation-roi.html" onclick="gtag('event','tool_open',{'location':'popular','tool':'automation_roi'});">
+      <a class="mini-card" href="/automation-roi.html#tool-inputs" onclick="gtag('event','tool_open',{'location':'popular','tool':'automation_roi'});">
         <h3>Automation ROI Calculator</h3>
         <p>Quick starting point for project justification, annual savings, and payback review.</p>
       </a>
@@ -493,13 +497,13 @@
           <h3>Pneumatic Flow</h3>
           <p>Start with force, then move into air use, speed, and line sizing.</p>
           <div class="flow-steps">
-            <a href="/pneumatic.html">Force</a>
+            <a href="/pneumatic.html#tool-inputs">Force</a>
             <span class="arrow">→</span>
-            <a href="/air-consumption.html">Air Use</a>
+            <a href="/air-consumption.html#tool-inputs">Air Use</a>
             <span class="arrow">→</span>
-            <a href="/pneumatic-speed.html">Speed</a>
+            <a href="/pneumatic-speed.html#tool-inputs">Speed</a>
             <span class="arrow">→</span>
-            <a href="/air-line-size-calculator.html">Line Size</a>
+            <a href="/air-line-size-calculator.html#tool-inputs">Line Size</a>
           </div>
         </div>
 
@@ -511,9 +515,9 @@
             <span class="arrow">→</span>
             <a href="/plc-troubleshooter.html">PLC Troubleshooter</a>
             <span class="arrow">→</span>
-            <a href="/plc-pulse-capture.html">Pulse Capture</a>
+            <a href="/plc-pulse-capture.html#tool-inputs">Pulse Capture</a>
             <span class="arrow">→</span>
-            <a href="/voltage-drop.html">Voltage Drop</a>
+            <a href="/voltage-drop.html#tool-inputs">Voltage Drop</a>
           </div>
         </div>
 
@@ -521,13 +525,13 @@
           <h3>Machine Design Flow</h3>
           <p>Start with loading, then check deflection, stress, member shape, and connection details.</p>
           <div class="flow-steps">
-            <a href="/beam-load-calculator.html">Load</a>
+            <a href="/beam-load-calculator.html#tool-inputs">Load</a>
             <span class="arrow">→</span>
-            <a href="/beam-deflection-calculator.html">Deflection</a>
+            <a href="/beam-deflection-calculator.html#tool-inputs">Deflection</a>
             <span class="arrow">→</span>
-            <a href="/bending-stress-calculator.html">Stress</a>
+            <a href="/bending-stress-calculator.html#tool-inputs">Stress</a>
             <span class="arrow">→</span>
-            <a href="/weld-size-calculator.html">Welds</a>
+            <a href="/weld-size-calculator.html#tool-inputs">Welds</a>
           </div>
         </div>
 
@@ -535,13 +539,13 @@
           <h3>ROI Flow</h3>
           <p>Start with current loss, estimate labor savings, then review payback and break-even.</p>
           <div class="flow-steps">
-            <a href="/downtime-cost-calculator.html">Downtime Cost</a>
+            <a href="/downtime-cost-calculator.html#tool-inputs">Downtime Cost</a>
             <span class="arrow">→</span>
-            <a href="/labor-savings-calculator.html">Labor Savings</a>
+            <a href="/labor-savings-calculator.html#tool-inputs">Labor Savings</a>
             <span class="arrow">→</span>
-            <a href="/automation-roi.html">ROI</a>
+            <a href="/automation-roi.html#tool-inputs">ROI</a>
             <span class="arrow">→</span>
-            <a href="/break-even-calculator.html">Break-Even</a>
+            <a href="/break-even-calculator.html#tool-inputs">Break-Even</a>
           </div>
         </div>
       </div>
@@ -566,17 +570,17 @@
           <p>Main robotics landing page with grouped tools, workflow guidance, and stronger internal navigation.</p>
         </a>
 
-        <a class="tool-card" href="/robot.html" onclick="gtag('event','tool_open',{tool:'robot_cycle'});">
+        <a class="tool-card" href="/robot.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'robot_cycle'});">
           <h4>Robot Cycle Time Calculator</h4>
           <p>Estimate cycle time, throughput per minute, and shift output for robot applications.</p>
         </a>
 
-        <a class="tool-card" href="/robot-reach.html" onclick="gtag('event','tool_open',{tool:'robot_reach'});">
+        <a class="tool-card" href="/robot-reach.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'robot_reach'});">
           <h4>Robot Reach Calculator</h4>
           <p>Check whether a robot can physically reach a target point with margin.</p>
         </a>
 
-        <a class="tool-card" href="/robot-payload.html" onclick="gtag('event','tool_open',{tool:'robot_payload'});">
+        <a class="tool-card" href="/robot-payload.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'robot_payload'});">
           <h4>Robot Payload Calculator</h4>
           <p>Estimate required robot payload using part, gripper, tooling, and safety factor.</p>
         </a>
@@ -605,37 +609,37 @@
           <p>Main motion landing page with sizing paths, related tools, and internal workflow links.</p>
         </a>
 
-        <a class="tool-card" href="/servo-torque.html" onclick="gtag('event','tool_open',{tool:'servo_torque'});">
+        <a class="tool-card" href="/servo-torque.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'servo_torque'});">
           <h4>Servo Torque Calculator</h4>
           <p>Estimate running torque, acceleration torque, and recommended servo sizing.</p>
         </a>
 
-        <a class="tool-card" href="/motor.html" onclick="gtag('event','tool_open',{tool:'motor_sizing'});">
+        <a class="tool-card" href="/motor.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'motor_sizing'});">
           <h4>Conveyor Motor Sizing Calculator</h4>
           <p>Estimate required force, torque, RPM, and drive power for conveyor applications.</p>
         </a>
 
-        <a class="tool-card" href="/conveyor-speed.html" onclick="gtag('event','tool_open',{tool:'conveyor_speed'});">
+        <a class="tool-card" href="/conveyor-speed.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'conveyor_speed'});">
           <h4>Conveyor Speed Calculator</h4>
           <p>Calculate conveyor speed, travel time, and throughput from spacing and rate.</p>
         </a>
 
-        <a class="tool-card" href="/gear-ratio.html" onclick="gtag('event','tool_open',{tool:'gear_ratio'});">
+        <a class="tool-card" href="/gear-ratio.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'gear_ratio'});">
           <h4>Gear Ratio Calculator</h4>
           <p>Calculate gear ratio, output speed, output torque, and speed reduction effects.</p>
         </a>
 
-        <a class="tool-card" href="/gearbox-torque.html" onclick="gtag('event','tool_open',{tool:'gearbox_torque'});">
+        <a class="tool-card" href="/gearbox-torque.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'gearbox_torque'});">
           <h4>Gearbox Output Torque Calculator</h4>
           <p>Estimate output torque, output speed, and drivetrain performance from motor inputs.</p>
         </a>
 
-        <a class="tool-card" href="/hp-torque-rpm-calculator.html" onclick="gtag('event','tool_open',{tool:'hp_torque_rpm'});">
+        <a class="tool-card" href="/hp-torque-rpm-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'hp_torque_rpm'});">
           <h4>HP / Torque / RPM Calculator</h4>
           <p>Convert horsepower, torque, and speed relationships for mechanical drive systems.</p>
         </a>
 
-        <a class="tool-card" href="/motor-fla-calculator.html" onclick="gtag('event','tool_open',{tool:'motor_fla'});">
+        <a class="tool-card" href="/motor-fla-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'motor_fla'});">
           <h4>Motor FLA Calculator</h4>
           <p>Estimate full-load current for motors as a practical sizing reference.</p>
         </a>
@@ -657,13 +661,13 @@
         <h3>Pneumatic Setup Flow</h3>
         <p>Start with force, then move into consumption, speed, and line demand.</p>
         <div class="flow-steps">
-          <a href="/pneumatic.html">Force</a>
+          <a href="/pneumatic.html#tool-inputs">Force</a>
           <span class="arrow">→</span>
-          <a href="/air-consumption.html">Air Consumption</a>
+          <a href="/air-consumption.html#tool-inputs">Air Consumption</a>
           <span class="arrow">→</span>
-          <a href="/pneumatic-speed.html">Speed</a>
+          <a href="/pneumatic-speed.html#tool-inputs">Speed</a>
           <span class="arrow">→</span>
-          <a href="/air-line-size-calculator.html">Air Line Size</a>
+          <a href="/air-line-size-calculator.html#tool-inputs">Air Line Size</a>
         </div>
       </div>
 
@@ -673,32 +677,32 @@
           <p>Main pneumatic landing page with workflow guidance and internal links between related sizing tools.</p>
         </a>
 
-        <a class="tool-card" href="/pneumatic.html" onclick="gtag('event','tool_open',{tool:'pneumatic_force'});">
+        <a class="tool-card" href="/pneumatic.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'pneumatic_force'});">
           <h4>Pneumatic Force Calculator</h4>
           <p>Estimate extend force, retract force, derated force, and output for cylinders.</p>
         </a>
 
-        <a class="tool-card" href="/pneumatic-speed.html" onclick="gtag('event','tool_open',{tool:'pneumatic_speed'});">
+        <a class="tool-card" href="/pneumatic-speed.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'pneumatic_speed'});">
           <h4>Pneumatic Cylinder Speed Calculator</h4>
           <p>Estimate cylinder extend and retract speed using flow rate, size, and stroke.</p>
         </a>
 
-        <a class="tool-card" href="/air-consumption.html" onclick="gtag('event','tool_open',{tool:'air_consumption'});">
+        <a class="tool-card" href="/air-consumption.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'air_consumption'});">
           <h4>Pneumatic Air Consumption Calculator</h4>
           <p>Estimate cylinder air use per cycle and SCFM demand for production rates.</p>
         </a>
 
-        <a class="tool-card" href="/air-line-size-calculator.html" onclick="gtag('event','tool_open',{tool:'air_line_size'});">
+        <a class="tool-card" href="/air-line-size-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'air_line_size'});">
           <h4>Air Line Size Calculator</h4>
           <p>Estimate compressed air line size using airflow demand and application needs.</p>
         </a>
 
-        <a class="tool-card" href="/psi-to-force-calculator.html" onclick="gtag('event','tool_open',{tool:'psi_to_force'});">
+        <a class="tool-card" href="/psi-to-force-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'psi_to_force'});">
           <h4>PSI to Force Calculator</h4>
           <p>Convert pressure and diameter into theoretical force for tooling and actuators.</p>
         </a>
 
-        <a class="tool-card" href="/cfm-scfm-psi-calculator.html" onclick="gtag('event','tool_open',{tool:'cfm_scfm_psi'});">
+        <a class="tool-card" href="/cfm-scfm-psi-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'cfm_scfm_psi'});">
           <h4>CFM / SCFM / PSI Calculator</h4>
           <p>Review airflow and pressure relationships in compressed air systems.</p>
         </a>
@@ -724,9 +728,9 @@
           <span class="arrow">→</span>
           <a href="/plc-troubleshooter.html">PLC Troubleshooter</a>
           <span class="arrow">→</span>
-          <a href="/plc-pulse-capture.html">Pulse Capture</a>
+          <a href="/plc-pulse-capture.html#tool-inputs">Pulse Capture</a>
           <span class="arrow">→</span>
-          <a href="/voltage-drop.html">Voltage Drop</a>
+          <a href="/voltage-drop.html#tool-inputs">Voltage Drop</a>
         </div>
       </div>
 
@@ -766,22 +770,22 @@
           <p>Targeted troubleshooting help for missing input signals and field-device issues.</p>
         </a>
 
-        <a class="tool-card" href="/plc-pulse-capture.html" onclick="gtag('event','tool_open',{tool:'plc_pulse_capture'});">
+        <a class="tool-card" href="/plc-pulse-capture.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'plc_pulse_capture'});">
           <h4>PLC Scan Time &amp; Pulse Capture</h4>
           <p>Check whether signal duration is too short for reliable PLC detection.</p>
         </a>
 
-        <a class="tool-card" href="/analog-scaling.html" onclick="gtag('event','tool_open',{tool:'analog_scaling'});">
+        <a class="tool-card" href="/analog-scaling.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'analog_scaling'});">
           <h4>PLC Analog Scaling Calculator</h4>
           <p>Convert raw counts, current, or voltage signals into engineering units.</p>
         </a>
 
-        <a class="tool-card" href="/voltage-drop.html" onclick="gtag('event','tool_open',{tool:'voltage_drop'});">
+        <a class="tool-card" href="/voltage-drop.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'voltage_drop'});">
           <h4>Voltage Drop Calculator</h4>
           <p>Calculate resistance, voltage drop, percent drop, and final load voltage.</p>
         </a>
 
-        <a class="tool-card" href="/wire-size-calculator.html" onclick="gtag('event','tool_open',{tool:'wire_size'});">
+        <a class="tool-card" href="/wire-size-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'wire_size'});">
           <h4>Wire Size Calculator</h4>
           <p>Estimate recommended AWG wire size using current, voltage, distance, and allowable drop.</p>
         </a>
@@ -796,7 +800,7 @@
           <p>Reference AWG sizes, diameters, and comparison data in one place.</p>
         </a>
 
-        <a class="tool-card" href="/safety-distance.html" onclick="gtag('event','tool_open',{tool:'safety_distance'});">
+        <a class="tool-card" href="/safety-distance.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'safety_distance'});">
           <h4>Safety Distance Calculator</h4>
           <p>Estimate safety distance for light curtains, scanners, and safeguarding devices.</p>
         </a>
@@ -813,13 +817,13 @@
         <h3>Machine Design Check Flow</h3>
         <p>Start with the applied load, check deflection and stress, then review supporting members, joints, welds, and shaft behavior.</p>
         <div class="flow-steps">
-          <a href="/beam-load-calculator.html">Beam Load</a>
+          <a href="/beam-load-calculator.html#tool-inputs">Beam Load</a>
           <span class="arrow">→</span>
-          <a href="/beam-deflection-calculator.html">Deflection</a>
+          <a href="/beam-deflection-calculator.html#tool-inputs">Deflection</a>
           <span class="arrow">→</span>
-          <a href="/bending-stress-calculator.html">Stress</a>
+          <a href="/bending-stress-calculator.html#tool-inputs">Stress</a>
           <span class="arrow">→</span>
-          <a href="/section-modulus-calculator.html">Section Modulus</a>
+          <a href="/section-modulus-calculator.html#tool-inputs">Section Modulus</a>
           <span class="arrow">→</span>
           <a href="/machine-design.html">Hub</a>
         </div>
@@ -831,67 +835,67 @@
           <p>Main machine design landing page with structural sizing workflows, related calculators, and practical design guidance.</p>
         </a>
 
-        <a class="tool-card" href="/beam-load-calculator.html" onclick="gtag('event','tool_open',{tool:'beam_load'});">
+        <a class="tool-card" href="/beam-load-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'beam_load'});">
           <h4>Beam Load Calculator</h4>
           <p>Estimate reactions, bending moment, and shear behavior for common beam loading cases.</p>
         </a>
 
-        <a class="tool-card" href="/beam-deflection-calculator.html" onclick="gtag('event','tool_open',{tool:'beam_deflection'});">
+        <a class="tool-card" href="/beam-deflection-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'beam_deflection'});">
           <h4>Beam Deflection Calculator</h4>
           <p>Estimate beam deflection for quick structural checks, tooling frames, stands, and machine supports.</p>
         </a>
 
-        <a class="tool-card" href="/bending-stress-calculator.html" onclick="gtag('event','tool_open',{tool:'bending_stress'});">
+        <a class="tool-card" href="/bending-stress-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'bending_stress'});">
           <h4>Bending Stress Calculator</h4>
           <p>Check bending stress using moment and section modulus so beam strength is reviewed alongside deflection.</p>
         </a>
 
-        <a class="tool-card" href="/section-modulus-calculator.html" onclick="gtag('event','tool_open',{tool:'section_modulus'});">
+        <a class="tool-card" href="/section-modulus-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'section_modulus'});">
           <h4>Section Modulus Calculator</h4>
           <p>Estimate section modulus for rectangular, round, tube, and structural shapes used in machine frames.</p>
         </a>
 
-        <a class="tool-card" href="/frame-rigidity-estimator.html" onclick="gtag('event','tool_open',{tool:'frame_rigidity'});">
+        <a class="tool-card" href="/frame-rigidity-estimator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'frame_rigidity'});">
           <h4>Frame Rigidity Estimator</h4>
           <p>Compare frame stiffness, member size, bracing, and support choices during early machine design.</p>
         </a>
 
-        <a class="tool-card" href="/plate-deflection-calculator.html" onclick="gtag('event','tool_open',{tool:'plate_deflection'});">
+        <a class="tool-card" href="/plate-deflection-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'plate_deflection'});">
           <h4>Plate Deflection Calculator</h4>
           <p>Estimate plate bending and deflection for tooling plates, covers, brackets, and support surfaces.</p>
         </a>
 
-        <a class="tool-card" href="/column-buckling-calculator.html" onclick="gtag('event','tool_open',{tool:'column_buckling'});">
+        <a class="tool-card" href="/column-buckling-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'column_buckling'});">
           <h4>Column Buckling Calculator</h4>
           <p>Check slender vertical supports, posts, legs, and compression members against buckling risk.</p>
         </a>
 
-        <a class="tool-card" href="/gusset-plate-bracket-calculator.html" onclick="gtag('event','tool_open',{tool:'gusset_plate_bracket'});">
+        <a class="tool-card" href="/gusset-plate-bracket-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'gusset_plate_bracket'});">
           <h4>Gusset Plate &amp; Bracket Calculator</h4>
           <p>Estimate bracket loading, gusset support needs, and design checks for fabricated machine supports.</p>
         </a>
 
-        <a class="tool-card" href="/shaft-deflection-calculator.html" onclick="gtag('event','tool_open',{tool:'shaft_deflection'});">
+        <a class="tool-card" href="/shaft-deflection-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'shaft_deflection'});">
           <h4>Shaft Deflection Calculator</h4>
           <p>Estimate shaft bending and deflection for rollers, driven shafts, support spans, and rotating assemblies.</p>
         </a>
 
-        <a class="tool-card" href="/shaft-critical-speed-calculator.html" onclick="gtag('event','tool_open',{tool:'shaft_critical_speed'});">
+        <a class="tool-card" href="/shaft-critical-speed-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'shaft_critical_speed'});">
           <h4>Shaft Critical Speed Calculator</h4>
           <p>Estimate first critical speed and review whether a rotating shaft may be operating too close to resonance.</p>
         </a>
 
-        <a class="tool-card" href="/bolt-shear-joint-separation-calculator.html" onclick="gtag('event','tool_open',{tool:'bolt_shear_joint_separation'});">
+        <a class="tool-card" href="/bolt-shear-joint-separation-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'bolt_shear_joint_separation'});">
           <h4>Bolt Shear &amp; Joint Separation Calculator</h4>
           <p>Check bolted joints for shear loading, clamp force concerns, and separation risk.</p>
         </a>
 
-        <a class="tool-card" href="/weld-size-calculator.html" onclick="gtag('event','tool_open',{tool:'weld_size'});">
+        <a class="tool-card" href="/weld-size-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'weld_size'});">
           <h4>Weld Size Calculator</h4>
           <p>Estimate practical weld size needs for brackets, plates, frames, and fabricated machine supports.</p>
         </a>
 
-        <a class="tool-card" href="/bearing-life-calculator.html" onclick="gtag('event','tool_open',{tool:'bearing_life'});">
+        <a class="tool-card" href="/bearing-life-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'bearing_life'});">
           <h4>Bearing Life Calculator</h4>
           <p>Estimate bearing life for rotating equipment, shafts, rollers, and driven mechanical systems.</p>
         </a>
@@ -910,17 +914,17 @@
           <p>Main welding landing page with grouped resistance welding tools and related process support pages.</p>
         </a>
 
-        <a class="tool-card" href="/spot-weld.html" onclick="gtag('event','tool_open',{tool:'spot_weld'});">
+        <a class="tool-card" href="/spot-weld.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'spot_weld'});">
           <h4>Spot Weld Calculator</h4>
           <p>Estimate current, force, weld time, squeeze time, hold time, and tip diameter.</p>
         </a>
 
-        <a class="tool-card" href="/projection-weld.html" onclick="gtag('event','tool_open',{tool:'projection_weld'});">
+        <a class="tool-card" href="/projection-weld.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'projection_weld'});">
           <h4>Projection Weld Calculator</h4>
           <p>Estimate current, force, weld time, and starting values for projection welds.</p>
         </a>
 
-        <a class="tool-card" href="/coolant-flow-sizing.html" onclick="gtag('event','tool_open',{tool:'coolant_flow_sizing'});">
+        <a class="tool-card" href="/coolant-flow-sizing.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'coolant_flow_sizing'});">
           <h4>Coolant Flow Sizing</h4>
           <p>Estimate coolant flow needs for weld circuits, guns, transformers, and supporting cooling loops.</p>
         </a>
@@ -939,22 +943,22 @@
           <p>Main fastening landing page with tightening workflow guidance and grouped torque-related tools.</p>
         </a>
 
-        <a class="tool-card" href="/multi-stage-torque-sequence.html" onclick="gtag('event','tool_open',{tool:'multi_stage_torque_sequence'});">
+        <a class="tool-card" href="/multi-stage-torque-sequence.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'multi_stage_torque_sequence'});">
           <h4>Multi-Stage Torque Sequence Calculator</h4>
           <p>Build multi-stage tightening setups for DC tools and nutrunner strategies.</p>
         </a>
 
-        <a class="tool-card" href="/torque-clamp-load.html" onclick="gtag('event','tool_open',{tool:'torque_clamp_load'});">
+        <a class="tool-card" href="/torque-clamp-load.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'torque_clamp_load'});">
           <h4>Torque to Clamp Load Calculator</h4>
           <p>Estimate clamp load from applied torque, nut factor, bolt size, and assumptions.</p>
         </a>
 
-        <a class="tool-card" href="/bolt-tightening-torque.html" onclick="gtag('event','tool_open',{tool:'bolt_tightening_torque'});">
+        <a class="tool-card" href="/bolt-tightening-torque.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'bolt_tightening_torque'});">
           <h4>Bolt Tightening Torque Calculator</h4>
           <p>Estimate recommended torque from bolt size, proof load percentage, and nut factor.</p>
         </a>
 
-        <a class="tool-card" href="/torque-angle.html" onclick="gtag('event','tool_open',{tool:'torque_angle'});">
+        <a class="tool-card" href="/torque-angle.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'torque_angle'});">
           <h4>Torque Angle Calculator</h4>
           <p>Estimate movement and approximate clamp load increase from tightening angle.</p>
         </a>
@@ -978,9 +982,9 @@
         <div class="flow-steps">
           <a href="/adhesive-system-setup.html">Setup</a>
           <span class="arrow">→</span>
-          <a href="/adhesive-usage-calculator.html">Usage</a>
+          <a href="/adhesive-usage-calculator.html#tool-inputs">Usage</a>
           <span class="arrow">→</span>
-          <a href="/pattern-timing-calculator.html">Timing</a>
+          <a href="/pattern-timing-calculator.html#tool-inputs">Timing</a>
           <span class="arrow">→</span>
           <a href="/hot-melt-troubleshooting.html">Troubleshoot</a>
         </div>
@@ -997,7 +1001,7 @@
           <p>Starting point for setting up industrial adhesive systems and basic process settings.</p>
         </a>
 
-        <a class="tool-card" href="/adhesive-usage-calculator.html" onclick="gtag('event','tool_open',{tool:'adhesive_usage'});">
+        <a class="tool-card" href="/adhesive-usage-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'adhesive_usage'});">
           <h4>Adhesive Usage Calculator</h4>
           <p>Estimate adhesive consumption using bead size, cycle rate, and production volume.</p>
         </a>
@@ -1012,7 +1016,7 @@
           <p>Break down key Nordson settings such as pressure, temperature, timers, and behavior.</p>
         </a>
 
-        <a class="tool-card" href="/pattern-timing-calculator.html" onclick="gtag('event','tool_open',{tool:'pattern_timing'});">
+        <a class="tool-card" href="/pattern-timing-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'pattern_timing'});">
           <h4>Pattern Timing Calculator</h4>
           <p>Calculate on/off timing for adhesive patterns using line speed and spacing.</p>
         </a>
@@ -1034,13 +1038,13 @@
         <h3>Automation Justification Flow</h3>
         <p>Start with current loss, add labor impact, review annual value, then check recovery timing.</p>
         <div class="flow-steps">
-          <a href="/downtime-cost-calculator.html">Downtime Cost</a>
+          <a href="/downtime-cost-calculator.html#tool-inputs">Downtime Cost</a>
           <span class="arrow">→</span>
-          <a href="/labor-savings-calculator.html">Labor Savings</a>
+          <a href="/labor-savings-calculator.html#tool-inputs">Labor Savings</a>
           <span class="arrow">→</span>
-          <a href="/automation-roi.html">Automation ROI</a>
+          <a href="/automation-roi.html#tool-inputs">Automation ROI</a>
           <span class="arrow">→</span>
-          <a href="/break-even-calculator.html">Break-Even</a>
+          <a href="/break-even-calculator.html#tool-inputs">Break-Even</a>
         </div>
       </div>
 
@@ -1050,22 +1054,22 @@
           <p>Main planning landing page with a recommended workflow for automation project justification.</p>
         </a>
 
-        <a class="tool-card" href="/downtime-cost-calculator.html" onclick="gtag('event','tool_open',{tool:'downtime_cost_calculator'});">
+        <a class="tool-card" href="/downtime-cost-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'downtime_cost_calculator'});">
           <h4>Downtime Cost Calculator</h4>
           <p>Estimate the real production cost of downtime using shift, rate, value, and loss assumptions.</p>
         </a>
 
-        <a class="tool-card" href="/labor-savings-calculator.html" onclick="gtag('event','tool_open',{tool:'labor_savings_calculator'});">
+        <a class="tool-card" href="/labor-savings-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'labor_savings_calculator'});">
           <h4>Labor Savings Calculator</h4>
           <p>Estimate labor reduction, annual savings, and staffing-related justification for automation projects.</p>
         </a>
 
-        <a class="tool-card" href="/automation-roi.html" onclick="gtag('event','tool_open',{tool:'automation_roi'});">
+        <a class="tool-card" href="/automation-roi.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'automation_roi'});">
           <h4>Automation ROI Calculator</h4>
           <p>Estimate annual savings, net annual benefit, payback period, and project return.</p>
         </a>
 
-        <a class="tool-card" href="/break-even-calculator.html" onclick="gtag('event','tool_open',{tool:'break_even_calculator'});">
+        <a class="tool-card" href="/break-even-calculator.html#tool-inputs" onclick="gtag('event','tool_open',{tool:'break_even_calculator'});">
           <h4>Break-Even Calculator</h4>
           <p>Estimate how long it takes for savings or contribution to recover project cost.</p>
         </a>
@@ -1136,7 +1140,7 @@
   </section>
 
   <script>
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(response => response.text())
       .then(data => {
         document.getElementById('navbar').innerHTML = data;

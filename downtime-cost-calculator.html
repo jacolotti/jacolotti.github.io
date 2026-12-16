@@ -535,6 +535,8 @@
       .saved-actions .btn{width:100%;}
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -543,7 +545,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">ROI / Downtime Cost</div>
-    <h1>Downtime Cost Calculator</h1>
+    <h1 id="ac-start">Downtime Cost Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate the real cost of machine downtime using production rate, part value, downtime duration, labor cost, overtime, scrap, and restart losses.
     </p>
@@ -551,7 +554,7 @@
       Use this to support automation ROI, maintenance improvement planning, spare parts justification, bottleneck analysis, and production-loss conversations.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'page':'downtime_cost','target':'calculator'});">Open Calculator</a>
+
       <a href="/automation-roi.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'downtime_cost_hero','to':'automation_roi'});">Automation ROI Calculator</a>
       <a href="/roi.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'downtime_cost_hero','to':'roi_hub'});">ROI Hub</a>
     </div>
@@ -616,7 +619,8 @@
       Enter the production rate, value per part, and downtime duration. Optional fields let you include labor, overtime recovery, scrap, restart losses, and other direct costs.
     </p>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Downtime Cost Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="rate">Parts Per Hour</label>
         <input type="number" id="rate" value="300" min="0" step="1">
@@ -672,9 +676,10 @@
       <button class="ghost" onclick="resetCalculator();">Reset</button>
     </div>
 
-    <div class="result" id="result">
+    <div class="result" id="result" aria-live="polite">
       Enter values and press <strong>Calculate Downtime Cost</strong>.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
   </section>
 
   <section id="saved-calculations" class="section">
@@ -976,6 +981,7 @@
 
   function calculateAndTrack() {
     const success = calculate();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'downtime_cost_calculator'});
     }
@@ -1008,7 +1014,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;

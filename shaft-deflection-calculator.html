@@ -527,6 +527,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -536,7 +538,8 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Machine Design Calculator</div>
-        <h1>Shaft Deflection Calculator</h1>
+        <h1 id="ac-start">Shaft Deflection Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
         <p>
           Estimate shaft deflection for rollers, drive shafts, conveyor shafts, overhung pulleys,
           sprockets, gears, and bearing-supported rotating parts. Use this to catch shaft stiffness
@@ -545,9 +548,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator" onclick="gtag('event','page_cta_click',{'page':'shaft_deflection','target':'calculator','location':'hero'});">
-            Open Calculator
-          </a>
+
           <a class="btn btn-secondary" href="/bearing-life-calculator.html" onclick="gtag('event','page_cta_click',{'page':'shaft_deflection','target':'bearing_life','location':'hero'});">
             Check Bearing Life
           </a>
@@ -584,7 +585,8 @@
 
         <div class="calculator-body">
           <div class="inputs">
-            <div class="input-grid">
+            <div class="input-grid" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Shaft Deflection Calculator</span><a href="#ac-start">Back to top</a></div>
               <div class="field">
                 <label for="unitSystem">Unit System</label>
                 <select id="unitSystem" onchange="updateUnits(); calculateShaftDeflection();">
@@ -693,7 +695,7 @@
             </div>
           </div>
 
-          <div class="results">
+          <div class="results" aria-live="polite">
             <div class="result-box">
               <h3>Estimated Maximum Deflection</h3>
               <div id="deflectionResult" class="result-value">—</div>
@@ -734,6 +736,7 @@
               Enter shaft values to calculate deflection.
             </div>
           </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
         </div>
       </div>
     </section>
@@ -1381,6 +1384,7 @@ Bending Stress:
 
     function calculateAndTrack() {
       const success = calculateShaftDeflection();
+      document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
       if (typeof gtag === 'function') {
         gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'shaft_deflection_calculator'});
       }
@@ -1397,7 +1401,7 @@ Bending Stress:
       calculateShaftDeflection();
     }
 
-    fetch('/navbar.html?v=20260422')
+    fetch('/navbar.html?v=20261216')
       .then(function(response) {
         if (!response.ok) {
           throw new Error('Navbar failed to load');

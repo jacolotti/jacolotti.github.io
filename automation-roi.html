@@ -535,6 +535,8 @@
       #saved-calculations .saved-actions .btn{width:100%;}
     }
   </style>
+  <link rel="stylesheet" href="/tool-library.css?v=1">
+  <script defer src="/tool-library.js?v=1"></script>
 </head>
 
 <body>
@@ -543,7 +545,8 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">ROI / Automation Justification</div>
-    <h1>Automation ROI Calculator</h1>
+    <h1 id="ac-start">Automation ROI Calculator</h1>
+      <div class="ac-actions"><a class="ac-go" href="#tool-inputs">Go to inputs ↓</a><a id="ac-find" href="/#find">Find another tool</a></div>
     <p>
       Estimate automation project return, annual net savings, ROI percentage, monthly savings, simple payback period, and five-year net value using project cost and expected savings.
     </p>
@@ -551,7 +554,7 @@
       Use this to compare automation upgrades, justify machine improvements, evaluate labor savings, support downtime reduction projects, and decide whether a project is financially worth pursuing.
     </p>
     <div class="hero-cta">
-      <a href="#calculator" class="primary" onclick="gtag('event','hero_cta_click',{'page':'automation_roi','target':'calculator'});">Open Calculator</a>
+
       <a href="/downtime-cost-calculator.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'automation_roi_hero','to':'downtime_cost'});">Downtime Cost</a>
       <a href="/roi.html" class="secondary" onclick="gtag('event','related_tool_click',{'from':'automation_roi_hero','to':'roi_hub'});">ROI Hub</a>
     </div>
@@ -625,7 +628,8 @@
       Enter the total project cost, annual savings, and added operating cost. Optional savings categories help you build a more credible total savings estimate instead of relying on one rough number.
     </p>
 
-    <div class="controls">
+    <div class="controls" id="tool-inputs" tabindex="-1">
+        <div class="ac-input-title"><span>Automation ROI Calculator</span><a href="#ac-start">Back to top</a></div>
       <div class="control-group">
         <label for="projectCost">Total Project Cost ($)</label>
         <input type="number" id="projectCost" value="85000" min="0" step="0.01">
@@ -681,9 +685,10 @@
       <button class="ghost" onclick="clearROI();">Clear</button>
     </div>
 
-    <div class="result" id="roiOutput">
+    <div class="result" id="roiOutput" aria-live="polite">
       Enter project cost and expected savings to calculate ROI.
     </div>
+      <aside id="ac-next" aria-label="After your calculation" hidden></aside>
   </section>
 
   <section id="saved-calculations" class="section">
@@ -1063,6 +1068,7 @@
 
   function calculateAndTrack() {
     const success = calculateROI();
+    document.dispatchEvent(new CustomEvent("ac:result", {detail:success}));
     if (typeof gtag === 'function') {
       gtag('event', success ? 'calculator_run' : 'calculator_error', {calculator: 'automation_roi'});
     }
@@ -1097,7 +1103,7 @@
 </script>
 
 <script>
-  fetch('/navbar.html?v=20260422')
+  fetch('/navbar.html?v=20261216')
     .then(response => response.text())
     .then(data => {
       document.getElementById('navbar').innerHTML = data;
